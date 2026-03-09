@@ -1,20 +1,41 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Suspense } from 'react'
+import { CustomBouquetBuilder } from './builder-client'
+
+export const metadata = {
+  title: 'Custom Bouquet Builder | Beky\'s Flower Bootique',
+  description: 'Design your own perfect bouquet. Choose your favorite flowers, colors, and packaging.',
+}
 
 export default function CustomPage() {
   return (
-    <div className="container mx-auto px-4 py-16 md:py-24">
-      <div className="max-w-2xl mx-auto text-center space-y-6">
-        <div className="text-6xl">✨</div>
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-          Custom Bouquet Builder Coming Soon
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Soon you&apos;ll be able to design your own perfect bouquet — choosing your favorite flowers, colors, and arrangements.
-        </p>
-        <Button asChild>
-          <Link href="/">Back to Home</Link>
-        </Button>
+    <Suspense fallback={<BuilderSkeleton />}>
+      <CustomBouquetBuilder />
+    </Suspense>
+  )
+}
+
+function BuilderSkeleton() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="h-10 bg-muted animate-pulse rounded w-80 mx-auto mb-2" />
+      <div className="h-6 bg-muted animate-pulse rounded w-96 mx-auto mb-8" />
+      <div className="grid lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-4">
+          <div className="h-10 bg-muted animate-pulse rounded" />
+          <div className="flex gap-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="h-8 w-20 bg-muted animate-pulse rounded" />
+            ))}
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-40 bg-muted animate-pulse rounded" />
+            ))}
+          </div>
+        </div>
+        <div>
+          <div className="h-96 bg-muted animate-pulse rounded" />
+        </div>
       </div>
     </div>
   )
