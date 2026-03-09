@@ -6,6 +6,7 @@ import {
   BouquetSummary,
   MobileBouquetSummary,
   PresetLoader,
+  NoteSection,
 } from '@/components/builder'
 
 export function CustomBouquetBuilder() {
@@ -31,8 +32,11 @@ export function CustomBouquetBuilder() {
       {/* Main Content */}
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Left Panel - Flower Picker */}
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
           <FlowerPicker />
+          
+          {/* Note Section */}
+          <NoteSection />
         </div>
 
         {/* Right Panel - Summary (Desktop) */}

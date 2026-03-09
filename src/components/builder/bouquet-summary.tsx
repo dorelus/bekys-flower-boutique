@@ -2,9 +2,10 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Trash2, Plus, Minus, ShoppingBag, Check, Sparkles } from 'lucide-react'
+import { Trash2, Plus, Minus, ShoppingBag, Check, Sparkles, Mail } from 'lucide-react'
 import { useBuilderStore } from '@/stores/builder-store'
 import { useCartStore } from '@/stores/cart-store'
+import { useNoteStore } from '@/stores/note-store'
 import {
   PACKAGING_OPTIONS,
   SIZE_OPTIONS,
@@ -113,12 +114,21 @@ export function BouquetSummary() {
   const meetsMinimum = useBuilderStore((state) => state.meetsMinimum())
 
   const addToCart = useCartStore((state) => state.addItem)
+  
+  // Note store
+  const hasNote = useNoteStore((state) => state.hasNote())
+  const noteMode = useNoteStore((state) => state.mode)
+  const getNoteForCart = useNoteStore((state) => state.getNoteForCart)
+  const clearNote = useNoteStore((state) => state.clearNote)
 
   const handleAddToCart = () => {
     if (!meetsMinimum) return
 
     // Create a unique ID for this custom bouquet
     const customId = `custom-${Date.now()}`
+    
+    // Get note data
+    const noteData = getNoteForCart()
 
     addToCart({
       id: customId,
@@ -132,14 +142,16 @@ export function BouquetSummary() {
           color: f.colorName,
           quantity: f.quantity,
         })),
+        ...noteData,
       },
     })
 
     // Show success message
     setShowSuccess(true)
 
-    // Clear builder
+    // Clear builder and note
     clearBuilder()
+    clearNote()
 
     // Navigate to cart after a short delay
     setTimeout(() => {
@@ -300,6 +312,16 @@ export function BouquetSummary() {
               <PackagingSelector value={packaging} onChange={setPackaging} />
             </div>
 
+            {/* Note Indicator */}
+            {hasNote && (
+              <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg border border-primary/20">
+                <Mail className="h-4 w-4 text-primary" />
+                <span className="text-sm text-primary font-medium">
+                  {noteMode === 'typed' ? 'Typed note' : 'Handwritten note'} included
+                </span>
+              </div>
+            )}
+
             {/* Add to Cart Button */}
             <div className="pt-2">
               <Button
@@ -356,11 +378,20 @@ export function MobileBouquetSummary() {
   const meetsMinimum = useBuilderStore((state) => state.meetsMinimum())
 
   const addToCart = useCartStore((state) => state.addItem)
+  
+  // Note store
+  const hasNote = useNoteStore((state) => state.hasNote())
+  const noteMode = useNoteStore((state) => state.mode)
+  const getNoteForCart = useNoteStore((state) => state.getNoteForCart)
+  const clearNote = useNoteStore((state) => state.clearNote)
 
   const handleAddToCart = () => {
     if (!meetsMinimum) return
 
     const customId = `custom-${Date.now()}`
+    
+    // Get note data
+    const noteData = getNoteForCart()
 
     addToCart({
       id: customId,
@@ -374,11 +405,13 @@ export function MobileBouquetSummary() {
           color: f.colorName,
           quantity: f.quantity,
         })),
+        ...noteData,
       },
     })
 
     setShowSuccess(true)
     clearBuilder()
+    clearNote()
 
     setTimeout(() => {
       router.push('/cart')
@@ -413,6 +446,9 @@ export function MobileBouquetSummary() {
               <span className="font-medium">
                 {totalStems} stem{totalStems !== 1 ? 's' : ''}
               </span>
+              {hasNote && (
+                <Mail className="h-4 w-4 text-primary" />
+              )}
             </div>
             <div className="flex items-center gap-3">
               <span className="font-semibold">${total.toFixed(2)}</span>
@@ -522,6 +558,16 @@ export function MobileBouquetSummary() {
                 <p className="text-xs font-medium mb-1">Packaging</p>
                 <PackagingSelector value={packaging} onChange={setPackaging} />
               </div>
+
+              {/* Note Indicator */}
+              {hasNote && (
+                <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg border border-primary/20">
+                  <Mail className="h-4 w-4 text-primary" />
+                  <span className="text-xs text-primary font-medium">
+                    {noteMode === 'typed' ? 'Typed' : 'Handwritten'} note included
+                  </span>
+                </div>
+              )}
 
               {/* Actions */}
               <div className="flex gap-2 pt-2">
