@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: bekys-flower-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bekys_flower_bootique
+    ports:
+      - "5433:5432"
+    volumes:
+      - bekys-flower-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bekys-flower-db-data:

@@ -1,0 +1,167 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Flower Catalog Models
+// ============================================================================
+
+model Flower {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  basePrice   Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  inStock     Boolean  @default(true)
+  category    FlowerCategory @relation(fields: [categoryId], references: [id])
+  categoryId  String
+  colors      FlowerColor[]
+  bouquetPresetItems BouquetPresetItem[]
+  orderItems  OrderItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model FlowerCategory {
+  id      String   @id @default(cuid())
+  name    String   @unique
+  slug    String   @unique
+  flowers Flower[]
+}
+
+model Color {
+  id      String        @id @default(cuid())
+  name    String        @unique
+  hex     String
+  flowers FlowerColor[]
+}
+
+model FlowerColor {
+  flower   Flower @relation(fields: [flowerId], references: [id])
+  flowerId String
+  color    Color  @relation(fields: [colorId], references: [id])
+  colorId  String
+
+  @@id([flowerId, colorId])
+}
+
+// ============================================================================
+// Bouquet Preset Models
+// ============================================================================
+
+model BouquetPreset {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  items       BouquetPresetItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BouquetPresetItem {
+  id        String        @id @default(cuid())
+  bouquet   BouquetPreset @relation(fields: [bouquetId], references: [id])
+  bouquetId String
+  flower    Flower        @relation(fields: [flowerId], references: [id])
+  flowerId  String
+  quantity  Int
+}
+
+// ============================================================================
+// User Model
+// ============================================================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String?
+  role      Role     @default(CUSTOMER)
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+// ============================================================================
+// Order Models
+// ============================================================================
+
+model Order {
+  id              String       @id @default(cuid())
+  orderNumber     String       @unique
+  status          OrderStatus  @default(PENDING)
+  customerEmail   String
+  customerName    String
+  customerPhone   String?
+  deliveryAddress String
+  deliveryDate    DateTime
+  deliverySlot    DeliverySlot? @relation(fields: [deliverySlotId], references: [id])
+  deliverySlotId  String?
+  deliveryType    DeliveryType @default(STANDARD)
+  noteText        String?
+  noteImageUrl    String?
+  subtotal        Decimal      @db.Decimal(10, 2)
+  deliveryFee     Decimal      @db.Decimal(10, 2)
+  total           Decimal      @db.Decimal(10, 2)
+  stripePaymentId String?
+  user            User?        @relation(fields: [userId], references: [id])
+  userId          String?
+  items           OrderItem[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryType {
+  STANDARD
+  EXPRESS
+  SAME_DAY
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  flower    Flower  @relation(fields: [flowerId], references: [id])
+  flowerId  String
+  quantity  Int
+  unitPrice Decimal @db.Decimal(10, 2)
+  subtotal  Decimal @db.Decimal(10, 2)
+}
+
+// ============================================================================
+// Delivery Slot Model
+// ============================================================================
+
+model DeliverySlot {
+  id        String   @id @default(cuid())
+  date      DateTime
+  startTime String
+  endTime   String
+  maxOrders Int      @default(10)
+  orders    Order[]
+  createdAt DateTime @default(now())
+}

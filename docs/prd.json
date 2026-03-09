@@ -7,7 +7,9 @@
       "service": "stripe",
       "credentialType": "apiKey",
       "requestTiming": "after-initial-build",
-      "requiredForStories": ["US-009"],
+      "requiredForStories": [
+        "US-009"
+      ],
       "fallbackPlan": "Build full UI and checkout flow; use mock payment success for testing",
       "status": "pending"
     },
@@ -15,7 +17,9 @@
       "service": "resend",
       "credentialType": "apiKey",
       "requestTiming": "after-initial-build",
-      "requiredForStories": ["US-010"],
+      "requiredForStories": [
+        "US-010"
+      ],
       "fallbackPlan": "Log email content to console; skip actual send",
       "status": "pending"
     }
@@ -41,8 +45,8 @@
         "Lint passes"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Scaffolded Next.js 14 with TypeScript strict, Tailwind floral palette, shadcn/ui components, Docker Compose with PG16, full Prisma schema with all models, seed script with sample data. Typecheck, lint, and build all pass.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -52,8 +56,12 @@
       "toolsRequired": false,
       "toolsType": null,
       "relatedToolNames": [],
-      "considerations": ["local-dev"],
-      "requiredCredentials": []
+      "considerations": [
+        "local-dev"
+      ],
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-09T17:35:00Z"
     },
     {
       "id": "US-002",
@@ -312,7 +320,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": ["stripe"]
+      "requiredCredentials": [
+        "stripe"
+      ]
     },
     {
       "id": "US-010",
@@ -341,7 +351,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": ["resend"]
+      "requiredCredentials": [
+        "resend"
+      ]
     },
     {
       "id": "US-011",

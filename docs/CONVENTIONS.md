@@ -22,8 +22,7 @@ src/
 prisma/
   schema.prisma     # Database schema
   seed.ts           # Seed data
-docker/
-  docker-compose.yml
+docker-compose.yml  # At project root
 ```
 
 ## Naming
