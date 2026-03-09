@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server'
+import { sendEmail } from '@/lib/email'
+import { generateOrderConfirmationEmail } from '@/lib/email-templates/order-confirmation'
+import type { DeliveryAddress } from '@/types/delivery'
 
 /**
  * Mock payment confirmation endpoint
@@ -9,12 +12,29 @@ import { NextResponse } from 'next/server'
  * - Or you could use stripe.paymentIntents.confirm() for server-side confirmation
  */
 
+type OrderItem = {
+  name: string
+  quantity: number
+  unitPrice: number
+  total: number
+}
+
 type ConfirmPaymentRequest = {
   paymentIntentId: string
   cardNumber: string
   expiry: string
   cvc: string
   cardholderName: string
+  // Order details for email
+  customerEmail?: string
+  items?: OrderItem[]
+  subtotal?: number
+  deliveryFee?: number
+  total?: number
+  deliveryType?: string
+  deliveryDate?: string
+  timeSlot?: string
+  address?: DeliveryAddress
 }
 
 type ConfirmPaymentResponse = {
@@ -97,11 +117,68 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+/** Send order confirmation email */
+async function sendOrderConfirmationEmail(
+  orderNumber: string,
+  customerEmail: string,
+  customerName: string,
+  items: OrderItem[],
+  subtotal: number,
+  deliveryFee: number,
+  total: number,
+  deliveryType: string,
+  deliveryDate: string,
+  timeSlot: string,
+  address: DeliveryAddress
+): Promise<void> {
+  try {
+    const html = generateOrderConfirmationEmail({
+      orderNumber,
+      items,
+      subtotal,
+      deliveryFee,
+      total,
+      deliveryType,
+      deliveryDate,
+      timeSlot,
+      address,
+      customerName,
+    })
+
+    const result = await sendEmail({
+      to: customerEmail,
+      subject: `Order Confirmed! 🌸 ${orderNumber}`,
+      html,
+    })
+
+    if (!result.success) {
+      console.error('[Confirm Payment] Failed to send confirmation email:', result.error)
+    }
+  } catch (error) {
+    console.error('[Confirm Payment] Error sending confirmation email:', error)
+  }
+}
+
 export async function POST(request: Request): Promise<NextResponse<ConfirmPaymentResponse>> {
   try {
     const body = await request.json() as ConfirmPaymentRequest
     
-    const { paymentIntentId, cardNumber, expiry, cvc, cardholderName } = body
+    const {
+      paymentIntentId,
+      cardNumber,
+      expiry,
+      cvc,
+      cardholderName,
+      customerEmail,
+      items,
+      subtotal,
+      deliveryFee,
+      total,
+      deliveryType,
+      deliveryDate,
+      timeSlot,
+      address,
+    } = body
     
     // Clean card number (remove spaces)
     const cleanCardNumber = cardNumber.replace(/\s/g, '')
@@ -189,6 +266,24 @@ export async function POST(request: Request): Promise<NextResponse<ConfirmPaymen
       orderNumber,
       cardLast4: cleanCardNumber.slice(-4),
     })
+    
+    // Send order confirmation email if we have the customer email
+    if (customerEmail && items && address) {
+      // Fire and forget - don't wait for email to complete
+      sendOrderConfirmationEmail(
+        orderNumber,
+        customerEmail,
+        cardholderName,
+        items,
+        subtotal || 0,
+        deliveryFee || 0,
+        total || 0,
+        deliveryType || 'standard',
+        deliveryDate || '',
+        timeSlot || '',
+        address
+      )
+    }
     
     return NextResponse.json({
       status: 'succeeded',

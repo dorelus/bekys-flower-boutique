@@ -139,6 +139,7 @@ export function useHydratedDelivery() {
   const timeSlot = useDeliveryStore((state) => state.timeSlot)
   const address = useDeliveryStore((state) => state.address)
   const isComplete = useDeliveryStore((state) => state.isComplete())
+  const getDeliveryFee = useDeliveryStore((state) => state.getDeliveryFee)
 
   return {
     hydrated,
@@ -147,5 +148,6 @@ export function useHydratedDelivery() {
     timeSlot: hydrated ? timeSlot : null,
     address: hydrated ? address : emptyAddress,
     isComplete: hydrated ? isComplete : false,
+    getDeliveryFee: hydrated ? getDeliveryFee : () => 0,
   }
 }

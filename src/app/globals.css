@@ -82,3 +82,58 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Print styles for order confirmation */
+@media print {
+  /* Hide non-essential elements */
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  /* Reset background colors */
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Clean, simple layout */
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make cards print-friendly */
+  .bg-card {
+    background: white !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* Ensure text is visible */
+  .text-primary {
+    color: #db2777 !important;
+  }
+
+  .text-muted-foreground {
+    color: #6b7280 !important;
+  }
+
+  /* Border styling */
+  .border-border {
+    border-color: #e5e7eb !important;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  .page-break-after {
+    page-break-after: always;
+  }
+}

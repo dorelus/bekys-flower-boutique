@@ -202,6 +202,21 @@ export default function CheckoutPage() {
         body: JSON.stringify({
           paymentIntentId,
           ...cardData,
+          // Order details for confirmation email
+          customerEmail,
+          items: items.map((item) => ({
+            name: item.name,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            total: item.unitPrice * item.quantity,
+          })),
+          subtotal: totalPrice,
+          deliveryFee,
+          total,
+          deliveryType,
+          deliveryDate,
+          timeSlot,
+          address,
         }),
       })
       

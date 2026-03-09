@@ -1,15 +1,16 @@
 'use client'
 
-import { useEffect, useState, Suspense } from 'react'
+import { useEffect, useState, Suspense, useCallback } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
-import { CheckCircle, Package, Calendar, Clock, ArrowRight, Loader2 } from 'lucide-react'
+import { CheckCircle, Package, Calendar, Clock, ArrowRight, Loader2, Printer, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useHydratedCart, useCartStore } from '@/stores/cart-store'
 import { useDeliveryStore, useHydratedDelivery } from '@/stores/delivery-store'
 import { useCheckoutStore, useHydratedCheckout } from '@/stores/checkout-store'
+import { formatPrice } from '@/lib/format'
 import type { TimeSlot } from '@/types/delivery'
 
 const timeSlotLabels: Record<TimeSlot, string> = {
@@ -26,7 +27,14 @@ function ConfirmationContent() {
   const { items, totalPrice, hydrated: cartHydrated } = useHydratedCart()
   const clearCart = useCartStore((state) => state.clearCart)
   
-  const { deliveryDate, timeSlot, address, hydrated: deliveryHydrated } = useHydratedDelivery()
+  const {
+    deliveryDate,
+    timeSlot,
+    address,
+    deliveryType,
+    getDeliveryFee,
+    hydrated: deliveryHydrated,
+  } = useHydratedDelivery()
   const clearDelivery = useDeliveryStore((state) => state.clearDelivery)
   
   const { guestEmail, hydrated: checkoutHydrated } = useHydratedCheckout()
@@ -63,6 +71,10 @@ function ConfirmationContent() {
     })
   }
 
+  const handlePrint = useCallback(() => {
+    window.print()
+  }, [])
+
   const handleCreateAccount = async () => {
     setCreatingAccount(true)
     
@@ -84,34 +96,50 @@ function ConfirmationContent() {
   }
 
   const contactEmail = session?.user?.email || guestEmail
+  const subtotal = totalPrice
+  const deliveryFee = getDeliveryFee(subtotal)
+  const orderTotal = subtotal + deliveryFee
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
+    <div className="container mx-auto px-4 py-8 md:py-12 print:py-4">
       <div className="max-w-2xl mx-auto">
         {/* Success Header */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+        <div className="text-center mb-8 print:mb-4">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center print:hidden">
             <CheckCircle className="h-8 w-8 text-green-600" />
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+          {/* Print header */}
+          <div className="hidden print:block mb-4">
+            <h1 className="text-2xl font-bold">🌸 Beky&apos;s Flower Bootique</h1>
+            <p className="text-sm text-gray-500">Order Confirmation</p>
+          </div>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 print:text-xl">
             Order Confirmed!
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground print:text-sm">
             Thank you for your order. We&apos;ll send a confirmation email to{' '}
             <span className="font-medium text-foreground">{contactEmail || 'your email'}</span>.
           </p>
         </div>
 
+        {/* Print Button */}
+        <div className="flex justify-end mb-4 print:hidden">
+          <Button variant="outline" size="sm" onClick={handlePrint}>
+            <Printer className="h-4 w-4 mr-2" />
+            Print Receipt
+          </Button>
+        </div>
+
         {/* Order Number */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-6 text-center">
+        <div className="bg-card border border-border rounded-lg p-6 mb-6 text-center print:p-4 print:border print:border-gray-300">
           <p className="text-sm text-muted-foreground mb-1">Order Number</p>
-          <p className="text-2xl font-bold text-primary">{orderNumber}</p>
+          <p className="text-2xl font-bold text-primary print:text-xl">{orderNumber}</p>
         </div>
 
         {/* Order Details */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-6 space-y-4">
-          <h2 className="text-lg font-semibold flex items-center gap-2">
-            <Package className="h-5 w-5 text-primary" />
+        <div className="bg-card border border-border rounded-lg p-6 mb-6 space-y-4 print:p-4 print:border print:border-gray-300">
+          <h2 className="text-lg font-semibold flex items-center gap-2 print:text-base">
+            <Package className="h-5 w-5 text-primary print:hidden" />
             Order Details
           </h2>
 
@@ -123,53 +151,97 @@ function ConfirmationContent() {
                   <span className="text-muted-foreground">
                     {item.name} × {item.quantity}
                   </span>
-                  <span>${(item.unitPrice * item.quantity).toFixed(2)}</span>
+                  <span>{formatPrice(item.unitPrice * item.quantity)}</span>
                 </div>
               ))}
-              <div className="pt-2 border-t border-border flex justify-between font-semibold">
-                <span>Total</span>
-                <span>${totalPrice.toFixed(2)}</span>
+              <div className="pt-2 border-t border-border space-y-1">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span>{formatPrice(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Delivery</span>
+                  <span>{deliveryFee === 0 ? 'FREE' : formatPrice(deliveryFee || 0)}</span>
+                </div>
+                <div className="pt-2 border-t border-border flex justify-between font-semibold">
+                  <span>Total</span>
+                  <span className="text-primary">{formatPrice(orderTotal)}</span>
+                </div>
               </div>
             </div>
           )}
 
           {/* Delivery info */}
           <div className="pt-4 border-t border-border space-y-3">
-            <div className="flex items-start gap-3">
-              <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
-              <div>
-                <p className="text-sm text-muted-foreground">Delivery Date</p>
-                <p className="font-medium">{formatDate(deliveryDate)}</p>
+            <h3 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
+              Delivery Information
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 print:grid-cols-2">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <Calendar className="h-5 w-5 text-muted-foreground mt-0.5 print:hidden" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Delivery Date</p>
+                    <p className="font-medium">{formatDate(deliveryDate)}</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Clock className="h-5 w-5 text-muted-foreground mt-0.5 print:hidden" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Time Slot</p>
+                    <p className="font-medium">
+                      {timeSlot ? timeSlotLabels[timeSlot] : 'Not specified'}
+                    </p>
+                  </div>
+                </div>
+                {deliveryType && (
+                  <div>
+                    <p className="text-sm text-muted-foreground">Delivery Type</p>
+                    <p className="font-medium capitalize">{deliveryType.replace('-', ' ')}</p>
+                  </div>
+                )}
               </div>
+              {address.recipientName && (
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-muted-foreground mt-0.5 print:hidden" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Delivering to</p>
+                    <p className="font-medium">{address.recipientName}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {address.street}
+                      {address.apt && `, ${address.apt}`}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {address.city}, {address.state} {address.zip}
+                    </p>
+                    {address.phone && (
+                      <p className="text-sm text-muted-foreground mt-1">📱 {address.phone}</p>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="flex items-start gap-3">
-              <Clock className="h-5 w-5 text-muted-foreground mt-0.5" />
-              <div>
-                <p className="text-sm text-muted-foreground">Time Slot</p>
-                <p className="font-medium">
-                  {timeSlot ? timeSlotLabels[timeSlot] : 'Not specified'}
-                </p>
-              </div>
-            </div>
-            {address.recipientName && (
-              <div>
-                <p className="text-sm text-muted-foreground">Delivering to</p>
-                <p className="font-medium">{address.recipientName}</p>
+            {address.instructions && (
+              <div className="bg-secondary/50 rounded-lg p-3 mt-2">
                 <p className="text-sm text-muted-foreground">
-                  {address.street}
-                  {address.apt && `, ${address.apt}`}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {address.city}, {address.state} {address.zip}
+                  <span className="font-medium">Delivery Instructions:</span> {address.instructions}
                 </p>
               </div>
             )}
           </div>
         </div>
 
-        {/* Create Account Section - Only for guests */}
+        {/* Estimated Delivery Notice */}
+        <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6 print:p-3">
+          <p className="text-sm text-center">
+            <span className="font-medium">🌷 Estimated Delivery:</span>{' '}
+            {formatDate(deliveryDate)} between {timeSlot ? timeSlotLabels[timeSlot] : 'your selected time'}
+          </p>
+        </div>
+
+        {/* Create Account Section - Only for guests (hide on print) */}
         {!session?.user && !accountCreated && (
-          <div className="bg-secondary/30 border border-border rounded-lg p-6 mb-6">
+          <div className="bg-secondary/30 border border-border rounded-lg p-6 mb-6 print:hidden">
             <h2 className="text-lg font-semibold mb-2">
               Create an account to track your orders
             </h2>
@@ -232,9 +304,9 @@ function ConfirmationContent() {
           </div>
         )}
 
-        {/* Account Created Success */}
+        {/* Account Created Success (hide on print) */}
         {accountCreated && (
-          <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6">
+          <div className="bg-green-50 border border-green-200 rounded-lg p-6 mb-6 print:hidden">
             <div className="flex items-center gap-2 text-green-700">
               <CheckCircle className="h-5 w-5" />
               <p className="font-medium">Account created successfully!</p>
@@ -245,8 +317,8 @@ function ConfirmationContent() {
           </div>
         )}
 
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        {/* Actions (hide on print) */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-center print:hidden">
           {session?.user && (
             <Button asChild>
               <Link href="/orders">
@@ -258,6 +330,12 @@ function ConfirmationContent() {
           <Button variant="outline" asChild>
             <Link href="/shop">Continue Shopping</Link>
           </Button>
+        </div>
+
+        {/* Print Footer */}
+        <div className="hidden print:block mt-8 pt-4 border-t border-gray-300 text-center text-sm text-gray-500">
+          <p>Thank you for choosing Beky&apos;s Flower Bootique! 🌸</p>
+          <p className="mt-1">Questions? Contact us at orders@bekysflowerboutique.com</p>
         </div>
       </div>
     </div>
