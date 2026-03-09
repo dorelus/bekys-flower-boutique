@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, ShoppingBag, Package } from "lucide-react"
+import { Menu, ShoppingBag, Package, Settings } from "lucide-react"
 import { useSession } from "next-auth/react"
 import { useHydratedCart } from "@/stores/cart-store"
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/sheet"
 import { CartSheet, CartSheetTrigger } from "@/components/cart"
 import { UserMenu, LoginDialog, RegisterDialog } from "@/components/auth"
+import { isAdminEmail } from "@/lib/auth"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -34,6 +35,7 @@ export function Header() {
   const { data: session, status } = useSession()
 
   const isAuthenticated = status === 'authenticated' && session?.user
+  const isAdmin = isAuthenticated && session.user.email && isAdminEmail(session.user.email)
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -57,6 +59,15 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className="text-sm text-primary font-medium hover:text-primary/80 transition-colors flex items-center gap-1"
+            >
+              <Settings className="h-3.5 w-3.5" />
+              Admin
+            </Link>
+          )}
         </nav>
 
         {/* Right side: User Menu + Cart + Mobile Menu */}
@@ -108,6 +119,16 @@ export function Header() {
                       <Package className="h-5 w-5" />
                       <span>My Orders</span>
                     </Link>
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 text-lg text-primary font-medium hover:text-primary/80 transition-colors py-2 border-b border-border/50"
+                      >
+                        <Settings className="h-5 w-5" />
+                        <span>Admin Panel</span>
+                      </Link>
+                    )}
                   </>
                 ) : (
                   <button

@@ -389,8 +389,8 @@
         "Verify in browser"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Admin layout with sidebar, dashboard with stats cards (orders/revenue/pending/products), orders list with filtering/sorting/search, order detail with status timeline, status transitions with confirmation dialog, admin role protection via NextAuth",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -401,7 +401,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": []
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-09T19:50:00Z"
     },
     {
       "id": "US-012",

@@ -150,7 +150,7 @@ export default function OrdersPage() {
   }
 
   // Get user's orders
-  const orders = getOrdersByEmail(session.user.email)
+  const orders = getOrdersByEmail(session.user.email ?? '')
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">

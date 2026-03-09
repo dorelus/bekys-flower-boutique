@@ -11,8 +11,24 @@ const mockUsers = [
     email: 'beky@flowers.com',
     password: 'password123',
     name: 'Beky',
+    role: 'admin' as const,
+  },
+  {
+    id: '2',
+    email: 'customer@example.com',
+    password: 'password123',
+    name: 'Test Customer',
+    role: 'customer' as const,
   },
 ]
+
+/**
+ * Check if email is admin
+ * TODO: Replace with proper RBAC when database is available
+ */
+export function isAdminEmail(email: string): boolean {
+  return email === 'beky@flowers.com'
+}
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -37,6 +53,7 @@ export const authOptions: NextAuthOptions = {
             id: user.id,
             email: user.email,
             name: user.name,
+            role: user.role,
           }
         }
 
@@ -55,31 +72,16 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id
+        token.role = user.role
       }
       return token
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string
+        session.user.role = token.role as string
       }
       return session
     },
   },
-}
-
-// Extend next-auth types
-declare module 'next-auth' {
-  interface Session {
-    user: {
-      id: string
-      email: string
-      name: string
-    }
-  }
-}
-
-declare module 'next-auth/jwt' {
-  interface JWT {
-    id: string
-  }
 }

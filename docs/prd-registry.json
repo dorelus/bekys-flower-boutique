@@ -11,8 +11,8 @@
       "updatedAt": "2026-03-09",
       "startedAt": "2026-03-09T17:29:45Z",
       "storyCount": 12,
-      "storiesCompleted": 10,
-      "currentStory": "US-011",
+      "storiesCompleted": 11,
+      "currentStory": "US-012",
       "summary": "Full MVP e-commerce flower shop: catalog, custom bouquet builder, handwritten notes, delivery scheduling, Stripe payments, guest checkout, admin panel"
     }
   ]
