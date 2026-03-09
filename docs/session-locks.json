@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "locks": [
+    {
+      "sessionId": "session-20260309-172945",
+      "prdId": "prd-mvp-launch",
+      "currentStory": "US-001",
+      "status": "in_progress",
+      "startedAt": "2026-03-09T17:29:45Z",
+      "heartbeat": "2026-03-09T17:29:45Z"
+    }
+  ]
+}

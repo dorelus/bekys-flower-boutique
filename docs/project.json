@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "projectId": "bekys-flower-bootique",
+  "projectName": "Bekys Flower Bootique",
+  "description": "Online flower shop where customers can build custom bouquets — pick flowers by type, color, and amount, customize their bucket, add handwritten notes, and get delivery to an address.",
+  "stack": {
+    "language": "typescript",
+    "framework": "nextjs",
+    "version": "14",
+    "runtime": "node",
+    "database": {
+      "type": "postgresql",
+      "client": "prisma",
+      "local": true,
+      "docker": true
+    },
+    "styling": "tailwindcss",
+    "ui": "shadcn-ui",
+    "stateManagement": "zustand",
+    "payments": "stripe",
+    "email": "resend"
+  },
+  "apps": {
+    "web": {
+      "framework": "nextjs",
+      "port": 4002,
+      "path": "."
+    }
+  },
+  "commands": {
+    "dev": "npm run dev",
+    "build": "npm run build",
+    "test": "npm test",
+    "lint": "npm run lint",
+    "dbUp": "docker compose up -d db",
+    "dbMigrate": "npx prisma migrate dev",
+    "dbSeed": "npx prisma db seed",
+    "dbStudio": "npx prisma studio"
+  },
+  "capabilities": {
+    "authentication": true,
+    "api": true,
+    "crud": true,
+    "multiTenant": false,
+    "realtime": false,
+    "ai": false
+  },
+  "integrations": [
+    {
+      "name": "stripe",
+      "purpose": "Payment processing for flower orders"
+    },
+    {
+      "name": "resend",
+      "purpose": "Order confirmation and delivery notification emails"
+    }
+  ],
+  "git": {
+    "defaultBranch": "main",
+    "autoCommit": "onStoryComplete",
+    "agentWorkflow": {
+      "workBranch": "main",
+      "pushTo": "main",
+      "createPrTo": "main",
+      "requiresHumanApproval": []
+    }
+  },
+  "planning": {
+    "considerations": [
+      {
+        "id": "local-dev",
+        "description": "All infrastructure runs locally via Docker — no cloud dependencies for dev"
+      },
+      {
+        "id": "image-handling",
+        "description": "Product images for flowers need local storage strategy"
+      }
+    ]
+  }
+}
