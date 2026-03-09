@@ -322,8 +322,8 @@
         "Verify in browser"
       ],
       "priority": 9,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Mock Stripe payment form with card formatting, brand detection, Luhn validation; 3-step checkout (delivery > review > payment); mock API routes for create/confirm payment and webhook placeholder; test card support (4242 success, 4000002 declined)",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -336,7 +336,9 @@
       "considerations": [],
       "requiredCredentials": [
         "stripe"
-      ]
+      ],
+      "status": "completed",
+      "completedAt": "2026-03-09T19:10:00Z"
     },
     {
       "id": "US-010",

@@ -15,7 +15,8 @@ type Step = {
 const steps: Step[] = [
   { id: 'cart', label: 'Cart', icon: ShoppingCart, href: '/cart' },
   { id: 'delivery', label: 'Delivery', icon: Truck },
-  { id: 'review', label: 'Review & Pay', icon: CreditCard },
+  { id: 'review', label: 'Review', icon: Check },
+  { id: 'payment', label: 'Payment', icon: CreditCard },
 ]
 
 type StepIndicatorProps = {

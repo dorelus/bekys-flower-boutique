@@ -1,10 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useSession } from 'next-auth/react'
-import { ArrowLeft, Loader2, Lock, Mail, MapPin, Calendar, Clock, Package } from 'lucide-react'
+import { ArrowLeft, ChevronRight, Mail, MapPin, Calendar, Clock, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ContactForm } from './contact-form'
 import { useHydratedCart } from '@/stores/cart-store'
@@ -26,10 +25,10 @@ const timeSlotLabels: Record<TimeSlot, string> = {
 
 type ReviewStepProps = {
   onBack: () => void
+  onContinue: () => void
 }
 
-export function ReviewStep({ onBack }: ReviewStepProps) {
-  const router = useRouter()
+export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
   const { data: session } = useSession()
   const { items, totalPrice } = useHydratedCart()
   
@@ -41,10 +40,8 @@ export function ReviewStep({ onBack }: ReviewStepProps) {
   
   const guestEmail = useCheckoutStore((state) => state.guestEmail)
   const setGuestEmail = useCheckoutStore((state) => state.setGuestEmail)
-  const placeOrder = useCheckoutStore((state) => state.placeOrder)
   
   const [emailError, setEmailError] = useState('')
-  const [loading, setLoading] = useState(false)
 
   const deliveryFee = getDeliveryFee(totalPrice)
   const total = totalPrice + deliveryFee
@@ -73,22 +70,13 @@ export function ReviewStep({ onBack }: ReviewStepProps) {
     return true
   }
 
-  const handlePlaceOrder = async () => {
+  const handleContinueToPayment = () => {
     // Validate email for guests
     if (!session?.user && !validateEmail(guestEmail)) {
       return
     }
 
-    setLoading(true)
-
-    // Simulate order processing
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    // Place the order
-    const { orderId, orderNumber } = placeOrder()
-
-    // Redirect to confirmation page
-    router.push(`/checkout/confirmation?orderId=${orderId}&orderNumber=${orderNumber}`)
+    onContinue()
   }
 
   return (
@@ -134,7 +122,6 @@ export function ReviewStep({ onBack }: ReviewStepProps) {
                   if (emailError) validateEmail(email)
                 }}
                 error={emailError}
-                disabled={loading}
               />
             )}
           </section>
@@ -257,24 +244,14 @@ export function ReviewStep({ onBack }: ReviewStepProps) {
             <Button
               size="lg"
               className="w-full"
-              onClick={handlePlaceOrder}
-              disabled={loading}
+              onClick={handleContinueToPayment}
             >
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                <>
-                  <Lock className="mr-2 h-4 w-4" />
-                  Place Order
-                </>
-              )}
+              Continue to Payment
+              <ChevronRight className="ml-2 h-4 w-4" />
             </Button>
             
             <p className="text-xs text-center text-muted-foreground">
-              By placing your order, you agree to our terms and conditions
+              You&apos;ll enter your payment details on the next step
             </p>
           </div>
         </div>

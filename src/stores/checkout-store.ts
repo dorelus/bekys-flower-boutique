@@ -2,7 +2,10 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
 /** Checkout step identifiers */
-export type CheckoutStep = 'delivery' | 'review'
+export type CheckoutStep = 'delivery' | 'review' | 'payment'
+
+/** Payment processing status */
+export type PaymentStatus = 'idle' | 'processing' | 'succeeded' | 'failed'
 
 type CheckoutState = {
   // Current step
@@ -10,6 +13,11 @@ type CheckoutState = {
   
   // Guest contact info
   guestEmail: string
+  
+  // Payment state
+  paymentStatus: PaymentStatus
+  paymentError: string | null
+  paymentIntentId: string | null
   
   // Order completion state
   orderPlaced: boolean
@@ -22,21 +30,12 @@ type CheckoutState = {
   // Actions
   setStep: (step: CheckoutStep) => void
   setGuestEmail: (email: string) => void
-  placeOrder: () => { orderId: string; orderNumber: string }
+  setPaymentStatus: (status: PaymentStatus) => void
+  setPaymentError: (error: string | null) => void
+  setPaymentIntentId: (id: string | null) => void
+  placeOrder: (orderId: string, orderNumber: string) => void
   resetCheckout: () => void
   setHydrated: (hydrated: boolean) => void
-}
-
-/** Generate a random order ID */
-function generateOrderId(): string {
-  return `ord_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
-}
-
-/** Generate a human-readable order number */
-function generateOrderNumber(): string {
-  const year = new Date().getFullYear()
-  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0')
-  return `BFB-${year}-${random}`
 }
 
 export const useCheckoutStore = create<CheckoutState>()(
@@ -44,6 +43,9 @@ export const useCheckoutStore = create<CheckoutState>()(
     (set) => ({
       currentStep: 'delivery',
       guestEmail: '',
+      paymentStatus: 'idle',
+      paymentError: null,
+      paymentIntentId: null,
       orderPlaced: false,
       orderId: null,
       orderNumber: null,
@@ -61,21 +63,33 @@ export const useCheckoutStore = create<CheckoutState>()(
         set({ guestEmail: email })
       },
 
-      placeOrder: () => {
-        const orderId = generateOrderId()
-        const orderNumber = generateOrderNumber()
+      setPaymentStatus: (status) => {
+        set({ paymentStatus: status })
+      },
+
+      setPaymentError: (error) => {
+        set({ paymentError: error })
+      },
+
+      setPaymentIntentId: (id) => {
+        set({ paymentIntentId: id })
+      },
+
+      placeOrder: (orderId: string, orderNumber: string) => {
         set({
           orderPlaced: true,
           orderId,
           orderNumber,
         })
-        return { orderId, orderNumber }
       },
 
       resetCheckout: () => {
         set({
           currentStep: 'delivery',
           guestEmail: '',
+          paymentStatus: 'idle',
+          paymentError: null,
+          paymentIntentId: null,
           orderPlaced: false,
           orderId: null,
           orderNumber: null,
@@ -106,6 +120,9 @@ export function useHydratedCheckout() {
   const hydrated = useCheckoutStore((state) => state.hydrated)
   const currentStep = useCheckoutStore((state) => state.currentStep)
   const guestEmail = useCheckoutStore((state) => state.guestEmail)
+  const paymentStatus = useCheckoutStore((state) => state.paymentStatus)
+  const paymentError = useCheckoutStore((state) => state.paymentError)
+  const paymentIntentId = useCheckoutStore((state) => state.paymentIntentId)
   const orderPlaced = useCheckoutStore((state) => state.orderPlaced)
   const orderId = useCheckoutStore((state) => state.orderId)
   const orderNumber = useCheckoutStore((state) => state.orderNumber)
@@ -114,6 +131,9 @@ export function useHydratedCheckout() {
     hydrated,
     currentStep: hydrated ? currentStep : 'delivery',
     guestEmail: hydrated ? guestEmail : '',
+    paymentStatus: hydrated ? paymentStatus : 'idle',
+    paymentError: hydrated ? paymentError : null,
+    paymentIntentId: hydrated ? paymentIntentId : null,
     orderPlaced: hydrated ? orderPlaced : false,
     orderId: hydrated ? orderId : null,
     orderNumber: hydrated ? orderNumber : null,

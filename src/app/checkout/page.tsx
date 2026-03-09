@@ -1,9 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import { ArrowLeft, ShoppingBag, ChevronRight } from 'lucide-react'
-import { useHydratedCart } from '@/stores/cart-store'
+import { useHydratedCart, useCartStore } from '@/stores/cart-store'
 import { useDeliveryStore } from '@/stores/delivery-store'
 import { useCheckoutStore, useHydratedCheckout } from '@/stores/checkout-store'
 import type { DeliveryAddress } from '@/types/delivery'
@@ -17,10 +19,16 @@ import {
   validateAddress,
   StepIndicator,
   ReviewStep,
+  PaymentForm,
+  OrderReviewCompact,
 } from '@/components/checkout'
+import type { CardData } from '@/components/checkout/payment-form'
 
 export default function CheckoutPage() {
+  const router = useRouter()
+  const { data: session } = useSession()
   const { items, totalPrice, hydrated: cartHydrated } = useHydratedCart()
+  const clearCart = useCartStore((state) => state.clearCart)
   
   // Delivery store
   const deliveryType = useDeliveryStore((state) => state.deliveryType)
@@ -33,10 +41,19 @@ export default function CheckoutPage() {
   const setTimeSlot = useDeliveryStore((state) => state.setTimeSlot)
   const setAddress = useDeliveryStore((state) => state.setAddress)
   const getDeliveryFee = useDeliveryStore((state) => state.getDeliveryFee)
+  const clearDelivery = useDeliveryStore((state) => state.clearDelivery)
   
   // Checkout store
-  const { currentStep, hydrated: checkoutHydrated } = useHydratedCheckout()
+  const { currentStep, guestEmail, paymentError, hydrated: checkoutHydrated } = useHydratedCheckout()
   const setStep = useCheckoutStore((state) => state.setStep)
+  const setPaymentStatus = useCheckoutStore((state) => state.setPaymentStatus)
+  const setPaymentError = useCheckoutStore((state) => state.setPaymentError)
+  const setPaymentIntentId = useCheckoutStore((state) => state.setPaymentIntentId)
+  const placeOrder = useCheckoutStore((state) => state.placeOrder)
+  const resetCheckout = useCheckoutStore((state) => state.resetCheckout)
+  
+  // Payment state
+  const [paymentSuccess, setPaymentSuccess] = useState(false)
   
   // Form validation state
   const [addressErrors, setAddressErrors] = useState<Partial<Record<keyof DeliveryAddress, string>>>({})
@@ -131,6 +148,93 @@ export default function CheckoutPage() {
   const handleBackToDelivery = () => {
     setStep('delivery')
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleContinueToPayment = () => {
+    setStep('payment')
+    setPaymentError(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleBackToReview = () => {
+    setStep('review')
+    setPaymentError(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handlePayment = async (cardData: CardData) => {
+    const customerEmail = session?.user?.email || guestEmail
+    
+    try {
+      setPaymentStatus('processing')
+      setPaymentError(null)
+      
+      // Step 1: Create payment intent
+      const createResponse = await fetch('/api/checkout/create-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: total,
+          currency: 'usd',
+          items: items.map((item) => ({
+            id: item.id,
+            name: item.name,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+          })),
+          deliveryType,
+          customerEmail,
+        }),
+      })
+      
+      if (!createResponse.ok) {
+        const errorData = await createResponse.json()
+        throw new Error(errorData.error || 'Failed to create payment')
+      }
+      
+      const { paymentIntentId } = await createResponse.json()
+      setPaymentIntentId(paymentIntentId)
+      
+      // Step 2: Confirm payment
+      const confirmResponse = await fetch('/api/checkout/confirm-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          paymentIntentId,
+          ...cardData,
+        }),
+      })
+      
+      const confirmData = await confirmResponse.json()
+      
+      if (confirmData.status === 'failed') {
+        setPaymentStatus('failed')
+        setPaymentError(confirmData.error || 'Payment failed')
+        return
+      }
+      
+      // Payment succeeded!
+      setPaymentStatus('succeeded')
+      setPaymentSuccess(true)
+      
+      // Update order state
+      placeOrder(confirmData.orderId, confirmData.orderNumber)
+      
+      // Clear cart and delivery after successful payment
+      clearCart()
+      clearDelivery()
+      
+      // Redirect to confirmation after brief delay (for success animation)
+      setTimeout(() => {
+        resetCheckout()
+        router.push(`/checkout/confirmation?orderId=${confirmData.orderId}&orderNumber=${confirmData.orderNumber}`)
+      }, 1500)
+      
+    } catch (error) {
+      console.error('Payment error:', error)
+      setPaymentStatus('failed')
+      setPaymentError(error instanceof Error ? error.message : 'An unexpected error occurred')
+    }
   }
 
   return (
@@ -307,7 +411,54 @@ export default function CheckoutPage() {
 
       {/* Review Step */}
       {currentStep === 'review' && (
-        <ReviewStep onBack={handleBackToDelivery} />
+        <ReviewStep onBack={handleBackToDelivery} onContinue={handleContinueToPayment} />
+      )}
+
+      {/* Payment Step */}
+      {currentStep === 'payment' && (
+        <div className="space-y-8">
+          {/* Back button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleBackToReview}
+            className="mb-4"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Review
+          </Button>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Payment Form */}
+            <div className="lg:col-span-2">
+              <div className="bg-card border border-border rounded-lg p-6">
+                <h2 className="text-lg font-semibold mb-6">Payment Details</h2>
+                <PaymentForm
+                  amount={total}
+                  onSubmit={handlePayment}
+                  error={paymentError}
+                  success={paymentSuccess}
+                />
+              </div>
+            </div>
+
+            {/* Compact Order Summary */}
+            <div className="lg:sticky lg:top-24 h-fit">
+              <OrderReviewCompact
+                items={items}
+                subtotal={totalPrice}
+                deliveryFee={deliveryFee}
+                total={total}
+                deliveryType={deliveryType}
+                deliveryDate={deliveryDate}
+                timeSlot={timeSlot}
+                address={address}
+                onEditItems={() => router.push('/cart')}
+                onEditDelivery={handleBackToDelivery}
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )
