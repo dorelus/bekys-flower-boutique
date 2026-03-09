@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, ShoppingBag, ChevronRight } from 'lucide-react'
 import { useHydratedCart } from '@/stores/cart-store'
 import { useDeliveryStore } from '@/stores/delivery-store'
+import { useCheckoutStore, useHydratedCheckout } from '@/stores/checkout-store'
 import type { DeliveryAddress } from '@/types/delivery'
 import { Button } from '@/components/ui/button'
 import {
@@ -14,6 +15,8 @@ import {
   AddressForm,
   DeliverySummary,
   validateAddress,
+  StepIndicator,
+  ReviewStep,
 } from '@/components/checkout'
 
 export default function CheckoutPage() {
@@ -31,6 +34,10 @@ export default function CheckoutPage() {
   const setAddress = useDeliveryStore((state) => state.setAddress)
   const getDeliveryFee = useDeliveryStore((state) => state.getDeliveryFee)
   
+  // Checkout store
+  const { currentStep, hydrated: checkoutHydrated } = useHydratedCheckout()
+  const setStep = useCheckoutStore((state) => state.setStep)
+  
   // Form validation state
   const [addressErrors, setAddressErrors] = useState<Partial<Record<keyof DeliveryAddress, string>>>({})
   const [attemptedSubmit, setAttemptedSubmit] = useState(false)
@@ -43,7 +50,7 @@ export default function CheckoutPage() {
   }, [address, attemptedSubmit])
 
   // Loading state
-  if (!cartHydrated || !hydrated) {
+  if (!cartHydrated || !hydrated || !checkoutHydrated) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="animate-pulse">
@@ -91,12 +98,11 @@ export default function CheckoutPage() {
   const deliveryFee = getDeliveryFee(totalPrice)
   const total = totalPrice + deliveryFee
 
-  const handleContinue = () => {
+  const handleContinueToReview = () => {
     setAttemptedSubmit(true)
     
     // Validate all required fields
     if (!deliveryType) {
-      // Scroll to delivery type section
       document.getElementById('delivery-type')?.scrollIntoView({ behavior: 'smooth' })
       return
     }
@@ -117,15 +123,20 @@ export default function CheckoutPage() {
       return
     }
     
-    // All valid - proceed to payment (US-008)
-    // For now, show a placeholder
-    alert('Delivery details saved! Payment integration coming in US-008.')
+    // All valid - proceed to review step
+    setStep('review')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleBackToDelivery = () => {
+    setStep('delivery')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 pb-32 lg:pb-12">
       {/* Header */}
-      <div className="flex items-center gap-4 mb-8">
+      <div className="flex items-center gap-4 mb-4">
         <Button asChild variant="ghost" size="icon">
           <Link href="/cart">
             <ArrowLeft className="h-5 w-5" />
@@ -135,159 +146,169 @@ export default function CheckoutPage() {
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
             Checkout
           </h1>
-          <p className="text-muted-foreground text-sm">
-            Delivery Scheduling
-          </p>
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
-        {/* Main Form */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* Step 1: Delivery Type */}
-          <section id="delivery-type">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
-                1
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Delivery Type
-              </h2>
-            </div>
-            <DeliveryTypeSelector
-              selected={deliveryType}
-              subtotal={totalPrice}
-              onSelect={setDeliveryType}
-            />
-            {attemptedSubmit && !deliveryType && (
-              <p className="text-sm text-destructive mt-2">
-                Please select a delivery type
-              </p>
-            )}
-          </section>
+      {/* Step Indicator */}
+      <StepIndicator currentStep={currentStep} />
 
-          {/* Step 2: Delivery Date */}
-          <section id="delivery-date">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
-                2
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Delivery Date
-              </h2>
-            </div>
-            {deliveryType ? (
-              <>
-                <DatePicker
-                  deliveryType={deliveryType}
-                  selected={deliveryDate}
-                  onSelect={setDeliveryDate}
+      {/* Delivery Step */}
+      {currentStep === 'delivery' && (
+        <>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Main Form */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Step 1: Delivery Type */}
+              <section id="delivery-type">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+                    1
+                  </div>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Delivery Type
+                  </h2>
+                </div>
+                <DeliveryTypeSelector
+                  selected={deliveryType}
+                  subtotal={totalPrice}
+                  onSelect={setDeliveryType}
                 />
-                {attemptedSubmit && !deliveryDate && (
+                {attemptedSubmit && !deliveryType && (
                   <p className="text-sm text-destructive mt-2">
-                    Please select a delivery date
+                    Please select a delivery type
                   </p>
                 )}
-              </>
-            ) : (
-              <div className="p-8 text-center border border-dashed border-border rounded-lg">
-                <p className="text-muted-foreground">
-                  Select a delivery type first
-                </p>
-              </div>
-            )}
-          </section>
+              </section>
 
-          {/* Step 3: Time Slot */}
-          <section id="time-slot">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
-                3
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Time Slot
-              </h2>
-            </div>
-            {deliveryDate ? (
-              <>
-                <TimeSlotSelector
-                  selected={timeSlot}
-                  onSelect={setTimeSlot}
-                />
-                {attemptedSubmit && !timeSlot && (
-                  <p className="text-sm text-destructive mt-2">
-                    Please select a time slot
-                  </p>
+              {/* Step 2: Delivery Date */}
+              <section id="delivery-date">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+                    2
+                  </div>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Delivery Date
+                  </h2>
+                </div>
+                {deliveryType ? (
+                  <>
+                    <DatePicker
+                      deliveryType={deliveryType}
+                      selected={deliveryDate}
+                      onSelect={setDeliveryDate}
+                    />
+                    {attemptedSubmit && !deliveryDate && (
+                      <p className="text-sm text-destructive mt-2">
+                        Please select a delivery date
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="p-8 text-center border border-dashed border-border rounded-lg">
+                    <p className="text-muted-foreground">
+                      Select a delivery type first
+                    </p>
+                  </div>
                 )}
-              </>
-            ) : (
-              <div className="p-8 text-center border border-dashed border-border rounded-lg">
-                <p className="text-muted-foreground">
-                  Select a delivery date first
-                </p>
-              </div>
-            )}
-          </section>
+              </section>
 
-          {/* Step 4: Delivery Address */}
-          <section id="address-form">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
-                4
+              {/* Step 3: Time Slot */}
+              <section id="time-slot">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+                    3
+                  </div>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Time Slot
+                  </h2>
+                </div>
+                {deliveryDate ? (
+                  <>
+                    <TimeSlotSelector
+                      selected={timeSlot}
+                      onSelect={setTimeSlot}
+                    />
+                    {attemptedSubmit && !timeSlot && (
+                      <p className="text-sm text-destructive mt-2">
+                        Please select a time slot
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="p-8 text-center border border-dashed border-border rounded-lg">
+                    <p className="text-muted-foreground">
+                      Select a delivery date first
+                    </p>
+                  </div>
+                )}
+              </section>
+
+              {/* Step 4: Delivery Address */}
+              <section id="address-form">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+                    4
+                  </div>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Delivery Address
+                  </h2>
+                </div>
+                <div className="bg-card border border-border rounded-lg p-6">
+                  <AddressForm
+                    address={address}
+                    onChange={setAddress}
+                    errors={addressErrors}
+                  />
+                </div>
+              </section>
+
+              {/* Continue Button - Desktop */}
+              <div className="hidden lg:block pt-4">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  onClick={handleContinueToReview}
+                >
+                  Continue to Review
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
               </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Delivery Address
-              </h2>
             </div>
-            <div className="bg-card border border-border rounded-lg p-6">
-              <AddressForm
+
+            {/* Sidebar - Order Summary */}
+            <div className="hidden lg:block">
+              <DeliverySummary
+                deliveryType={deliveryType}
+                deliveryDate={deliveryDate}
+                timeSlot={timeSlot}
                 address={address}
-                onChange={setAddress}
-                errors={addressErrors}
+                subtotal={totalPrice}
               />
             </div>
-          </section>
-
-          {/* Continue Button - Desktop */}
-          <div className="hidden lg:block pt-4">
-            <Button
-              size="lg"
-              className="w-full sm:w-auto"
-              onClick={handleContinue}
-            >
-              Continue to Payment
-              <ChevronRight className="h-4 w-4 ml-2" />
-            </Button>
           </div>
-        </div>
 
-        {/* Sidebar - Order Summary */}
-        <div className="hidden lg:block">
-          <DeliverySummary
-            deliveryType={deliveryType}
-            deliveryDate={deliveryDate}
-            timeSlot={timeSlot}
-            address={address}
-            subtotal={totalPrice}
-          />
-        </div>
-      </div>
-
-      {/* Mobile Sticky Footer */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 lg:hidden z-40">
-        <div className="container mx-auto flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm text-muted-foreground">Total</p>
-            <p className="text-lg font-semibold text-foreground">
-              ${total.toFixed(2)}
-            </p>
+          {/* Mobile Sticky Footer */}
+          <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 lg:hidden z-40">
+            <div className="container mx-auto flex items-center justify-between gap-4">
+              <div>
+                <p className="text-sm text-muted-foreground">Total</p>
+                <p className="text-lg font-semibold text-foreground">
+                  ${total.toFixed(2)}
+                </p>
+              </div>
+              <Button size="lg" onClick={handleContinueToReview}>
+                Continue
+                <ChevronRight className="h-4 w-4 ml-2" />
+              </Button>
+            </div>
           </div>
-          <Button size="lg" onClick={handleContinue}>
-            Continue
-            <ChevronRight className="h-4 w-4 ml-2" />
-          </Button>
-        </div>
-      </div>
+        </>
+      )}
+
+      {/* Review Step */}
+      {currentStep === 'review' && (
+        <ReviewStep onBack={handleBackToDelivery} />
+      )}
     </div>
   )
 }

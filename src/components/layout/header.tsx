@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, ShoppingBag } from "lucide-react"
+import { Menu, ShoppingBag, Package } from "lucide-react"
+import { useSession } from "next-auth/react"
 import { useHydratedCart } from "@/stores/cart-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { CartSheet, CartSheetTrigger } from "@/components/cart"
+import { UserMenu, LoginDialog, RegisterDialog } from "@/components/auth"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -26,7 +28,12 @@ const navLinks = [
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [cartSheetOpen, setCartSheetOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [registerOpen, setRegisterOpen] = useState(false)
   const { totalItems, hydrated } = useHydratedCart()
+  const { data: session, status } = useSession()
+
+  const isAuthenticated = status === 'authenticated' && session?.user
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -52,8 +59,13 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Right side: Cart + Mobile Menu */}
+        {/* Right side: User Menu + Cart + Mobile Menu */}
         <div className="flex items-center gap-2">
+          {/* User Menu - Desktop */}
+          <div className="hidden md:block">
+            <UserMenu />
+          </div>
+
           {/* Cart Icon - opens CartSheet */}
           <CartSheetTrigger onClick={() => setCartSheetOpen(true)} />
           <CartSheet open={cartSheetOpen} onOpenChange={setCartSheetOpen} />
@@ -84,6 +96,31 @@ export function Header() {
                     {link.label}
                   </Link>
                 ))}
+                
+                {/* Auth links for mobile */}
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      href="/orders"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50"
+                    >
+                      <Package className="h-5 w-5" />
+                      <span>My Orders</span>
+                    </Link>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false)
+                      setLoginOpen(true)
+                    }}
+                    className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50 text-left"
+                  >
+                    Sign In
+                  </button>
+                )}
+                
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false)
@@ -102,6 +139,18 @@ export function Header() {
           </Sheet>
         </div>
       </div>
+
+      {/* Login/Register Dialogs for mobile */}
+      <LoginDialog
+        open={loginOpen}
+        onOpenChange={setLoginOpen}
+        onSwitchToRegister={() => setRegisterOpen(true)}
+      />
+      <RegisterDialog
+        open={registerOpen}
+        onOpenChange={setRegisterOpen}
+        onSwitchToLogin={() => setLoginOpen(true)}
+      />
     </header>
   )
 }
