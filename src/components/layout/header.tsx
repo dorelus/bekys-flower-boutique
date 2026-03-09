@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Menu, ShoppingBag } from "lucide-react"
-import { useCartStore } from "@/stores/cart-store"
+import { useHydratedCart } from "@/stores/cart-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -13,6 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { CartSheet, CartSheetTrigger } from "@/components/cart"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -24,7 +25,8 @@ const navLinks = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const totalItems = useCartStore((state) => state.totalItems())
+  const [cartSheetOpen, setCartSheetOpen] = useState(false)
+  const { totalItems, hydrated } = useHydratedCart()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -52,20 +54,9 @@ export function Header() {
 
         {/* Right side: Cart + Mobile Menu */}
         <div className="flex items-center gap-2">
-          {/* Cart Icon */}
-          <Link href="/cart">
-            <Button variant="ghost" size="icon" className="relative">
-              <ShoppingBag className="h-5 w-5" />
-              {totalItems > 0 && (
-                <Badge
-                  className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
-                >
-                  {totalItems}
-                </Badge>
-              )}
-              <span className="sr-only">Cart</span>
-            </Button>
-          </Link>
+          {/* Cart Icon - opens CartSheet */}
+          <CartSheetTrigger onClick={() => setCartSheetOpen(true)} />
+          <CartSheet open={cartSheetOpen} onOpenChange={setCartSheetOpen} />
 
           {/* Mobile Menu */}
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -93,17 +84,19 @@ export function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <Link
-                  href="/cart"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50"
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false)
+                    setCartSheetOpen(true)
+                  }}
+                  className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50 text-left"
                 >
                   <ShoppingBag className="h-5 w-5" />
                   <span>Cart</span>
-                  {totalItems > 0 && (
+                  {hydrated && totalItems > 0 && (
                     <Badge className="ml-auto">{totalItems}</Badge>
                   )}
-                </Link>
+                </button>
               </nav>
             </SheetContent>
           </Sheet>
