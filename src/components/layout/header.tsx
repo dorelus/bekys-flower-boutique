@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Menu, ShoppingBag, Package, Settings, Check } from "lucide-react"
 import { useSession } from "next-auth/react"
 import { useHydratedCart } from "@/stores/cart-store"
@@ -27,14 +27,6 @@ import { isAdminEmail } from "@/lib/auth"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import { locales, type Locale } from "@/i18n/config"
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/custom", label: "Custom Bouquet" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const
-
 const localeConfig: Record<Locale, { label: string; flag: string }> = {
   ro: { label: "Română", flag: "🇷🇴" },
   en: { label: "English", flag: "🇬🇧" },
@@ -53,6 +45,15 @@ export function Header() {
   const locale = useLocale() as Locale
   const router = useRouter()
   const pathname = usePathname()
+  const t = useTranslations()
+
+  const navLinks = [
+    { href: "/", label: t("nav.home") },
+    { href: "/shop", label: t("nav.shop") },
+    { href: "/custom", label: t("nav.customBouquet") },
+    { href: "/about", label: t("nav.about") },
+    { href: "/contact", label: t("nav.contact") },
+  ] as const
 
   const isAuthenticated = status === 'authenticated' && session?.user
   const isAdmin = isAuthenticated && session.user.email && isAdminEmail(session.user.email)
@@ -72,7 +73,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <span className="text-2xl">🌸</span>
           <span className="font-semibold text-lg text-foreground">
-            Beky&apos;s Flower Boutique
+            {t("common.brandName")}
           </span>
         </Link>
 
@@ -93,7 +94,7 @@ export function Header() {
               className="text-sm text-primary font-medium hover:text-primary/80 transition-colors flex items-center gap-1"
             >
               <Settings className="h-3.5 w-3.5" />
-              Admin
+              {t("nav.admin")}
             </Link>
           )}
         </nav>
@@ -154,14 +155,14 @@ export function Header() {
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">{t("nav.openMenu")}</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[280px] sm:w-[350px]">
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2">
                   <span className="text-xl">🌸</span>
-                  <span>Menu</span>
+                  <span>{t("nav.menu")}</span>
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-4 mt-8">
@@ -185,7 +186,7 @@ export function Header() {
                       className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50"
                     >
                       <Package className="h-5 w-5" />
-                      <span>My Orders</span>
+                      <span>{t("nav.myOrders")}</span>
                     </Link>
                     {isAdmin && (
                       <Link
@@ -194,7 +195,7 @@ export function Header() {
                         className="flex items-center gap-2 text-lg text-primary font-medium hover:text-primary/80 transition-colors py-2 border-b border-border/50"
                       >
                         <Settings className="h-5 w-5" />
-                        <span>Admin Panel</span>
+                        <span>{t("nav.adminPanel")}</span>
                       </Link>
                     )}
                   </>
@@ -206,7 +207,7 @@ export function Header() {
                     }}
                     className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50 text-left"
                   >
-                    Sign In
+                    {t("nav.signIn")}
                   </button>
                 )}
                 
@@ -218,7 +219,7 @@ export function Header() {
                   className="flex items-center gap-2 text-lg text-foreground hover:text-primary transition-colors py-2 border-b border-border/50 text-left"
                 >
                   <ShoppingBag className="h-5 w-5" />
-                  <span>Cart</span>
+                  <span>{t("nav.cart")}</span>
                   {hydrated && totalItems > 0 && (
                     <Badge className="ml-auto">{totalItems}</Badge>
                   )}
@@ -226,7 +227,7 @@ export function Header() {
 
                 {/* Language Switcher - Mobile */}
                 <div className="flex items-center gap-2 py-2 border-b border-border/50">
-                  <span className="text-lg text-foreground">Language:</span>
+                  <span className="text-lg text-foreground">{t("nav.language")}:</span>
                   <div className="ml-auto flex gap-2">
                     {locales.map((loc) => (
                       <button
@@ -250,7 +251,7 @@ export function Header() {
 
                 {/* Currency Toggle - Mobile */}
                 <div className="flex items-center gap-2 py-2 border-b border-border/50">
-                  <span className="text-lg text-foreground">Currency:</span>
+                  <span className="text-lg text-foreground">{t("nav.currency")}:</span>
                   <div className="ml-auto flex gap-2">
                     {currencies.map((curr) => (
                       <button

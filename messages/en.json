@@ -3,5 +3,64 @@
     "brandName": "Beky's Flower Boutique",
     "loading": "Loading...",
     "error": "Something went wrong"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "customBouquet": "Custom Bouquet",
+    "about": "About",
+    "contact": "Contact",
+    "admin": "Admin",
+    "adminPanel": "Admin Panel",
+    "myOrders": "My Orders",
+    "signIn": "Sign In",
+    "cart": "Cart",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "language": "Language",
+    "currency": "Currency"
+  },
+  "home": {
+    "heroTitle": "Beautiful Bouquets,",
+    "heroHighlight": "Made with Love",
+    "heroDescription": "Handcrafted arrangements for every occasion — or build your own custom bouquet with our fresh, beautiful flowers.",
+    "shopBouquets": "Shop Bouquets",
+    "buildCustom": "Build Custom",
+    "whyChooseUs": "Why Choose Us",
+    "whyChooseUsSubtitle": "We're passionate about bringing joy through beautiful flowers",
+    "freshDaily": "Fresh Daily",
+    "freshDailyDesc": "Our flowers are sourced fresh every morning from local growers and premium suppliers.",
+    "customMade": "Custom Made",
+    "customMadeDesc": "Design your own bouquet with our easy builder — pick your flowers, colors, and style.",
+    "fastDelivery": "Fast Delivery",
+    "fastDeliveryDesc": "Same-day delivery available in your area. Order by 2pm for delivery today."
+  },
+  "footer": {
+    "tagline": "Handcrafted bouquets made with love. Fresh flowers delivered to your door, or build your own custom arrangement.",
+    "quickLinks": "Quick Links",
+    "contactUs": "Contact Us",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "madeWith": "Made with 💕"
+  },
+  "about": {
+    "title": "About Beky's Flower Boutique",
+    "paragraph1": "Welcome to Beky's Flower Boutique, where every bouquet is crafted with love and care. Founded with a passion for bringing beauty into people's lives, our little shop has grown into a beloved destination for flower enthusiasts.",
+    "paragraph2": "We believe that flowers have the power to brighten any day, celebrate special moments, and express emotions words sometimes can't capture. That's why we source only the freshest blooms and arrange them with meticulous attention to detail.",
+    "paragraph3": "Whether you're looking for a ready-made bouquet or want to create something uniquely yours, we're here to help. Our custom bouquet builder lets you become the designer, choosing every flower and color to match your vision.",
+    "quote": "Every flower is a soul blossoming in nature.",
+    "quoteAttribution": "— Gerard de Nerval"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "We'd love to hear from you! Reach out for orders, questions, or just to say hello.",
+    "emailUs": "Email Us",
+    "callUs": "Call Us",
+    "visitUs": "Visit Us",
+    "storeHours": "Store Hours",
+    "weekdays": "Monday - Friday: 9am - 6pm",
+    "saturday": "Saturday: 10am - 5pm",
+    "sunday": "Sunday: Closed"
   }
 }

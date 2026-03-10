@@ -3,5 +3,64 @@
     "brandName": "Beky's Flower Boutique",
     "loading": "Se încarcă...",
     "error": "Ceva nu a mers bine"
+  },
+  "nav": {
+    "home": "Acasă",
+    "shop": "Magazin",
+    "customBouquet": "Buchet Personalizat",
+    "about": "Despre Noi",
+    "contact": "Contact",
+    "admin": "Admin",
+    "adminPanel": "Panou Admin",
+    "myOrders": "Comenzile Mele",
+    "signIn": "Autentificare",
+    "cart": "Coș",
+    "menu": "Meniu",
+    "openMenu": "Deschide meniul",
+    "language": "Limbă",
+    "currency": "Monedă"
+  },
+  "home": {
+    "heroTitle": "Buchete Frumoase,",
+    "heroHighlight": "Făcute cu Dragoste",
+    "heroDescription": "Aranjamente artizanale pentru orice ocazie — sau creează-ți propriul buchet personalizat cu florile noastre proaspete și frumoase.",
+    "shopBouquets": "Vezi Buchetele",
+    "buildCustom": "Creează Buchet",
+    "whyChooseUs": "De Ce Să Ne Alegi",
+    "whyChooseUsSubtitle": "Suntem pasionați de a aduce bucurie prin flori frumoase",
+    "freshDaily": "Proaspete Zilnic",
+    "freshDailyDesc": "Florile noastre sunt aduse proaspete în fiecare dimineață de la cultivatori locali și furnizori premium.",
+    "customMade": "Personalizate",
+    "customMadeDesc": "Creează-ți propriul buchet cu generatorul nostru simplu — alege florile, culorile și stilul.",
+    "fastDelivery": "Livrare Rapidă",
+    "fastDeliveryDesc": "Livrare în aceeași zi disponibilă în zona ta. Comandă înainte de ora 14 pentru livrare azi."
+  },
+  "footer": {
+    "tagline": "Buchete artizanale făcute cu dragoste. Flori proaspete livrate la ușa ta, sau creează-ți propriul aranjament personalizat.",
+    "quickLinks": "Linkuri Rapide",
+    "contactUs": "Contactează-ne",
+    "email": "Email",
+    "phone": "Telefon",
+    "address": "Adresă",
+    "madeWith": "Făcut cu 💕"
+  },
+  "about": {
+    "title": "Despre Beky's Flower Boutique",
+    "paragraph1": "Bine ai venit la Beky's Flower Boutique, unde fiecare buchet este creat cu dragoste și grijă. Fondată cu pasiune pentru a aduce frumusețe în viețile oamenilor, mica noastră florărie a devenit o destinație îndrăgită pentru iubitorii de flori.",
+    "paragraph2": "Credem că florile au puterea de a lumina orice zi, de a celebra momentele speciale și de a exprima emoții pe care cuvintele uneori nu le pot surprinde. De aceea folosim doar cele mai proaspete flori și le aranjăm cu atenție meticuloasă la detalii.",
+    "paragraph3": "Fie că ești în căutarea unui buchet gata făcut sau vrei să creezi ceva unic, suntem aici să te ajutăm. Generatorul nostru de buchete personalizate îți permite să devii designer, alegând fiecare floare și culoare după viziunea ta.",
+    "quote": "Fiecare floare este un suflet care înflorește în natură.",
+    "quoteAttribution": "— Gerard de Nerval"
+  },
+  "contact": {
+    "title": "Contactează-ne",
+    "subtitle": "Ne-ar plăcea să auzim de la tine! Scrie-ne pentru comenzi, întrebări sau doar pentru a ne saluta.",
+    "emailUs": "Trimite Email",
+    "callUs": "Sună-ne",
+    "visitUs": "Vizitează-ne",
+    "storeHours": "Program Magazin",
+    "weekdays": "Luni - Vineri: 9:00 - 18:00",
+    "saturday": "Sâmbătă: 10:00 - 17:00",
+    "sunday": "Duminică: Închis"
   }
 }

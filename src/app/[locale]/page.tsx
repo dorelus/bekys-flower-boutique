@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 
 type HomePageProps = {
@@ -9,6 +9,7 @@ type HomePageProps = {
 export default async function Home({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations();
 
   return (
     <div className="flex flex-col">
@@ -23,18 +24,18 @@ export default async function Home({ params }: HomePageProps) {
         <div className="container relative mx-auto px-4 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-              Beautiful Bouquets,{" "}
-              <span className="text-primary">Made with Love</span>
+              {t("home.heroTitle")}{" "}
+              <span className="text-primary">{t("home.heroHighlight")}</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Handcrafted arrangements for every occasion — or build your own custom bouquet with our fresh, beautiful flowers.
+              {t("home.heroDescription")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Button asChild size="lg" className="text-base">
-                <Link href="/shop">Shop Bouquets</Link>
+                <Link href="/shop">{t("home.shopBouquets")}</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="text-base">
-                <Link href="/custom">Build Custom</Link>
+                <Link href="/custom">{t("home.buildCustom")}</Link>
               </Button>
             </div>
           </div>
@@ -46,10 +47,10 @@ export default async function Home({ params }: HomePageProps) {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Why Choose Us
+              {t("home.whyChooseUs")}
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              We&apos;re passionate about bringing joy through beautiful flowers
+              {t("home.whyChooseUsSubtitle")}
             </p>
           </div>
 
@@ -57,27 +58,27 @@ export default async function Home({ params }: HomePageProps) {
             {/* Feature Card 1 */}
             <div className="flex flex-col items-center text-center gap-4 p-8 rounded-xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow">
               <div className="text-4xl">🌸</div>
-              <h3 className="text-xl font-semibold text-foreground">Fresh Daily</h3>
+              <h3 className="text-xl font-semibold text-foreground">{t("home.freshDaily")}</h3>
               <p className="text-muted-foreground">
-                Our flowers are sourced fresh every morning from local growers and premium suppliers.
+                {t("home.freshDailyDesc")}
               </p>
             </div>
 
             {/* Feature Card 2 */}
             <div className="flex flex-col items-center text-center gap-4 p-8 rounded-xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow">
               <div className="text-4xl">✨</div>
-              <h3 className="text-xl font-semibold text-foreground">Custom Made</h3>
+              <h3 className="text-xl font-semibold text-foreground">{t("home.customMade")}</h3>
               <p className="text-muted-foreground">
-                Design your own bouquet with our easy builder — pick your flowers, colors, and style.
+                {t("home.customMadeDesc")}
               </p>
             </div>
 
             {/* Feature Card 3 */}
             <div className="flex flex-col items-center text-center gap-4 p-8 rounded-xl bg-card border border-border/50 shadow-sm hover:shadow-md transition-shadow">
               <div className="text-4xl">🚚</div>
-              <h3 className="text-xl font-semibold text-foreground">Fast Delivery</h3>
+              <h3 className="text-xl font-semibold text-foreground">{t("home.fastDelivery")}</h3>
               <p className="text-muted-foreground">
-                Same-day delivery available in your area. Order by 2pm for delivery today.
+                {t("home.fastDeliveryDesc")}
               </p>
             </div>
           </div>
