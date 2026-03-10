@@ -6,19 +6,19 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-003",
+  "currentChunk": "US-004",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-002 completed, advancing to US-003",
-    "contextAnchor": "src/app/[locale]/",
-    "lastAction": "US-002 verified: typecheck, lint, build all pass. i18n infrastructure complete.",
-    "updatedAt": "2026-03-10T12:45:00Z"
+    "description": "US-003 completed, advancing to US-004",
+    "contextAnchor": "src/components/layout/header.tsx",
+    "lastAction": "US-003 verified: currency store + language/currency toggles in header. Typecheck, lint, build pass.",
+    "updatedAt": "2026-03-10T12:55:00Z"
   },
   "chunks": [
     { "id": "US-001", "title": "Fix Brand Name Typo and Spelling Audit", "status": "completed", "commitHash": "2c0ec8d" },
     { "id": "US-002", "title": "i18n Infrastructure Setup (next-intl + Locale Routing)", "status": "completed" },
-    { "id": "US-003", "title": "Language Switcher + Currency Toggle UI", "status": "pending" },
+    { "id": "US-003", "title": "Language Switcher + Currency Toggle UI", "status": "completed" },
     { "id": "US-004", "title": "Extract and Translate Storefront Strings (Layout + Homepage + Static Pages)", "status": "pending" },
     { "id": "US-005", "title": "Extract and Translate Shop + Catalog Strings", "status": "pending" },
     { "id": "US-006", "title": "Extract and Translate Custom Builder + Note Strings", "status": "pending" },
