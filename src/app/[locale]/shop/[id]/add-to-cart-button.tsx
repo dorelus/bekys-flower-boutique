@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { ShoppingCart, Check } from 'lucide-react'
 import { useCartStore } from '@/stores/cart-store'
@@ -13,12 +14,15 @@ type AddToCartButtonProps = {
 export function AddToCartButton({ bouquet }: AddToCartButtonProps) {
   const [isAdding, setIsAdding] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
+  const t = useTranslations()
+
+  const bouquetName = t(`products.bouquets.${bouquet.id}.name`)
 
   const handleAddToCart = () => {
     addItem({
       id: bouquet.id,
       type: 'bouquet',
-      name: bouquet.name,
+      name: bouquetName,
       unitPrice: bouquet.price,
       imageUrl: bouquet.imageUrl ?? undefined,
     })
@@ -36,12 +40,12 @@ export function AddToCartButton({ bouquet }: AddToCartButtonProps) {
       {isAdding ? (
         <>
           <Check className="w-5 h-5 mr-2" />
-          Added to Cart
+          {t('shop.addedToCart')}
         </>
       ) : (
         <>
           <ShoppingCart className="w-5 h-5 mr-2" />
-          Add to Cart
+          {t('shop.addToCart')}
         </>
       )}
     </Button>

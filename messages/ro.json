@@ -62,5 +62,73 @@
     "weekdays": "Luni - Vineri: 9:00 - 18:00",
     "saturday": "Sâmbătă: 10:00 - 17:00",
     "sunday": "Duminică: Închis"
+  },
+  "shop": {
+    "ourCollection": "Colecția Noastră",
+    "ourCollectionDesc": "Descoperă selecția noastră frumoasă de flori proaspete și buchete artizanale. Fiecare aranjament este creat cu dragoste și grijă pentru a-ți lumina momentele speciale.",
+    "presetBouquets": "Buchete Predefinite",
+    "individualFlowers": "Flori Individuale",
+    "noMatchTitle": "Nicio floare nu corespunde filtrelor tale",
+    "noMatchDesc": "Încearcă să ajustezi criteriile de căutare pentru a găsi ce cauți.",
+    "resetFilters": "Resetează Filtrele",
+    "colors": "Culori:",
+    "perStem": "/ fir",
+    "stems": "{count} fire",
+    "added": "Adăugat ✓",
+    "addToCart": "Adaugă în Coș",
+    "addedToCart": "Adăugat în Coș",
+    "viewDetails": "Vezi Detalii",
+    "backToShop": "Înapoi la Magazin",
+    "whatsIncluded": "Ce Este Inclus",
+    "eachAt": "@ {price} fiecare",
+    "customizeThis": "Personalizează",
+    "deliveryInfo": "Informații Livrare",
+    "deliveryDesc": "Disponibil pentru livrare în aceeași zi când este comandat înainte de ora 14. Livrat personal de floristele noastre experimentate cu grijă.",
+    "category": "Categorie",
+    "all": "Toate",
+    "priceRange": "Interval de Preț",
+    "allPrices": "Toate Prețurile",
+    "under5": "Sub $5",
+    "range5to10": "$5 - $10",
+    "over10": "Peste $10",
+    "sortBy": "Sortează După",
+    "sort": "Sortare",
+    "sortNameAZ": "Nume A-Z",
+    "sortNameZA": "Nume Z-A",
+    "sortPriceLow": "Preț: Mic la Mare",
+    "sortPriceHigh": "Preț: Mare la Mic",
+    "clearFilters": "Șterge Filtrele",
+    "filters": "Filtre"
+  },
+  "products": {
+    "flowers": {
+      "flower-roses": { "name": "Trandafiri", "description": "Trandafiri romantici clasici, perfecți pentru a exprima dragostea și admirația. Disponibili în mai multe culori pentru orice ocazie." },
+      "flower-tulips": { "name": "Lalele", "description": "Lalele elegante de primăvară care aduc prospețime și culoare oricărui aranjament. Simbol al iubirii perfecte." },
+      "flower-lilies": { "name": "Crini", "description": "Crini maiestuoși cu o parfum încântător. Perfecți pentru a adăuga eleganță oricărui buchet." },
+      "flower-sunflowers": { "name": "Floarea Soarelui", "description": "Flori ale soarelui vesele și strălucitoare care aduc căldură și fericire. Perfecte pentru a însenina ziua cuiva." },
+      "flower-daisies": { "name": "Margarete", "description": "Margarete simple și fermecătoare care simbolizează inocența și puritatea. Ideale pentru aranjamente casual." },
+      "flower-peonies": { "name": "Bujori", "description": "Bujori luxoși cu flori pline și bogate. Simbol al romantismului, prosperității și norocului." },
+      "flower-orchids": { "name": "Orhidee", "description": "Orhidee exotice și sofisticate care fac o declarație uluitoare. Perfecte pentru ocazii speciale." }
+    },
+    "bouquets": {
+      "bouquet-classic-romance": { "name": "Romantism Clasic", "description": "Un aranjament superb de 12 trandafiri roșii, simbolul atemporal al iubirii. Perfect pentru aniversări, Ziua Îndrăgostiților sau pentru a exprima cele mai profunde sentimente." },
+      "bouquet-spring-garden": { "name": "Grădina de Primăvară", "description": "Un amestec încântător de lalele, margarete și floarea soarelui care surprinde esența unei grădini de primăvară. Aduce bucurie și prospețime oricărui spațiu." },
+      "bouquet-elegant-orchid": { "name": "Orhidee Elegantă", "description": "Un aranjament sofisticat cu orhidee exotice alături de crini eleganți. Perfect pentru cei care apreciază frumusețea rafinată." }
+    },
+    "categories": {
+      "cat-classic": "Clasice",
+      "cat-garden": "De Grădină",
+      "cat-exotic": "Exotice",
+      "cat-seasonal": "De Sezon"
+    },
+    "colors": {
+      "color-red": "Roșu",
+      "color-pink": "Roz",
+      "color-white": "Alb",
+      "color-yellow": "Galben",
+      "color-orange": "Portocaliu",
+      "color-purple": "Mov",
+      "color-lavender": "Lavandă"
+    }
   }
 }

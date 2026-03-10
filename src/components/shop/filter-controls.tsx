@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import {
   Select,
   SelectContent,
@@ -24,24 +25,25 @@ type FilterControlsProps = {
   categories: CategoryWithCount[]
 }
 
-const SORT_OPTIONS = [
-  { value: 'name-asc', label: 'Name A-Z' },
-  { value: 'name-desc', label: 'Name Z-A' },
-  { value: 'price-asc', label: 'Price: Low to High' },
-  { value: 'price-desc', label: 'Price: High to Low' },
-] as const
-
-const PRICE_RANGES = [
-  { value: 'all', label: 'All Prices', min: undefined, max: undefined },
-  { value: 'under-5', label: 'Under $5', min: undefined, max: 5 },
-  { value: '5-10', label: '$5 - $10', min: 5, max: 10 },
-  { value: 'over-10', label: 'Over $10', min: 10, max: undefined },
-] as const
-
 export function FilterControls({ categories }: FilterControlsProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+  const t = useTranslations()
+
+  const SORT_OPTIONS = [
+    { value: 'name-asc', label: t('shop.sortNameAZ') },
+    { value: 'name-desc', label: t('shop.sortNameZA') },
+    { value: 'price-asc', label: t('shop.sortPriceLow') },
+    { value: 'price-desc', label: t('shop.sortPriceHigh') },
+  ] as const
+
+  const PRICE_RANGES = [
+    { value: 'all', label: t('shop.allPrices'), min: undefined, max: undefined },
+    { value: 'under-5', label: t('shop.under5'), min: undefined, max: 5 },
+    { value: '5-10', label: t('shop.range5to10'), min: 5, max: 10 },
+    { value: 'over-10', label: t('shop.over10'), min: 10, max: undefined },
+  ] as const
 
   const currentCategory = searchParams.get('category') || 'all'
   const currentSort = searchParams.get('sort') || 'name-asc'
@@ -105,14 +107,14 @@ export function FilterControls({ categories }: FilterControlsProps) {
     <div className="space-y-6">
       {/* Category Filter */}
       <div>
-        <h4 className="text-sm font-medium mb-3">Category</h4>
+        <h4 className="text-sm font-medium mb-3">{t('shop.category')}</h4>
         <div className="flex flex-wrap gap-2">
           <Button
             variant={currentCategory === 'all' ? 'default' : 'outline'}
             size="sm"
             onClick={() => handleCategoryChange('all')}
           >
-            All
+            {t('shop.all')}
           </Button>
           {categories.map((cat) => (
             <Button
@@ -121,7 +123,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
               size="sm"
               onClick={() => handleCategoryChange(cat.slug)}
             >
-              {cat.name}
+              {t(`products.categories.${cat.id}`)}
               <span className="ml-1 text-xs opacity-70">
                 ({cat._count.flowers})
               </span>
@@ -132,7 +134,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
 
       {/* Price Range */}
       <div>
-        <h4 className="text-sm font-medium mb-3">Price Range</h4>
+        <h4 className="text-sm font-medium mb-3">{t('shop.priceRange')}</h4>
         <div className="flex flex-wrap gap-2">
           {PRICE_RANGES.map((range) => (
             <Button
@@ -151,7 +153,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
 
       {/* Sort */}
       <div>
-        <h4 className="text-sm font-medium mb-3">Sort By</h4>
+        <h4 className="text-sm font-medium mb-3">{t('shop.sortBy')}</h4>
         <Select value={currentSort} onValueChange={handleSortChange}>
           <SelectTrigger className="w-full">
             <SelectValue />
@@ -175,7 +177,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
           className="w-full"
         >
           <X className="w-4 h-4 mr-2" />
-          Clear Filters
+          {t('shop.clearFilters')}
         </Button>
       )}
     </div>
@@ -194,7 +196,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
           <SheetTrigger asChild>
             <Button variant="outline" className="flex-1">
               <SlidersHorizontal className="w-4 h-4 mr-2" />
-              Filters
+              {t('shop.filters')}
               {hasActiveFilters && (
                 <span className="ml-2 w-2 h-2 rounded-full bg-primary" />
               )}
@@ -202,7 +204,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px]">
             <SheetHeader>
-              <SheetTitle>Filters</SheetTitle>
+              <SheetTitle>{t('shop.filters')}</SheetTitle>
             </SheetHeader>
             <div className="mt-6">
               <FilterContent />
@@ -213,7 +215,7 @@ export function FilterControls({ categories }: FilterControlsProps) {
         {/* Mobile Sort Select */}
         <Select value={currentSort} onValueChange={handleSortChange}>
           <SelectTrigger className="flex-1">
-            <SelectValue placeholder="Sort" />
+            <SelectValue placeholder={t('shop.sort')} />
           </SelectTrigger>
           <SelectContent>
             {SORT_OPTIONS.map((option) => (

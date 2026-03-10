@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -29,12 +30,16 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
   const [isAdding, setIsAdding] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
   const stemCount = getBouquetStemCount(bouquet)
+  const t = useTranslations()
+
+  const bouquetName = t(`products.bouquets.${bouquet.id}.name`)
+  const bouquetDesc = t(`products.bouquets.${bouquet.id}.description`)
 
   const handleAddToCart = () => {
     addItem({
       id: bouquet.id,
       type: 'bouquet',
-      name: bouquet.name,
+      name: bouquetName,
       unitPrice: bouquet.price,
       imageUrl: bouquet.imageUrl ?? undefined,
     })
@@ -51,16 +56,16 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
         <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
         <span className="text-6xl opacity-80 relative z-10">💐</span>
         <Badge className="absolute top-3 right-3 bg-background/90 text-foreground">
-          {stemCount} stems
+          {t('shop.stems', { count: stemCount })}
         </Badge>
       </div>
 
       <CardContent className="p-4">
         <h3 className="font-semibold text-lg text-foreground mb-1">
-          {bouquet.name}
+          {bouquetName}
         </h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-          {bouquet.description}
+          {bouquetDesc}
         </p>
         <p className="text-xl font-bold text-primary">
           ${bouquet.price.toFixed(2)}
@@ -71,7 +76,7 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
         <Button asChild variant="outline" className="flex-1">
           <Link href={`/shop/${bouquet.id}`}>
             <Eye className="w-4 h-4 mr-2" />
-            View Details
+            {t('shop.viewDetails')}
           </Link>
         </Button>
         <Button
@@ -79,7 +84,7 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
           disabled={isAdding}
           className="flex-1"
         >
-          {isAdding ? 'Added ✓' : 'Add to Cart'}
+          {isAdding ? t('shop.added') : t('shop.addToCart')}
         </Button>
       </CardFooter>
     </Card>

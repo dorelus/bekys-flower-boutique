@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -31,12 +32,17 @@ function getFlowerGradient(flower: FlowerWithColors): string {
 export function FlowerCard({ flower }: FlowerCardProps) {
   const [isAdding, setIsAdding] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
+  const t = useTranslations()
+
+  const flowerName = t(`products.flowers.${flower.id}.name`)
+  const flowerDesc = t(`products.flowers.${flower.id}.description`)
+  const categoryName = t(`products.categories.${flower.category.id}`)
 
   const handleAddToCart = () => {
     addItem({
       id: flower.id,
       type: 'flower',
-      name: flower.name,
+      name: flowerName,
       unitPrice: flower.basePrice,
       imageUrl: flower.imageUrl ?? undefined,
     })
@@ -56,28 +62,28 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           variant="secondary"
           className="absolute top-3 left-3 bg-background/90"
         >
-          {flower.category.name}
+          {categoryName}
         </Badge>
       </div>
 
       <CardContent className="p-4">
         <h3 className="font-semibold text-lg text-foreground mb-1">
-          {flower.name}
+          {flowerName}
         </h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-          {flower.description}
+          {flowerDesc}
         </p>
 
         {/* Color dots */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs text-muted-foreground">Colors:</span>
+          <span className="text-xs text-muted-foreground">{t('shop.colors')}</span>
           <div className="flex gap-1">
             {flower.colors.map((fc) => (
               <div
                 key={fc.colorId}
                 className="w-4 h-4 rounded-full border border-border shadow-sm"
                 style={{ backgroundColor: fc.color.hex }}
-                title={fc.color.name}
+                title={t(`products.colors.${fc.colorId}`)}
               />
             ))}
           </div>
@@ -87,7 +93,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           ${flower.basePrice.toFixed(2)}
           <span className="text-sm font-normal text-muted-foreground">
             {' '}
-            / stem
+            {t('shop.perStem')}
           </span>
         </p>
       </CardContent>
@@ -99,11 +105,11 @@ export function FlowerCard({ flower }: FlowerCardProps) {
           className="w-full"
         >
           {isAdding ? (
-            'Added ✓'
+            t('shop.added')
           ) : (
             <>
               <ShoppingCart className="w-4 h-4 mr-2" />
-              Add to Cart
+              {t('shop.addToCart')}
             </>
           )}
         </Button>

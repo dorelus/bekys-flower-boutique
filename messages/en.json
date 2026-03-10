@@ -62,5 +62,73 @@
     "weekdays": "Monday - Friday: 9am - 6pm",
     "saturday": "Saturday: 10am - 5pm",
     "sunday": "Sunday: Closed"
+  },
+  "shop": {
+    "ourCollection": "Our Collection",
+    "ourCollectionDesc": "Discover our beautiful selection of fresh flowers and handcrafted bouquets. Each arrangement is made with love and care to brighten your special moments.",
+    "presetBouquets": "Preset Bouquets",
+    "individualFlowers": "Individual Flowers",
+    "noMatchTitle": "No flowers match your filters",
+    "noMatchDesc": "Try adjusting your search criteria to find what you're looking for.",
+    "resetFilters": "Reset Filters",
+    "colors": "Colors:",
+    "perStem": "/ stem",
+    "stems": "{count} stems",
+    "added": "Added ✓",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added to Cart",
+    "viewDetails": "View Details",
+    "backToShop": "Back to Shop",
+    "whatsIncluded": "What's Included",
+    "eachAt": "@ {price} each",
+    "customizeThis": "Customize This",
+    "deliveryInfo": "Delivery Information",
+    "deliveryDesc": "Available for same-day delivery when ordered before 2pm. Hand-delivered by our experienced florists with care.",
+    "category": "Category",
+    "all": "All",
+    "priceRange": "Price Range",
+    "allPrices": "All Prices",
+    "under5": "Under $5",
+    "range5to10": "$5 - $10",
+    "over10": "Over $10",
+    "sortBy": "Sort By",
+    "sort": "Sort",
+    "sortNameAZ": "Name A-Z",
+    "sortNameZA": "Name Z-A",
+    "sortPriceLow": "Price: Low to High",
+    "sortPriceHigh": "Price: High to Low",
+    "clearFilters": "Clear Filters",
+    "filters": "Filters"
+  },
+  "products": {
+    "flowers": {
+      "flower-roses": { "name": "Roses", "description": "Classic romantic roses, perfect for expressing love and admiration. Available in multiple colors to suit any occasion." },
+      "flower-tulips": { "name": "Tulips", "description": "Elegant spring tulips that bring freshness and color to any arrangement. Symbol of perfect love." },
+      "flower-lilies": { "name": "Lilies", "description": "Majestic lilies with an enchanting fragrance. Perfect for adding elegance to any bouquet." },
+      "flower-sunflowers": { "name": "Sunflowers", "description": "Bright and cheerful sunflowers that bring warmth and happiness. Perfect for brightening someone's day." },
+      "flower-daisies": { "name": "Daisies", "description": "Simple and charming daisies that represent innocence and purity. Great for casual arrangements." },
+      "flower-peonies": { "name": "Peonies", "description": "Luxurious peonies with lush, full blooms. A symbol of romance, prosperity, and good fortune." },
+      "flower-orchids": { "name": "Orchids", "description": "Exotic and sophisticated orchids that make a stunning statement. Perfect for special occasions." }
+    },
+    "bouquets": {
+      "bouquet-classic-romance": { "name": "Classic Romance", "description": "A stunning arrangement of 12 red roses, the timeless symbol of love. Perfect for anniversaries, Valentine's Day, or expressing your deepest feelings." },
+      "bouquet-spring-garden": { "name": "Spring Garden", "description": "A delightful mix of tulips, daisies, and sunflowers that captures the essence of a spring garden. Brings joy and freshness to any space." },
+      "bouquet-elegant-orchid": { "name": "Elegant Orchid", "description": "A sophisticated arrangement featuring exotic orchids paired with elegant lilies. Perfect for those who appreciate refined beauty." }
+    },
+    "categories": {
+      "cat-classic": "Classic",
+      "cat-garden": "Garden",
+      "cat-exotic": "Exotic",
+      "cat-seasonal": "Seasonal"
+    },
+    "colors": {
+      "color-red": "Red",
+      "color-pink": "Pink",
+      "color-white": "White",
+      "color-yellow": "Yellow",
+      "color-orange": "Orange",
+      "color-purple": "Purple",
+      "color-lavender": "Lavender"
+    }
   }
 }

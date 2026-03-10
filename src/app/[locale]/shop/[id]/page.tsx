@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
 import {
   getBouquetPresetById,
   getAllBouquetPresetIds,
@@ -37,6 +37,7 @@ export default async function BouquetDetailPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
 
+  const t = await getTranslations();
   const bouquet = await getBouquetPresetById(id);
 
   if (!bouquet) {
@@ -44,6 +45,8 @@ export default async function BouquetDetailPage({
   }
 
   const stemCount = getBouquetStemCount(bouquet);
+  const bouquetName = t(`products.bouquets.${bouquet.id}.name`);
+  const bouquetDesc = t(`products.bouquets.${bouquet.id}.description`);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -53,7 +56,7 @@ export default async function BouquetDetailPage({
         className="inline-flex items-center text-muted-foreground hover:text-foreground mb-6 transition-colors"
       >
         <ArrowLeft className="w-4 h-4 mr-2" />
-        Back to Shop
+        {t('shop.backToShop')}
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -64,18 +67,18 @@ export default async function BouquetDetailPage({
           <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
           <span className="text-[120px] opacity-80 relative z-10">💐</span>
           <Badge className="absolute top-4 right-4 bg-background/90 text-foreground text-sm px-3 py-1">
-            {stemCount} stems
+            {t('shop.stems', { count: stemCount })}
           </Badge>
         </div>
 
         {/* Details Section */}
         <div className="flex flex-col">
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            {bouquet.name}
+            {bouquetName}
           </h1>
 
           <p className="text-lg text-muted-foreground mb-6">
-            {bouquet.description}
+            {bouquetDesc}
           </p>
 
           <p className="text-3xl font-bold text-primary mb-8">
@@ -85,7 +88,7 @@ export default async function BouquetDetailPage({
           {/* Included Flowers */}
           <div className="mb-8">
             <h2 className="text-xl font-semibold text-foreground mb-4">
-              What&apos;s Included
+              {t('shop.whatsIncluded')}
             </h2>
             <ul className="space-y-3">
               {bouquet.items.map((item) => (
@@ -95,10 +98,10 @@ export default async function BouquetDetailPage({
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🌸</span>
-                    <span className="font-medium">{item.flower.name}</span>
+                    <span className="font-medium">{t(`products.flowers.${item.flower.id}.name`)}</span>
                   </div>
                   <div className="text-right">
-                    <span className="font-semibold">{item.quantity} stems</span>
+                    <span className="font-semibold">{t('shop.stems', { count: item.quantity })}</span>
                     <span className="text-sm text-muted-foreground ml-2">
                       @ ${item.flower.basePrice.toFixed(2)} each
                     </span>
@@ -115,18 +118,17 @@ export default async function BouquetDetailPage({
               href={`/custom?preset=${bouquet.id}`}
               className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-11 px-8"
             >
-              Customize This
+              {t('shop.customizeThis')}
             </Link>
           </div>
 
           {/* Extra Info */}
           <div className="mt-8 pt-6 border-t border-border">
             <h3 className="text-sm font-semibold text-foreground mb-2">
-              Delivery Information
+              {t('shop.deliveryInfo')}
             </h3>
             <p className="text-sm text-muted-foreground">
-              Available for same-day delivery when ordered before 2pm.
-              Hand-delivered by our experienced florists with care.
+              {t('shop.deliveryDesc')}
             </p>
           </div>
         </div>

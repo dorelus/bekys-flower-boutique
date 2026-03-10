@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getFlowers, getCategories, getBouquetPresets } from '@/server/actions/flowers';
 import { BouquetCard } from '@/components/shop/bouquet-card';
 import { FlowerCard } from '@/components/shop/flower-card';
@@ -27,6 +27,7 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const t = await getTranslations();
   const searchParamsResolved = await searchParams;
   const categories = await getCategories();
 
@@ -52,12 +53,10 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
       {/* Page Header */}
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          Our Collection
+          {t('shop.ourCollection')}
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          Discover our beautiful selection of fresh flowers and handcrafted
-          bouquets. Each arrangement is made with love and care to brighten your
-          special moments.
+          {t('shop.ourCollectionDesc')}
         </p>
       </div>
 
@@ -76,7 +75,7 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
             <section className="mb-12">
               <h2 className="text-2xl font-semibold text-foreground mb-6 flex items-center gap-2">
                 <span className="text-3xl">💐</span>
-                Preset Bouquets
+                {t('shop.presetBouquets')}
               </h2>
               <Suspense fallback={<BouquetGridSkeleton />}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -92,7 +91,7 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-6 flex items-center gap-2">
               <span className="text-3xl">🌸</span>
-              Individual Flowers
+              {t('shop.individualFlowers')}
             </h2>
             <Suspense fallback={<ProductGridSkeleton />}>
               {flowers.length > 0 ? (
@@ -102,7 +101,12 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
                   ))}
                 </div>
               ) : (
-                <EmptyState hasFilters={!!hasFilters} />
+                <EmptyState
+                  hasFilters={!!hasFilters}
+                  noMatchTitle={t('shop.noMatchTitle')}
+                  noMatchDesc={t('shop.noMatchDesc')}
+                  resetFilters={t('shop.resetFilters')}
+                />
               )}
             </Suspense>
           </section>
@@ -112,21 +116,31 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
   );
 }
 
-function EmptyState({ hasFilters }: { hasFilters: boolean }) {
+function EmptyState({
+  hasFilters,
+  noMatchTitle,
+  noMatchDesc,
+  resetFilters,
+}: {
+  hasFilters: boolean;
+  noMatchTitle: string;
+  noMatchDesc: string;
+  resetFilters: string;
+}) {
   return (
     <div className="text-center py-16 px-4">
       <div className="text-6xl mb-4">🌷</div>
       <h3 className="text-xl font-semibold text-foreground mb-2">
-        No flowers match your filters
+        {noMatchTitle}
       </h3>
       <p className="text-muted-foreground mb-6">
-        Try adjusting your search criteria to find what you&apos;re looking for.
+        {noMatchDesc}
       </p>
       {hasFilters && (
         <Button asChild variant="outline">
           <Link href="/shop">
             <RotateCcw className="w-4 h-4 mr-2" />
-            Reset Filters
+            {resetFilters}
           </Link>
         </Button>
       )}
