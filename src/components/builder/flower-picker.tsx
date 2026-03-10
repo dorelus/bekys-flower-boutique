@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { Search, Plus, Minus, Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useBuilderStore } from '@/stores/builder-store'
 import { flowers, categories, colors } from '@/server/data/flowers'
 import type { FlowerWithColors } from '@/types/flower'
@@ -18,6 +19,8 @@ type FlowerCardProps = {
 }
 
 function FlowerCard({ flower, onAdd }: FlowerCardProps) {
+  const t = useTranslations('builder')
+  const tProducts = useTranslations('products')
   const [selectedColorId, setSelectedColorId] = useState<string>(
     flower.colors[0]?.colorId ?? ''
   )
@@ -42,6 +45,13 @@ function FlowerCard({ flower, onAdd }: FlowerCardProps) {
     setQuantity(1)
   }
 
+  // Get translated flower name
+  const flowerName = tProducts(`flowers.${flower.id}.name`)
+  // Get translated category name
+  const categoryName = tProducts(`categories.${flower.category.id}`)
+  // Get translated selected color name
+  const selectedColorName = selectedColor ? tProducts(`colors.${selectedColor.colorId}`) : ''
+
   return (
     <Card className="overflow-hidden hover:shadow-md transition-shadow">
       <CardContent className="p-4">
@@ -49,46 +59,49 @@ function FlowerCard({ flower, onAdd }: FlowerCardProps) {
           {/* Flower Name & Price */}
           <div className="flex items-start justify-between">
             <div>
-              <h3 className="font-semibold text-foreground">{flower.name}</h3>
+              <h3 className="font-semibold text-foreground">{flowerName}</h3>
               <p className="text-sm text-muted-foreground">
-                ${flower.basePrice.toFixed(2)} / stem
+                ${flower.basePrice.toFixed(2)} {t('perStem')}
               </p>
             </div>
             <Badge variant="secondary" className="text-xs">
-              {flower.category.name}
+              {categoryName}
             </Badge>
           </div>
 
           {/* Color Selection */}
           <div className="flex flex-wrap gap-2">
-            {flower.colors.map(({ colorId, color }) => (
-              <button
-                key={colorId}
-                onClick={() => setSelectedColorId(colorId)}
-                className={cn(
-                  'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center',
-                  selectedColorId === colorId
-                    ? 'border-primary scale-110'
-                    : 'border-border hover:border-primary/50'
-                )}
-                style={{ backgroundColor: color.hex }}
-                title={color.name}
-              >
-                {selectedColorId === colorId && (
-                  <Check
-                    className={cn(
-                      'w-4 h-4',
-                      color.hex === '#FFFFFF' ? 'text-gray-600' : 'text-white'
-                    )}
-                  />
-                )}
-              </button>
-            ))}
+            {flower.colors.map(({ colorId, color }) => {
+              const colorName = tProducts(`colors.${colorId}`)
+              return (
+                <button
+                  key={colorId}
+                  onClick={() => setSelectedColorId(colorId)}
+                  className={cn(
+                    'w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center',
+                    selectedColorId === colorId
+                      ? 'border-primary scale-110'
+                      : 'border-border hover:border-primary/50'
+                  )}
+                  style={{ backgroundColor: color.hex }}
+                  title={colorName}
+                >
+                  {selectedColorId === colorId && (
+                    <Check
+                      className={cn(
+                        'w-4 h-4',
+                        color.hex === '#FFFFFF' ? 'text-gray-600' : 'text-white'
+                      )}
+                    />
+                  )}
+                </button>
+              )
+            })}
           </div>
 
           {/* Selected Color Name */}
           <p className="text-xs text-muted-foreground">
-            Selected: {selectedColor?.color.name ?? 'None'}
+            {t('selectedCount', { color: selectedColorName || 'None' })}
           </p>
 
           {/* Quantity & Add */}
@@ -121,7 +134,7 @@ function FlowerCard({ flower, onAdd }: FlowerCardProps) {
               disabled={!selectedColor}
             >
               <Plus className="h-4 w-4 mr-1" />
-              Add
+              {t('addStem')}
             </Button>
           </div>
         </div>
@@ -131,6 +144,8 @@ function FlowerCard({ flower, onAdd }: FlowerCardProps) {
 }
 
 export function FlowerPicker() {
+  const t = useTranslations('builder')
+  const tProducts = useTranslations('products')
   const addFlower = useBuilderStore((state) => state.addFlower)
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
@@ -139,9 +154,14 @@ export function FlowerPicker() {
   // Filter flowers based on search, category, and color
   const filteredFlowers = useMemo(() => {
     return flowers.filter((flower) => {
-      // Filter by search
-      if (search && !flower.name.toLowerCase().includes(search.toLowerCase())) {
-        return false
+      // Filter by search (search in both original name and translated name)
+      if (search) {
+        const translatedName = tProducts(`flowers.${flower.id}.name`)
+        const searchLower = search.toLowerCase()
+        if (!flower.name.toLowerCase().includes(searchLower) && 
+            !translatedName.toLowerCase().includes(searchLower)) {
+          return false
+        }
       }
 
       // Filter by category
@@ -164,7 +184,7 @@ export function FlowerPicker() {
 
       return true
     })
-  }, [search, selectedCategory, selectedColorId])
+  }, [search, selectedCategory, selectedColorId, tProducts])
 
   const clearFilters = () => {
     setSearch('')
@@ -181,7 +201,7 @@ export function FlowerPicker() {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Search flowers..."
+          placeholder={t('searchPlaceholder')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="pl-9"
@@ -195,7 +215,7 @@ export function FlowerPicker() {
           size="sm"
           onClick={() => setSelectedCategory(null)}
         >
-          All
+          {t('all')}
         </Button>
         {categories.map((cat) => (
           <Button
@@ -206,14 +226,14 @@ export function FlowerPicker() {
               setSelectedCategory(selectedCategory === cat.id ? null : cat.id)
             }
           >
-            {cat.name}
+            {tProducts(`categories.${cat.id}`)}
           </Button>
         ))}
       </div>
 
       {/* Color Filters */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm text-muted-foreground">Colors:</span>
+        <span className="text-sm text-muted-foreground">{t('colors')}</span>
         {colors.map((color) => (
           <button
             key={color.id}
@@ -227,7 +247,7 @@ export function FlowerPicker() {
                 : 'border-border hover:border-primary/50'
             )}
             style={{ backgroundColor: color.hex }}
-            title={color.name}
+            title={tProducts(`colors.${color.id}`)}
           />
         ))}
         {hasFilters && (
@@ -237,7 +257,7 @@ export function FlowerPicker() {
             onClick={clearFilters}
             className="ml-2 text-xs"
           >
-            Clear filters
+            {t('clearFilters')}
           </Button>
         )}
       </div>
@@ -252,9 +272,9 @@ export function FlowerPicker() {
       {/* No Results */}
       {filteredFlowers.length === 0 && (
         <div className="text-center py-8 text-muted-foreground">
-          <p>No flowers match your filters.</p>
+          <p>{t('noFlowersMatch')}</p>
           <Button variant="link" onClick={clearFilters}>
-            Clear filters
+            {t('tryDifferent')}
           </Button>
         </div>
       )}

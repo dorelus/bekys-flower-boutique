@@ -1,11 +1,13 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useNoteStore } from '@/stores/note-store'
 import { cn } from '@/lib/utils'
 
 const MAX_CHARS = 300
 
 export function TypedNote() {
+  const t = useTranslations('note')
   const typedText = useNoteStore((state) => state.typedText)
   const setTypedText = useNoteStore((state) => state.setTypedText)
 
@@ -25,7 +27,7 @@ export function TypedNote() {
         <textarea
           value={typedText}
           onChange={handleChange}
-          placeholder="Write your heartfelt message here..."
+          placeholder={t('placeholder')}
           className={cn(
             'w-full min-h-[120px] p-3 rounded-lg border border-input',
             'bg-background text-foreground resize-none',
@@ -42,7 +44,7 @@ export function TypedNote() {
                 : 'text-muted-foreground'
             )}
           >
-            {charCount} / {MAX_CHARS}
+            {t('charCount', { count: charCount, max: MAX_CHARS })}
           </span>
         </div>
       </div>
@@ -50,7 +52,7 @@ export function TypedNote() {
       {/* Card Preview */}
       {typedText.trim().length > 0 && (
         <div className="space-y-2">
-          <p className="text-sm font-medium text-muted-foreground">Preview</p>
+          <p className="text-sm font-medium text-muted-foreground">{t('preview')}</p>
           <div
             className={cn(
               'relative bg-[#fdf8f3] border border-amber-200/50 rounded-lg',
@@ -88,7 +90,7 @@ export function TypedNote() {
                 fontStyle: 'italic',
               }}
             >
-              — With love
+              {t('withLove')}
             </div>
           </div>
         </div>

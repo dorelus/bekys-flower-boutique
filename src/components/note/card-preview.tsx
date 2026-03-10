@@ -1,9 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useNoteStore } from '@/stores/note-store'
 import { cn } from '@/lib/utils'
 
 export function CardPreview() {
+  const t = useTranslations('note')
   const mode = useNoteStore((state) => state.mode)
   const typedText = useNoteStore((state) => state.typedText)
   const canvasDataUrl = useNoteStore((state) => state.canvasDataUrl)
@@ -18,7 +20,7 @@ export function CardPreview() {
 
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-muted-foreground">Card Preview</p>
+      <p className="text-sm font-medium text-muted-foreground">{t('cardPreview')}</p>
       <div
         className={cn(
           'relative bg-[#fdf8f3] border border-amber-200/50 rounded-lg',
@@ -53,7 +55,7 @@ export function CardPreview() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={canvasDataUrl}
-                alt="Your handwritten note"
+                alt={t('handwrittenAlt')}
                 className="w-full h-auto rounded"
               />
             </div>

@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { Trash2, Plus, Minus, ShoppingBag, Check, Sparkles, Mail } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useBuilderStore } from '@/stores/builder-store'
 import { useCartStore } from '@/stores/cart-store'
 import { useNoteStore } from '@/stores/note-store'
+import { useRouter } from '@/i18n/navigation'
 import {
   PACKAGING_OPTIONS,
   SIZE_OPTIONS,
@@ -24,6 +25,8 @@ function PackagingSelector({
   value: PackagingOption
   onChange: (option: PackagingOption) => void
 }) {
+  const t = useTranslations('builder')
+
   return (
     <div className="grid grid-cols-2 gap-2">
       {PACKAGING_OPTIONS.map((option) => (
@@ -40,9 +43,9 @@ function PackagingSelector({
           <div className="flex items-center gap-2">
             <span className="text-xl">{option.emoji}</span>
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-sm truncate">{option.name}</p>
+              <p className="font-medium text-sm truncate">{t(`packagingOption.${option.id}.name`)}</p>
               <p className="text-xs text-muted-foreground">
-                {option.price === 0 ? 'Free' : `$${option.price.toFixed(2)}`}
+                {option.price === 0 ? t('free') : `$${option.price.toFixed(2)}`}
               </p>
             </div>
             {value === option.id && (
@@ -64,6 +67,8 @@ function SizeSelector({
   onChange: (size: BouquetSize) => void
   currentStems: number
 }) {
+  const t = useTranslations('builder')
+
   return (
     <div className="flex gap-2">
       {SIZE_OPTIONS.map((option) => {
@@ -80,11 +85,11 @@ function SizeSelector({
                 : 'border-border hover:border-primary/50'
             )}
           >
-            <p className="font-medium text-sm">{option.name}</p>
-            <p className="text-xs text-muted-foreground">{option.description}</p>
+            <p className="font-medium text-sm">{t(`sizeOption.${option.id}.name`)}</p>
+            <p className="text-xs text-muted-foreground">{t(`sizeOption.${option.id}.description`)}</p>
             {isRecommended && currentStems > 0 && (
               <Badge variant="secondary" className="mt-1 text-xs">
-                Ideal
+                {t('ideal')}
               </Badge>
             )}
           </button>
@@ -96,6 +101,8 @@ function SizeSelector({
 
 export function BouquetSummary() {
   const router = useRouter()
+  const t = useTranslations('builder')
+  const tProducts = useTranslations('products')
   const [showSuccess, setShowSuccess] = useState(false)
 
   const flowers = useBuilderStore((state) => state.flowers)
@@ -160,17 +167,18 @@ export function BouquetSummary() {
   }
 
   const isEmpty = flowers.length === 0
+  const stemsRemaining = MIN_STEMS - totalStems
 
   return (
     <Card className="sticky top-24">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-primary" />
-          Your Bouquet
+          {t('yourBouquet')}
         </CardTitle>
         {presetName && (
           <Badge variant="secondary" className="w-fit">
-            Based on: {presetName}
+            {t('basedOn', { name: presetName })}
           </Badge>
         )}
       </CardHeader>
@@ -180,9 +188,9 @@ export function BouquetSummary() {
           <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
             <Check className="h-6 w-6 text-green-600 mx-auto mb-1" />
             <p className="text-sm font-medium text-green-800">
-              Added to cart!
+              {t('addedToCart')}
             </p>
-            <p className="text-xs text-green-600">Redirecting...</p>
+            <p className="text-xs text-green-600">{t('redirecting')}</p>
           </div>
         )}
 
@@ -191,10 +199,10 @@ export function BouquetSummary() {
           <div className="text-center py-6 text-muted-foreground">
             <div className="text-4xl mb-2">💐</div>
             <p className="text-sm">
-              Start adding flowers to build your perfect bouquet!
+              {t('emptyTitle')}
             </p>
             <p className="text-xs mt-1">
-              Minimum {MIN_STEMS} stems required
+              {t('emptyMinStems', { min: MIN_STEMS })}
             </p>
           </div>
         )}
@@ -203,102 +211,106 @@ export function BouquetSummary() {
         {!isEmpty && !showSuccess && (
           <>
             <div className="space-y-2 max-h-48 overflow-y-auto">
-              {flowers.map((flower) => (
-                <div
-                  key={`${flower.flowerId}-${flower.colorId}`}
-                  className="flex items-center gap-2 p-2 bg-muted/50 rounded-lg"
-                >
-                  {/* Color indicator */}
+              {flowers.map((flower) => {
+                const flowerName = tProducts(`flowers.${flower.flowerId}.name`)
+                const colorName = tProducts(`colors.${flower.colorId}`)
+                return (
                   <div
-                    className="w-4 h-4 rounded-full flex-shrink-0 border"
-                    style={{ backgroundColor: flower.colorHex }}
-                    title={flower.colorName}
-                  />
-
-                  {/* Flower info */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">
-                      {flower.flowerName}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {flower.colorName} • $
-                      {(flower.pricePerStem * flower.quantity).toFixed(2)}
-                    </p>
-                  </div>
-
-                  {/* Quantity controls */}
-                  <div className="flex items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      onClick={() =>
-                        updateQuantity(
-                          flower.flowerId,
-                          flower.colorId,
-                          flower.quantity - 1
-                        )
-                      }
-                    >
-                      <Minus className="h-3 w-3" />
-                    </Button>
-                    <span className="w-6 text-center text-sm">
-                      {flower.quantity}
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      onClick={() =>
-                        updateQuantity(
-                          flower.flowerId,
-                          flower.colorId,
-                          flower.quantity + 1
-                        )
-                      }
-                    >
-                      <Plus className="h-3 w-3" />
-                    </Button>
-                  </div>
-
-                  {/* Remove button */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 text-destructive hover:text-destructive"
-                    onClick={() =>
-                      removeFlower(flower.flowerId, flower.colorId)
-                    }
+                    key={`${flower.flowerId}-${flower.colorId}`}
+                    className="flex items-center gap-2 p-2 bg-muted/50 rounded-lg"
                   >
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
-                </div>
-              ))}
+                    {/* Color indicator */}
+                    <div
+                      className="w-4 h-4 rounded-full flex-shrink-0 border"
+                      style={{ backgroundColor: flower.colorHex }}
+                      title={colorName}
+                    />
+
+                    {/* Flower info */}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium truncate">
+                        {flowerName}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {colorName} • $
+                        {(flower.pricePerStem * flower.quantity).toFixed(2)}
+                      </p>
+                    </div>
+
+                    {/* Quantity controls */}
+                    <div className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() =>
+                          updateQuantity(
+                            flower.flowerId,
+                            flower.colorId,
+                            flower.quantity - 1
+                          )
+                        }
+                      >
+                        <Minus className="h-3 w-3" />
+                      </Button>
+                      <span className="w-6 text-center text-sm">
+                        {flower.quantity}
+                      </span>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() =>
+                          updateQuantity(
+                            flower.flowerId,
+                            flower.colorId,
+                            flower.quantity + 1
+                          )
+                        }
+                      >
+                        <Plus className="h-3 w-3" />
+                      </Button>
+                    </div>
+
+                    {/* Remove button */}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6 text-destructive hover:text-destructive"
+                      onClick={() =>
+                        removeFlower(flower.flowerId, flower.colorId)
+                      }
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )
+              })}
             </div>
 
             {/* Totals */}
             <div className="border-t pt-3 space-y-1">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Stems ({totalStems})
+                  {t('stems', { count: totalStems })}
                 </span>
                 <span>${subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Packaging</span>
+                <span className="text-muted-foreground">{t('packagingLabel')}</span>
                 <span>
-                  {packagingPrice === 0 ? 'Free' : `$${packagingPrice.toFixed(2)}`}
+                  {packagingPrice === 0 ? t('free') : `$${packagingPrice.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between font-semibold text-lg pt-1 border-t">
-                <span>Total</span>
+                <span>{t('total')}</span>
                 <span>${total.toFixed(2)}</span>
               </div>
             </div>
 
             {/* Size Selector */}
             <div>
-              <p className="text-sm font-medium mb-2">Bouquet Size</p>
+              <p className="text-sm font-medium mb-2">{t('bouquetSize')}</p>
               <SizeSelector
                 value={size}
                 onChange={setSize}
@@ -308,7 +320,7 @@ export function BouquetSummary() {
 
             {/* Packaging Selector */}
             <div>
-              <p className="text-sm font-medium mb-2">Packaging</p>
+              <p className="text-sm font-medium mb-2">{t('packaging')}</p>
               <PackagingSelector value={packaging} onChange={setPackaging} />
             </div>
 
@@ -317,7 +329,7 @@ export function BouquetSummary() {
               <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg border border-primary/20">
                 <Mail className="h-4 w-4 text-primary" />
                 <span className="text-sm text-primary font-medium">
-                  {noteMode === 'typed' ? 'Typed note' : 'Handwritten note'} included
+                  {noteMode === 'typed' ? t('typedNote') : t('handwrittenNote')} {t('noteIncluded')}
                 </span>
               </div>
             )}
@@ -331,12 +343,13 @@ export function BouquetSummary() {
                 disabled={!meetsMinimum}
               >
                 <ShoppingBag className="h-4 w-4 mr-2" />
-                Add to Cart
+                {t('addToCart')}
               </Button>
               {!meetsMinimum && (
                 <p className="text-xs text-center text-muted-foreground mt-2">
-                  Add at least {MIN_STEMS - totalStems} more stem
-                  {MIN_STEMS - totalStems > 1 ? 's' : ''} to continue
+                  {stemsRemaining > 1 
+                    ? t('minStemsWarningPlural', { count: stemsRemaining })
+                    : t('minStemsWarning', { count: stemsRemaining })}
                 </p>
               )}
             </div>
@@ -348,7 +361,7 @@ export function BouquetSummary() {
               className="w-full"
               onClick={clearBuilder}
             >
-              Clear All
+              {t('clearAll')}
             </Button>
           </>
         )}
@@ -359,6 +372,8 @@ export function BouquetSummary() {
 
 export function MobileBouquetSummary() {
   const router = useRouter()
+  const t = useTranslations('builder')
+  const tProducts = useTranslations('products')
   const [isExpanded, setIsExpanded] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
 
@@ -419,6 +434,7 @@ export function MobileBouquetSummary() {
   }
 
   const isEmpty = flowers.length === 0
+  const stemsRemaining = MIN_STEMS - totalStems
 
   if (isEmpty) {
     return null
@@ -430,7 +446,7 @@ export function MobileBouquetSummary() {
       {showSuccess && (
         <div className="p-4 bg-green-50 text-center">
           <Check className="h-6 w-6 text-green-600 mx-auto mb-1" />
-          <p className="text-sm font-medium text-green-800">Added to cart!</p>
+          <p className="text-sm font-medium text-green-800">{t('addedToCart')}</p>
         </div>
       )}
 
@@ -444,7 +460,9 @@ export function MobileBouquetSummary() {
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
               <span className="font-medium">
-                {totalStems} stem{totalStems !== 1 ? 's' : ''}
+                {totalStems !== 1 
+                  ? t('stemsCountPlural', { count: totalStems })
+                  : t('stemsCount', { count: totalStems })}
               </span>
               {hasNote && (
                 <Mail className="h-4 w-4 text-primary" />
@@ -453,7 +471,7 @@ export function MobileBouquetSummary() {
             <div className="flex items-center gap-3">
               <span className="font-semibold">${total.toFixed(2)}</span>
               <Badge variant={isExpanded ? 'secondary' : 'default'}>
-                {isExpanded ? 'Hide' : 'View'}
+                {isExpanded ? t('mobileSummaryHide') : t('mobileSummary')}
               </Badge>
             </div>
           </button>
@@ -463,81 +481,85 @@ export function MobileBouquetSummary() {
             <div className="px-4 pb-4 space-y-3 max-h-[60vh] overflow-y-auto">
               {/* Flowers List */}
               <div className="space-y-2">
-                {flowers.map((flower) => (
-                  <div
-                    key={`${flower.flowerId}-${flower.colorId}`}
-                    className="flex items-center gap-2 p-2 bg-muted/50 rounded-lg"
-                  >
+                {flowers.map((flower) => {
+                  const flowerName = tProducts(`flowers.${flower.flowerId}.name`)
+                  const colorName = tProducts(`colors.${flower.colorId}`)
+                  return (
                     <div
-                      className="w-4 h-4 rounded-full flex-shrink-0 border"
-                      style={{ backgroundColor: flower.colorHex }}
-                    />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">
-                        {flower.flowerName}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {flower.colorName}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
-                        onClick={() =>
-                          updateQuantity(
-                            flower.flowerId,
-                            flower.colorId,
-                            flower.quantity - 1
-                          )
-                        }
-                      >
-                        <Minus className="h-3 w-3" />
-                      </Button>
-                      <span className="w-6 text-center text-sm">
-                        {flower.quantity}
-                      </span>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-6 w-6"
-                        onClick={() =>
-                          updateQuantity(
-                            flower.flowerId,
-                            flower.colorId,
-                            flower.quantity + 1
-                          )
-                        }
-                      >
-                        <Plus className="h-3 w-3" />
-                      </Button>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6 text-destructive"
-                      onClick={() =>
-                        removeFlower(flower.flowerId, flower.colorId)
-                      }
+                      key={`${flower.flowerId}-${flower.colorId}`}
+                      className="flex items-center gap-2 p-2 bg-muted/50 rounded-lg"
                     >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
-                  </div>
-                ))}
+                      <div
+                        className="w-4 h-4 rounded-full flex-shrink-0 border"
+                        style={{ backgroundColor: flower.colorHex }}
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate">
+                          {flowerName}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {colorName}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          onClick={() =>
+                            updateQuantity(
+                              flower.flowerId,
+                              flower.colorId,
+                              flower.quantity - 1
+                            )
+                          }
+                        >
+                          <Minus className="h-3 w-3" />
+                        </Button>
+                        <span className="w-6 text-center text-sm">
+                          {flower.quantity}
+                        </span>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-6 w-6"
+                          onClick={() =>
+                            updateQuantity(
+                              flower.flowerId,
+                              flower.colorId,
+                              flower.quantity + 1
+                            )
+                          }
+                        >
+                          <Plus className="h-3 w-3" />
+                        </Button>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 text-destructive"
+                        onClick={() =>
+                          removeFlower(flower.flowerId, flower.colorId)
+                        }
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  )
+                })}
               </div>
 
               {/* Totals */}
               <div className="border-t pt-2 space-y-1 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="text-muted-foreground">{t('subtotal')}</span>
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Packaging</span>
+                  <span className="text-muted-foreground">{t('packagingLabel')}</span>
                   <span>
                     {packagingPrice === 0
-                      ? 'Free'
+                      ? t('free')
                       : `$${packagingPrice.toFixed(2)}`}
                   </span>
                 </div>
@@ -545,7 +567,7 @@ export function MobileBouquetSummary() {
 
               {/* Size */}
               <div>
-                <p className="text-xs font-medium mb-1">Size</p>
+                <p className="text-xs font-medium mb-1">{t('size')}</p>
                 <SizeSelector
                   value={size}
                   onChange={setSize}
@@ -555,7 +577,7 @@ export function MobileBouquetSummary() {
 
               {/* Packaging */}
               <div>
-                <p className="text-xs font-medium mb-1">Packaging</p>
+                <p className="text-xs font-medium mb-1">{t('packaging')}</p>
                 <PackagingSelector value={packaging} onChange={setPackaging} />
               </div>
 
@@ -564,7 +586,7 @@ export function MobileBouquetSummary() {
                 <div className="flex items-center gap-2 p-2 bg-primary/5 rounded-lg border border-primary/20">
                   <Mail className="h-4 w-4 text-primary" />
                   <span className="text-xs text-primary font-medium">
-                    {noteMode === 'typed' ? 'Typed' : 'Handwritten'} note included
+                    {noteMode === 'typed' ? t('typedNote') : t('handwrittenNote')} {t('noteIncluded')}
                   </span>
                 </div>
               )}
@@ -577,7 +599,7 @@ export function MobileBouquetSummary() {
                   onClick={clearBuilder}
                   className="flex-shrink-0"
                 >
-                  Clear
+                  {t('clear')}
                 </Button>
                 <Button
                   size="sm"
@@ -586,13 +608,14 @@ export function MobileBouquetSummary() {
                   disabled={!meetsMinimum}
                 >
                   <ShoppingBag className="h-4 w-4 mr-1" />
-                  Add to Cart
+                  {t('addToCart')}
                 </Button>
               </div>
               {!meetsMinimum && (
                 <p className="text-xs text-center text-muted-foreground">
-                  Add {MIN_STEMS - totalStems} more stem
-                  {MIN_STEMS - totalStems > 1 ? 's' : ''}
+                  {stemsRemaining > 1 
+                    ? t('minStemsWarningPlural', { count: stemsRemaining })
+                    : t('minStemsWarning', { count: stemsRemaining })}
                 </p>
               )}
             </div>

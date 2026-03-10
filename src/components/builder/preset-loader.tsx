@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { X, Sparkles } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useBuilderStore } from '@/stores/builder-store'
 import { bouquetPresets, flowers } from '@/server/data/flowers'
 import type { BuilderFlower } from '@/types/builder'
@@ -10,15 +11,18 @@ import { Button } from '@/components/ui/button'
 
 export function PresetLoader() {
   const searchParams = useSearchParams()
+  const t = useTranslations('builder')
+  const tProducts = useTranslations('products')
   const loadPreset = useBuilderStore((state) => state.loadPreset)
   const presetName = useBuilderStore((state) => state.presetName)
   const [showBanner, setShowBanner] = useState(false)
+  const [presetId, setPresetId] = useState<string | null>(null)
 
   useEffect(() => {
-    const presetId = searchParams.get('preset')
-    if (!presetId) return
+    const paramPresetId = searchParams.get('preset')
+    if (!paramPresetId) return
 
-    const preset = bouquetPresets.find((p) => p.id === presetId)
+    const preset = bouquetPresets.find((p) => p.id === paramPresetId)
     if (!preset) return
 
     // Convert preset items to builder flowers
@@ -39,10 +43,14 @@ export function PresetLoader() {
     })
 
     loadPreset({ flowers: builderFlowers, name: preset.name })
+    setPresetId(paramPresetId)
     setShowBanner(true)
   }, [searchParams, loadPreset])
 
   if (!showBanner || !presetName) return null
+
+  // Get translated preset name
+  const translatedPresetName = presetId ? tProducts(`bouquets.${presetId}.name`) : presetName
 
   return (
     <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-6 flex items-center justify-between">
@@ -50,10 +58,10 @@ export function PresetLoader() {
         <Sparkles className="h-5 w-5 text-primary" />
         <div>
           <p className="font-medium text-foreground">
-            Loaded preset: {presetName}
+            {t('loadedPreset', { name: translatedPresetName })}
           </p>
           <p className="text-sm text-muted-foreground">
-            Customize it below to make it your own!
+            {t('customizeBelow')}
           </p>
         </div>
       </div>

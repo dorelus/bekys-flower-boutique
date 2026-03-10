@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useCallback, useState } from 'react'
 import { Undo2, Trash2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useNoteStore } from '@/stores/note-store'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -9,22 +10,23 @@ import { cn } from '@/lib/utils'
 type PenColor = '#000000' | '#1E40AF' | '#166534'
 type PenThickness = 2 | 4 | 6
 
-const PEN_COLORS: { color: PenColor; label: string }[] = [
-  { color: '#000000', label: 'Black' },
-  { color: '#1E40AF', label: 'Blue' },
-  { color: '#166534', label: 'Green' },
+const PEN_COLORS: { color: PenColor; labelKey: 'penBlack' | 'penBlue' | 'penGreen' }[] = [
+  { color: '#000000', labelKey: 'penBlack' },
+  { color: '#1E40AF', labelKey: 'penBlue' },
+  { color: '#166534', labelKey: 'penGreen' },
 ]
 
-const PEN_THICKNESSES: { size: PenThickness; label: string }[] = [
-  { size: 2, label: 'Thin' },
-  { size: 4, label: 'Medium' },
-  { size: 6, label: 'Thick' },
+const PEN_THICKNESSES: { size: PenThickness; labelKey: 'penThin' | 'penMedium' | 'penThick' }[] = [
+  { size: 2, labelKey: 'penThin' },
+  { size: 4, labelKey: 'penMedium' },
+  { size: 6, labelKey: 'penThick' },
 ]
 
 // Canvas dimensions
 const CANVAS_HEIGHT = 250
 
 export function CanvasNote() {
+  const t = useTranslations('note')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -338,13 +340,13 @@ export function CanvasNote() {
       <div className="flex flex-wrap items-center gap-4">
         {/* Color selector */}
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Color:</span>
+          <span className="text-sm text-muted-foreground">{t('colorLabel')}</span>
           <div className="flex gap-1">
-            {PEN_COLORS.map(({ color, label }) => (
+            {PEN_COLORS.map(({ color, labelKey }) => (
               <button
                 key={color}
                 onClick={() => handleColorChange(color)}
-                title={label}
+                title={t(labelKey)}
                 className={cn(
                   'w-7 h-7 rounded-full transition-all',
                   selectedColor === color
@@ -359,13 +361,13 @@ export function CanvasNote() {
 
         {/* Thickness selector */}
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Size:</span>
+          <span className="text-sm text-muted-foreground">{t('sizeLabel')}</span>
           <div className="flex gap-1">
-            {PEN_THICKNESSES.map(({ size, label }) => (
+            {PEN_THICKNESSES.map(({ size, labelKey }) => (
               <button
                 key={size}
                 onClick={() => handleThicknessChange(size)}
-                title={label}
+                title={t(labelKey)}
                 className={cn(
                   'w-8 h-8 rounded-lg border transition-all flex items-center justify-center',
                   selectedThickness === size
@@ -391,11 +393,11 @@ export function CanvasNote() {
             disabled={!canUndo}
           >
             <Undo2 className="h-4 w-4 mr-1" />
-            Undo
+            {t('undo')}
           </Button>
           <Button variant="outline" size="sm" onClick={handleClear}>
             <Trash2 className="h-4 w-4 mr-1" />
-            Clear
+            {t('clear')}
           </Button>
         </div>
       </div>
@@ -412,7 +414,7 @@ export function CanvasNote() {
       </div>
 
       <p className="text-xs text-center text-muted-foreground">
-        Draw your message with your finger or mouse
+        {t('drawInstructions')}
       </p>
     </div>
   )

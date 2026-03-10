@@ -1,6 +1,7 @@
 'use client'
 
 import { Flower2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import {
   FlowerPicker,
   BouquetSummary,
@@ -10,6 +11,8 @@ import {
 } from '@/components/builder'
 
 export function CustomBouquetBuilder() {
+  const t = useTranslations('builder')
+
   return (
     <div className="container mx-auto px-4 py-8 pb-32 lg:pb-8">
       {/* Header */}
@@ -17,12 +20,11 @@ export function CustomBouquetBuilder() {
         <div className="flex items-center justify-center gap-2 mb-2">
           <Flower2 className="h-8 w-8 text-primary" />
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            Build Your Custom Bouquet
+            {t('title')}
           </h1>
         </div>
         <p className="text-muted-foreground max-w-xl mx-auto">
-          Choose your favorite flowers, pick the perfect colors, and select beautiful packaging
-          to create a bouquet that&apos;s uniquely yours.
+          {t('description')}
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useNoteStore } from '@/stores/note-store'
 import { TypedNote } from './typed-note'
 import { CanvasNote } from './canvas-note'
@@ -11,16 +12,17 @@ type Tab = {
   label: string
 }
 
-const TABS: Tab[] = [
-  { id: 'none', label: 'No Note' },
-  { id: 'typed', label: 'Type Your Note' },
-  { id: 'handwritten', label: 'Handwrite It' },
-]
-
 export function NoteComposer() {
+  const t = useTranslations('note')
   const mode = useNoteStore((state) => state.mode)
   const setMode = useNoteStore((state) => state.setMode)
   const clearNote = useNoteStore((state) => state.clearNote)
+
+  const tabs: Tab[] = [
+    { id: 'none', label: t('noNote') },
+    { id: 'typed', label: t('typeYourNote') },
+    { id: 'handwritten', label: t('handwriteIt') },
+  ]
 
   const handleTabChange = (newMode: NoteMode) => {
     if (newMode === 'none') {
@@ -34,7 +36,7 @@ export function NoteComposer() {
     <div className="space-y-4">
       {/* Tab buttons */}
       <div className="flex flex-wrap gap-2">
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => handleTabChange(tab.id)}
@@ -55,9 +57,9 @@ export function NoteComposer() {
         {mode === 'none' && (
           <div className="text-center py-8 text-muted-foreground">
             <p className="text-2xl mb-2">💌</p>
-            <p>No note will be included with your bouquet.</p>
+            <p>{t('noNoteMessage')}</p>
             <p className="text-sm mt-1">
-              Select an option above to add a personal message.
+              {t('selectOption')}
             </p>
           </div>
         )}

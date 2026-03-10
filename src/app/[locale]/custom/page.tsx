@@ -1,15 +1,19 @@
 import { Suspense } from 'react'
-import { setRequestLocale } from 'next-intl/server';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { CustomBouquetBuilder } from './builder-client'
-
-export const metadata = {
-  title: 'Custom Bouquet Builder | Beky\'s Flower Boutique',
-  description: 'Design your own perfect bouquet. Choose your favorite flowers, colors, and packaging.',
-}
 
 type CustomPageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: CustomPageProps) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'builder' })
+  return {
+    title: `${t('metaTitle')} | Beky's Flower Boutique`,
+    description: t('metaDescription'),
+  }
+}
 
 export default async function CustomPage({ params }: CustomPageProps) {
   const { locale } = await params;
