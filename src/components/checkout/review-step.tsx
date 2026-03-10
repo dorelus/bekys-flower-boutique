@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { ArrowLeft, ChevronRight, Mail, MapPin, Calendar, Clock, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ContactForm } from './contact-form'
@@ -11,24 +12,13 @@ import { useDeliveryStore } from '@/stores/delivery-store'
 import { useCheckoutStore } from '@/stores/checkout-store'
 import type { DeliveryType, TimeSlot } from '@/types/delivery'
 
-const deliveryTypeLabels: Record<DeliveryType, string> = {
-  standard: 'Standard Delivery',
-  express: 'Express Delivery',
-  'same-day': 'Same Day Delivery',
-}
-
-const timeSlotLabels: Record<TimeSlot, string> = {
-  morning: '9 AM - 12 PM',
-  afternoon: '12 PM - 5 PM',
-  evening: '5 PM - 8 PM',
-}
-
 type ReviewStepProps = {
   onBack: () => void
   onContinue: () => void
 }
 
 export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
+  const t = useTranslations('checkout')
   const { data: session } = useSession()
   const { items, totalPrice } = useHydratedCart()
   
@@ -46,6 +36,18 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
   const deliveryFee = getDeliveryFee(totalPrice)
   const total = totalPrice + deliveryFee
 
+  const deliveryTypeLabels: Record<DeliveryType, string> = {
+    standard: t('delivery.standardDelivery'),
+    express: t('delivery.expressDelivery'),
+    'same-day': t('delivery.sameDayDelivery'),
+  }
+
+  const timeSlotLabels: Record<TimeSlot, string> = {
+    morning: t('timeSlots.morningRange'),
+    afternoon: t('timeSlots.afternoonRange'),
+    evening: t('timeSlots.eveningRange'),
+  }
+
   const formatDate = (dateStr: string | null) => {
     if (!dateStr) return ''
     const date = new Date(dateStr + 'T00:00:00')
@@ -58,12 +60,12 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
 
   const validateEmail = (email: string): boolean => {
     if (!email.trim()) {
-      setEmailError('Email is required')
+      setEmailError(t('contact.emailRequired'))
       return false
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(email)) {
-      setEmailError('Please enter a valid email address')
+      setEmailError(t('contact.emailInvalid'))
       return false
     }
     setEmailError('')
@@ -89,7 +91,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
         className="mb-4"
       >
         <ArrowLeft className="h-4 w-4 mr-2" />
-        Back to Delivery
+        {t('review.backToDelivery')}
       </Button>
 
       <div className="grid lg:grid-cols-3 gap-8">
@@ -99,7 +101,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
           <section className="bg-card border border-border rounded-lg p-6">
             <div className="flex items-center gap-2 mb-4">
               <Mail className="h-5 w-5 text-primary" />
-              <h2 className="text-lg font-semibold">Contact Information</h2>
+              <h2 className="text-lg font-semibold">{t('review.contactInformation')}</h2>
             </div>
             
             {session?.user ? (
@@ -130,7 +132,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
           <section className="bg-card border border-border rounded-lg p-6">
             <div className="flex items-center gap-2 mb-4">
               <MapPin className="h-5 w-5 text-primary" />
-              <h2 className="text-lg font-semibold">Delivery Details</h2>
+              <h2 className="text-lg font-semibold">{t('review.deliveryDetails')}</h2>
             </div>
             
             <div className="space-y-4">
@@ -138,14 +140,14 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                 <div className="flex items-start gap-3">
                   <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
                   <div>
-                    <p className="text-sm text-muted-foreground">Date</p>
+                    <p className="text-sm text-muted-foreground">{t('review.date')}</p>
                     <p className="font-medium">{formatDate(deliveryDate)}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-muted-foreground mt-0.5" />
                   <div>
-                    <p className="text-sm text-muted-foreground">Time</p>
+                    <p className="text-sm text-muted-foreground">{t('review.time')}</p>
                     <p className="font-medium">
                       {timeSlot ? timeSlotLabels[timeSlot] : ''}
                     </p>
@@ -154,7 +156,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
               </div>
               
               <div className="pt-4 border-t border-border">
-                <p className="text-sm text-muted-foreground mb-1">Delivering to</p>
+                <p className="text-sm text-muted-foreground mb-1">{t('review.deliveringTo')}</p>
                 <p className="font-medium">{address.recipientName}</p>
                 <p className="text-sm text-muted-foreground">
                   {address.street}
@@ -177,7 +179,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
           <section className="bg-card border border-border rounded-lg p-6">
             <div className="flex items-center gap-2 mb-4">
               <Package className="h-5 w-5 text-primary" />
-              <h2 className="text-lg font-semibold">Order Items</h2>
+              <h2 className="text-lg font-semibold">{t('review.orderItems')}</h2>
             </div>
             
             <ul className="divide-y divide-border">
@@ -196,7 +198,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{item.name}</p>
                     <p className="text-sm text-muted-foreground">
-                      Qty: {item.quantity} × ${item.unitPrice.toFixed(2)}
+                      {t('review.qty', { qty: item.quantity })} × ${item.unitPrice.toFixed(2)}
                     </p>
                   </div>
                   <p className="font-medium">
@@ -211,22 +213,22 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
         {/* Sidebar - Order Summary */}
         <div className="lg:sticky lg:top-24 h-fit">
           <div className="bg-card border border-border rounded-lg p-6 space-y-4">
-            <h2 className="text-lg font-semibold">Order Summary</h2>
+            <h2 className="text-lg font-semibold">{t('review.orderSummary')}</h2>
             
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
-                  Subtotal ({items.length} {items.length === 1 ? 'item' : 'items'})
+                  {t('review.subtotal')} ({t('review.itemCount', { count: items.length })})
                 </span>
                 <span>${totalPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
-                  {deliveryType ? deliveryTypeLabels[deliveryType] : 'Delivery'}
+                  {deliveryType ? deliveryTypeLabels[deliveryType] : t('review.delivery')}
                 </span>
                 <span>
                   {deliveryFee === 0 ? (
-                    <span className="text-green-600">Free</span>
+                    <span className="text-green-600">{t('delivery.free')}</span>
                   ) : (
                     `$${deliveryFee.toFixed(2)}`
                   )}
@@ -236,7 +238,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
             
             <div className="pt-4 border-t border-border">
               <div className="flex justify-between text-lg font-semibold">
-                <span>Total</span>
+                <span>{t('review.total')}</span>
                 <span>${total.toFixed(2)}</span>
               </div>
             </div>
@@ -246,12 +248,12 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
               className="w-full"
               onClick={handleContinueToPayment}
             >
-              Continue to Payment
+              {t('review.continueToPayment')}
               <ChevronRight className="ml-2 h-4 w-4" />
             </Button>
             
             <p className="text-xs text-center text-muted-foreground">
-              You&apos;ll enter your payment details on the next step
+              {t('review.paymentNote')}
             </p>
           </div>
         </div>

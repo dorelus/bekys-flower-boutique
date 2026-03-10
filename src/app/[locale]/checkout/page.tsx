@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
 import { useSession } from 'next-auth/react'
+import { useLocale, useTranslations } from 'next-intl'
 import { ArrowLeft, ShoppingBag, ChevronRight } from 'lucide-react'
 import { useHydratedCart, useCartStore } from '@/stores/cart-store'
 import { useDeliveryStore } from '@/stores/delivery-store'
@@ -26,6 +27,8 @@ import type { CardData } from '@/components/checkout/payment-form'
 
 export default function CheckoutPage() {
   const router = useRouter()
+  const locale = useLocale()
+  const t = useTranslations('checkout')
   const { data: session } = useSession()
   const { items, totalPrice, hydrated: cartHydrated } = useHydratedCart()
   const clearCart = useCartStore((state) => state.clearCart)
@@ -62,9 +65,9 @@ export default function CheckoutPage() {
   // Validate address on change if user has attempted to submit
   useEffect(() => {
     if (attemptedSubmit) {
-      setAddressErrors(validateAddress(address))
+      setAddressErrors(validateAddress(address, locale))
     }
-  }, [address, attemptedSubmit])
+  }, [address, attemptedSubmit, locale])
 
   // Loading state
   if (!cartHydrated || !hydrated || !checkoutHydrated) {
@@ -94,17 +97,17 @@ export default function CheckoutPage() {
             <ShoppingBag className="h-12 w-12 text-muted-foreground" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            Your Cart is Empty
+            {t('emptyCartTitle')}
           </h1>
           <p className="text-lg text-muted-foreground max-w-md mx-auto">
-            Add some beautiful flowers to your cart before checking out.
+            {t('emptyCartDescription')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Button asChild size="lg">
-              <Link href="/shop">Browse Our Collection</Link>
+              <Link href="/shop">{t('browseCollection')}</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="/custom">Build a Custom Bouquet</Link>
+              <Link href="/custom">{t('buildCustom')}</Link>
             </Button>
           </div>
         </div>
@@ -132,7 +135,7 @@ export default function CheckoutPage() {
       return
     }
     
-    const errors = validateAddress(address)
+    const errors = validateAddress(address, locale)
     setAddressErrors(errors)
     
     if (Object.keys(errors).length > 0) {
@@ -263,7 +266,7 @@ export default function CheckoutPage() {
         </Button>
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            Checkout
+            {t('title')}
           </h1>
         </div>
       </div>
@@ -284,7 +287,7 @@ export default function CheckoutPage() {
                     1
                   </div>
                   <h2 className="text-lg font-semibold text-foreground">
-                    Delivery Type
+                    {t('delivery.deliveryType')}
                   </h2>
                 </div>
                 <DeliveryTypeSelector
@@ -294,7 +297,7 @@ export default function CheckoutPage() {
                 />
                 {attemptedSubmit && !deliveryType && (
                   <p className="text-sm text-destructive mt-2">
-                    Please select a delivery type
+                    {t('delivery.selectDeliveryType')}
                   </p>
                 )}
               </section>
@@ -306,7 +309,7 @@ export default function CheckoutPage() {
                     2
                   </div>
                   <h2 className="text-lg font-semibold text-foreground">
-                    Delivery Date
+                    {t('delivery.deliveryDate')}
                   </h2>
                 </div>
                 {deliveryType ? (
@@ -318,14 +321,14 @@ export default function CheckoutPage() {
                     />
                     {attemptedSubmit && !deliveryDate && (
                       <p className="text-sm text-destructive mt-2">
-                        Please select a delivery date
+                        {t('delivery.selectDeliveryDate')}
                       </p>
                     )}
                   </>
                 ) : (
                   <div className="p-8 text-center border border-dashed border-border rounded-lg">
                     <p className="text-muted-foreground">
-                      Select a delivery type first
+                      {t('delivery.selectDeliveryTypeFirst')}
                     </p>
                   </div>
                 )}
@@ -338,7 +341,7 @@ export default function CheckoutPage() {
                     3
                   </div>
                   <h2 className="text-lg font-semibold text-foreground">
-                    Time Slot
+                    {t('delivery.timeSlot')}
                   </h2>
                 </div>
                 {deliveryDate ? (
@@ -349,14 +352,14 @@ export default function CheckoutPage() {
                     />
                     {attemptedSubmit && !timeSlot && (
                       <p className="text-sm text-destructive mt-2">
-                        Please select a time slot
+                        {t('delivery.selectTimeSlot')}
                       </p>
                     )}
                   </>
                 ) : (
                   <div className="p-8 text-center border border-dashed border-border rounded-lg">
                     <p className="text-muted-foreground">
-                      Select a delivery date first
+                      {t('delivery.selectDeliveryDateFirst')}
                     </p>
                   </div>
                 )}
@@ -369,7 +372,7 @@ export default function CheckoutPage() {
                     4
                   </div>
                   <h2 className="text-lg font-semibold text-foreground">
-                    Delivery Address
+                    {t('delivery.deliveryAddress')}
                   </h2>
                 </div>
                 <div className="bg-card border border-border rounded-lg p-6">
@@ -388,7 +391,7 @@ export default function CheckoutPage() {
                   className="w-full sm:w-auto"
                   onClick={handleContinueToReview}
                 >
-                  Continue to Review
+                  {t('continueToReview')}
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               </div>
@@ -410,13 +413,13 @@ export default function CheckoutPage() {
           <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 lg:hidden z-40">
             <div className="container mx-auto flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm text-muted-foreground">Total</p>
+                <p className="text-sm text-muted-foreground">{t('total')}</p>
                 <p className="text-lg font-semibold text-foreground">
                   ${total.toFixed(2)}
                 </p>
               </div>
               <Button size="lg" onClick={handleContinueToReview}>
-                Continue
+                {t('continue')}
                 <ChevronRight className="h-4 w-4 ml-2" />
               </Button>
             </div>
@@ -440,14 +443,14 @@ export default function CheckoutPage() {
             className="mb-4"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Review
+            {t('payment.backToReview')}
           </Button>
 
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Payment Form */}
             <div className="lg:col-span-2">
               <div className="bg-card border border-border rounded-lg p-6">
-                <h2 className="text-lg font-semibold mb-6">Payment Details</h2>
+                <h2 className="text-lg font-semibold mb-6">{t('payment.paymentDetails')}</h2>
                 <PaymentForm
                   amount={total}
                   onSubmit={handlePayment}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { DeliveryType } from '@/types/delivery'
 import {
@@ -18,13 +19,11 @@ type DatePickerProps = {
   onSelect: (date: string) => void
 }
 
-const DAYS_OF_WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-]
-
 export function DatePicker({ deliveryType, selected, onSelect }: DatePickerProps) {
+  const t = useTranslations('checkout')
+  const daysOfWeek = t.raw('datePicker.daysShort') as string[]
+  const months = t.raw('datePicker.months') as string[]
+
   const today = new Date()
   const [viewMonth, setViewMonth] = useState(today.getMonth())
   const [viewYear, setViewYear] = useState(today.getFullYear())
@@ -91,7 +90,7 @@ export function DatePicker({ deliveryType, selected, onSelect }: DatePickerProps
           <ChevronLeft className="h-4 w-4" />
         </Button>
         <h3 className="font-semibold text-foreground">
-          {MONTHS[viewMonth]} {viewYear}
+          {months[viewMonth]} {viewYear}
         </h3>
         <Button
           variant="ghost"
@@ -106,12 +105,12 @@ export function DatePicker({ deliveryType, selected, onSelect }: DatePickerProps
 
       {/* Days of Week Header */}
       <div className="grid grid-cols-7 gap-1 mb-2">
-        {DAYS_OF_WEEK.map((day) => (
+        {daysOfWeek.map((day, index) => (
           <div
             key={day}
             className={cn(
               'text-center text-xs font-medium py-1',
-              day === 'Sun' ? 'text-muted-foreground/50' : 'text-muted-foreground'
+              index === 0 ? 'text-muted-foreground/50' : 'text-muted-foreground'
             )}
           >
             {day}
@@ -158,15 +157,15 @@ export function DatePicker({ deliveryType, selected, onSelect }: DatePickerProps
       <div className="mt-4 pt-3 border-t border-border flex flex-wrap gap-4 text-xs text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 rounded border-2 border-primary" />
-          <span>Today</span>
+          <span>{t('datePicker.today')}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 rounded bg-primary" />
-          <span>Selected</span>
+          <span>{t('datePicker.selected')}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 rounded bg-muted-foreground/20" />
-          <span>Unavailable</span>
+          <span>{t('datePicker.unavailable')}</span>
         </div>
       </div>
     </div>

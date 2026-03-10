@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Input } from '@/components/ui/input'
 
 type ContactFormProps = {
@@ -15,16 +16,18 @@ export function ContactForm({
   error,
   disabled,
 }: ContactFormProps) {
+  const t = useTranslations('checkout')
+
   return (
     <div className="space-y-4">
       <div className="space-y-2">
         <label htmlFor="contact-email" className="text-sm font-medium">
-          Email Address <span className="text-destructive">*</span>
+          {t('contact.emailAddress')} <span className="text-destructive">*</span>
         </label>
         <Input
           id="contact-email"
           type="email"
-          placeholder="you@example.com"
+          placeholder={t('contact.emailPlaceholder')}
           value={email}
           onChange={(e) => onEmailChange(e.target.value)}
           disabled={disabled}
@@ -34,7 +37,7 @@ export function ContactForm({
           <p className="text-sm text-destructive">{error}</p>
         ) : (
           <p className="text-xs text-muted-foreground">
-            We&apos;ll send your order confirmation and updates to this email
+            {t('contact.emailHelper')}
           </p>
         )}
       </div>

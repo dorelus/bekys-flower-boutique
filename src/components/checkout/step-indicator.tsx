@@ -1,6 +1,7 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import { Check, ShoppingCart, Truck, CreditCard } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { CheckoutStep } from '@/stores/checkout-store'
@@ -12,18 +13,20 @@ type Step = {
   href?: string
 }
 
-const steps: Step[] = [
-  { id: 'cart', label: 'Cart', icon: ShoppingCart, href: '/cart' },
-  { id: 'delivery', label: 'Delivery', icon: Truck },
-  { id: 'review', label: 'Review', icon: Check },
-  { id: 'payment', label: 'Payment', icon: CreditCard },
-]
-
 type StepIndicatorProps = {
   currentStep: CheckoutStep
 }
 
 export function StepIndicator({ currentStep }: StepIndicatorProps) {
+  const t = useTranslations('checkout')
+
+  const steps: Step[] = [
+    { id: 'cart', label: t('steps.cart'), icon: ShoppingCart, href: '/cart' },
+    { id: 'delivery', label: t('steps.delivery'), icon: Truck },
+    { id: 'review', label: t('steps.review'), icon: Check },
+    { id: 'payment', label: t('steps.payment'), icon: CreditCard },
+  ]
+
   const currentIndex = steps.findIndex((s) => s.id === currentStep)
 
   return (

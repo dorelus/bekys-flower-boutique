@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { Loader2, Lock, CreditCard, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -96,11 +97,11 @@ function validateCardNumber(cardNumber: string): string | null {
   const digits = cardNumber.replace(/\s/g, '')
   
   if (!digits) {
-    return 'Card number is required'
+    return 'cardRequired'
   }
   
   if (!/^\d{13,19}$/.test(digits)) {
-    return 'Enter a valid card number'
+    return 'cardInvalid'
   }
   
   // Luhn algorithm
@@ -122,7 +123,7 @@ function validateCardNumber(cardNumber: string): string | null {
   }
   
   if (sum % 10 !== 0) {
-    return 'Enter a valid card number'
+    return 'cardInvalid'
   }
   
   return null
@@ -131,26 +132,26 @@ function validateCardNumber(cardNumber: string): string | null {
 /** Validate expiry date */
 function validateExpiry(expiry: string): string | null {
   if (!expiry) {
-    return 'Expiry date is required'
+    return 'expiryRequired'
   }
   
   const match = expiry.match(/^(\d{2})\/(\d{2})$/)
   if (!match) {
-    return 'Enter MM/YY'
+    return 'expiryFormat'
   }
   
   const month = parseInt(match[1], 10)
   const year = parseInt(match[2], 10) + 2000
   
   if (month < 1 || month > 12) {
-    return 'Invalid month'
+    return 'expiryMonthInvalid'
   }
   
   const now = new Date()
   const expiryDate = new Date(year, month, 0)
   
   if (expiryDate < now) {
-    return 'Card has expired'
+    return 'cardExpired'
   }
   
   return null
@@ -159,17 +160,17 @@ function validateExpiry(expiry: string): string | null {
 /** Validate CVC */
 function validateCVC(cvc: string, brand: CardBrand): string | null {
   if (!cvc) {
-    return 'CVC is required'
+    return 'cvcRequired'
   }
   
   const expectedLength = brand === 'amex' ? 4 : 3
   
   if (!/^\d+$/.test(cvc)) {
-    return 'CVC must be numbers only'
+    return 'cvcDigitsOnly'
   }
   
   if (cvc.length !== expectedLength && !(cvc.length === 3 && brand !== 'amex')) {
-    return `Enter ${expectedLength} digits`
+    return 'cvcLength'
   }
   
   return null
@@ -178,17 +179,18 @@ function validateCVC(cvc: string, brand: CardBrand): string | null {
 /** Validate cardholder name */
 function validateCardholderName(name: string): string | null {
   if (!name.trim()) {
-    return 'Name is required'
+    return 'nameRequired'
   }
   
   if (name.trim().length < 2) {
-    return 'Enter full name'
+    return 'nameMinLength'
   }
   
   return null
 }
 
 export function PaymentForm({ amount, onSubmit, disabled, error, success }: PaymentFormProps) {
+  const t = useTranslations('checkout.payment')
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvc, setCvc] = useState('')
@@ -204,13 +206,33 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
   const cardBrand = useMemo(() => detectCardBrand(cardNumber), [cardNumber])
   const brandInfo = useMemo(() => getCardBrandInfo(cardBrand), [cardBrand])
   
-  // Validation errors
-  const errors = useMemo(() => ({
+  // Get CVC expected length for error message
+  const cvcExpectedLength = cardBrand === 'amex' ? 4 : 3
+  
+  // Translate error keys
+  const translateError = useCallback((errorKey: string | null): string | null => {
+    if (!errorKey) return null
+    if (errorKey === 'cvcLength') {
+      return t('errors.cvcLength', { length: cvcExpectedLength })
+    }
+    return t(`errors.${errorKey}`)
+  }, [t, cvcExpectedLength])
+  
+  // Validation errors (as keys)
+  const errorKeys = useMemo(() => ({
     cardNumber: touched.cardNumber ? validateCardNumber(cardNumber) : null,
     expiry: touched.expiry ? validateExpiry(expiry) : null,
     cvc: touched.cvc ? validateCVC(cvc, cardBrand) : null,
     cardholderName: touched.cardholderName ? validateCardholderName(cardholderName) : null,
   }), [cardNumber, expiry, cvc, cardholderName, cardBrand, touched])
+  
+  // Translated errors
+  const errors = useMemo(() => ({
+    cardNumber: translateError(errorKeys.cardNumber),
+    expiry: translateError(errorKeys.expiry),
+    cvc: translateError(errorKeys.cvc),
+    cardholderName: translateError(errorKeys.cardholderName),
+  }), [errorKeys, translateError])
   
   const isFormValid = useMemo(() => {
     return (
@@ -287,19 +309,19 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
       {success && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-600">
           <CheckCircle2 className="h-5 w-5 flex-shrink-0" />
-          <p className="text-sm font-medium">Payment successful! Redirecting...</p>
+          <p className="text-sm font-medium">{t('paymentSuccess')}</p>
         </div>
       )}
       
       {/* Card number */}
-      <FormField label="Card number" id="card-number" error={errors.cardNumber}>
+      <FormField label={t('cardNumber')} id="card-number" error={errors.cardNumber}>
         <div className="relative">
           <Input
             id="card-number"
             type="text"
             inputMode="numeric"
             autoComplete="cc-number"
-            placeholder="4242 4242 4242 4242"
+            placeholder={t('cardNumberPlaceholder')}
             value={cardNumber}
             onChange={handleCardNumberChange}
             onBlur={() => handleBlur('cardNumber')}
@@ -320,13 +342,13 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
       
       {/* Expiry and CVC row */}
       <div className="grid grid-cols-2 gap-4">
-        <FormField label="Expiry date" id="expiry" error={errors.expiry}>
+        <FormField label={t('expiryDate')} id="expiry" error={errors.expiry}>
           <Input
             id="expiry"
             type="text"
             inputMode="numeric"
             autoComplete="cc-exp"
-            placeholder="MM/YY"
+            placeholder={t('expiryPlaceholder')}
             value={expiry}
             onChange={handleExpiryChange}
             onBlur={() => handleBlur('expiry')}
@@ -338,7 +360,7 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
           />
         </FormField>
         
-        <FormField label="CVC" id="cvc" error={errors.cvc}>
+        <FormField label={t('cvc')} id="cvc" error={errors.cvc}>
           <Input
             id="cvc"
             type="text"
@@ -359,12 +381,12 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
       </div>
       
       {/* Cardholder name */}
-      <FormField label="Cardholder name" id="cardholder-name" error={errors.cardholderName}>
+      <FormField label={t('cardholderName')} id="cardholder-name" error={errors.cardholderName}>
         <Input
           id="cardholder-name"
           type="text"
           autoComplete="cc-name"
-          placeholder="John Doe"
+          placeholder={t('cardholderPlaceholder')}
           value={cardholderName}
           onChange={(e) => setCardholderName(e.target.value)}
           onBlur={() => handleBlur('cardholderName')}
@@ -385,32 +407,32 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
         {loading ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Processing...
+            {t('processing')}
           </>
         ) : success ? (
           <>
             <CheckCircle2 className="mr-2 h-4 w-4" />
-            Payment Complete
+            {t('paymentComplete')}
           </>
         ) : (
           <>
             <Lock className="mr-2 h-4 w-4" />
-            Pay {formatPrice(amount)}
+            {t('pay', { amount: formatPrice(amount) })}
           </>
         )}
       </Button>
       
       {/* Security note */}
       <p className="text-xs text-center text-muted-foreground">
-        Your payment information is secure and encrypted
+        {t('securityNote')}
       </p>
       
       {/* Test card hint (for development) */}
       {process.env.NODE_ENV === 'development' && (
         <div className="text-xs text-muted-foreground bg-secondary/50 rounded-lg p-3 space-y-1">
-          <p className="font-medium">Test Cards:</p>
-          <p><code className="font-mono">4242 4242 4242 4242</code> - Success</p>
-          <p><code className="font-mono">4000 0000 0000 0002</code> - Declined</p>
+          <p className="font-medium">{t('testCards')}</p>
+          <p><code className="font-mono">4242 4242 4242 4242</code> - {t('testCardSuccess')}</p>
+          <p><code className="font-mono">4000 0000 0000 0002</code> - {t('testCardDeclined')}</p>
         </div>
       )}
     </form>

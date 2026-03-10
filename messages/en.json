@@ -245,5 +245,218 @@
     "viewFullCart": "View Full Cart",
     "cart": "Cart",
     "orderSummary": "Order Summary"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "backToCart": "Back to Cart",
+    "emptyCartTitle": "Your Cart is Empty",
+    "emptyCartDescription": "Add some beautiful flowers to your cart before checking out.",
+    "browseCollection": "Browse Our Collection",
+    "buildCustom": "Build a Custom Bouquet",
+    "continue": "Continue",
+    "continueToReview": "Continue to Review",
+    "total": "Total",
+
+    "steps": {
+      "cart": "Cart",
+      "delivery": "Delivery",
+      "review": "Review",
+      "payment": "Payment"
+    },
+
+    "delivery": {
+      "deliveryType": "Delivery Type",
+      "deliveryDate": "Delivery Date",
+      "timeSlot": "Time Slot",
+      "deliveryAddress": "Delivery Address",
+      "selectDeliveryType": "Please select a delivery type",
+      "selectDeliveryDate": "Please select a delivery date",
+      "selectTimeSlot": "Please select a time slot",
+      "selectDeliveryTypeFirst": "Select a delivery type first",
+      "selectDeliveryDateFirst": "Select a delivery date first",
+      "standardDelivery": "Standard Delivery",
+      "expressDelivery": "Express Delivery",
+      "sameDayDelivery": "Same-Day Delivery",
+      "standardDesc": "2-3 business days",
+      "expressDesc": "Next business day",
+      "sameDayDesc": "Today (order before 12pm)",
+      "freeOnOrdersOver": "Free on orders over {amount}",
+      "free": "FREE"
+    },
+
+    "timeSlots": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "morningDesc": "8am - 12pm",
+      "afternoonDesc": "12pm - 5pm",
+      "eveningDesc": "5pm - 8pm",
+      "morningRange": "9 AM - 12 PM",
+      "afternoonRange": "12 PM - 5 PM",
+      "eveningRange": "5 PM - 8 PM"
+    },
+
+    "datePicker": {
+      "daysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      "today": "Today",
+      "selected": "Selected",
+      "unavailable": "Unavailable"
+    },
+
+    "address": {
+      "recipientName": "Recipient Name",
+      "recipientNamePlaceholder": "Full name",
+      "street": "Street Address",
+      "streetPlaceholder": "123 Main Street",
+      "apt": "Apt / Suite / Unit",
+      "aptPlaceholder": "Optional",
+      "city": "City",
+      "cityPlaceholder": "City",
+      "state": "State",
+      "zip": "ZIP Code",
+      "zipPlaceholder": "12345",
+      "county": "County",
+      "postalCode": "Postal Code",
+      "postalCodePlaceholder": "123456",
+      "phone": "Phone Number",
+      "phonePlaceholder": "(555) 123-4567",
+      "phonePlaceholderRO": "+40 7XX XXX XXX",
+      "instructions": "Delivery Instructions",
+      "instructionsPlaceholder": "Gate code, building access, special requests...",
+      "errors": {
+        "recipientNameRequired": "Recipient name is required",
+        "streetRequired": "Street address is required",
+        "cityRequired": "City is required",
+        "stateRequired": "State is required",
+        "countyRequired": "County is required",
+        "zipRequired": "ZIP code is required",
+        "zipInvalid": "Enter a valid 5-digit ZIP",
+        "postalCodeRequired": "Postal code is required",
+        "postalCodeInvalid": "Enter a valid 6-digit postal code",
+        "phoneRequired": "Phone number is required",
+        "phoneInvalid": "Enter a valid phone number"
+      }
+    },
+
+    "contact": {
+      "emailAddress": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "emailHelper": "We'll send your order confirmation and updates to this email",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address"
+    },
+
+    "review": {
+      "backToDelivery": "Back to Delivery",
+      "contactInformation": "Contact Information",
+      "deliveryDetails": "Delivery Details",
+      "date": "Date",
+      "time": "Time",
+      "deliveringTo": "Delivering to",
+      "orderItems": "Order Items",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "delivery": "Delivery",
+      "total": "Total",
+      "continueToPayment": "Continue to Payment",
+      "paymentNote": "You'll enter your payment details on the next step",
+      "qty": "Qty: {qty}"
+    },
+
+    "payment": {
+      "backToReview": "Back to Review",
+      "paymentDetails": "Payment Details",
+      "cardNumber": "Card number",
+      "cardNumberPlaceholder": "4242 4242 4242 4242",
+      "expiryDate": "Expiry date",
+      "expiryPlaceholder": "MM/YY",
+      "cvc": "CVC",
+      "cardholderName": "Cardholder name",
+      "cardholderPlaceholder": "John Doe",
+      "pay": "Pay {amount}",
+      "processing": "Processing...",
+      "paymentComplete": "Payment Complete",
+      "paymentSuccess": "Payment successful! Redirecting...",
+      "securityNote": "Your payment information is secure and encrypted",
+      "testCards": "Test Cards:",
+      "testCardSuccess": "Success",
+      "testCardDeclined": "Declined",
+      "errors": {
+        "cardRequired": "Card number is required",
+        "cardInvalid": "Enter a valid card number",
+        "expiryRequired": "Expiry date is required",
+        "expiryFormat": "Enter MM/YY",
+        "expiryMonthInvalid": "Invalid month",
+        "cardExpired": "Card has expired",
+        "cvcRequired": "CVC is required",
+        "cvcDigitsOnly": "CVC must be numbers only",
+        "cvcLength": "Enter {length} digits",
+        "nameRequired": "Name is required",
+        "nameMinLength": "Enter full name"
+      }
+    },
+
+    "compact": {
+      "items": "{count, plural, one {# item} other {# items}}",
+      "edit": "Edit",
+      "delivery": "Delivery",
+      "shippingTo": "Shipping to",
+      "notSelected": "Not selected",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "free": "Free",
+      "moreItems": "+{count} more {count, plural, one {item} other {items}}"
+    },
+
+    "summary": {
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "selectDelivery": "Select delivery",
+      "freeDeliveryHint": "Add {amount} more for free standard delivery",
+      "total": "Total",
+      "free": "FREE"
+    },
+
+    "confirmation": {
+      "orderConfirmed": "Order Confirmed!",
+      "thankYou": "Thank you for your order. We'll send a confirmation email to",
+      "yourEmail": "your email",
+      "printReceipt": "Print Receipt",
+      "orderNumber": "Order Number",
+      "orderDetails": "Order Details",
+      "orderConfirmation": "Order Confirmation",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "free": "FREE",
+      "total": "Total",
+      "deliveryInformation": "Delivery Information",
+      "deliveryDate": "Delivery Date",
+      "timeSlot": "Time Slot",
+      "deliveryType": "Delivery Type",
+      "deliveringTo": "Delivering to",
+      "deliveryInstructions": "Delivery Instructions",
+      "notSpecified": "Not specified",
+      "estimatedDelivery": "Estimated Delivery:",
+      "yourSelectedTime": "your selected time",
+      "createAccount": "Create an account to track your orders",
+      "createAccountDesc": "Save your delivery preferences and easily view your order history.",
+      "email": "Email",
+      "createPassword": "Create Password",
+      "passwordPlaceholder": "••••••••",
+      "passwordMinLength": "Must be at least 8 characters",
+      "createAccountBtn": "Create Account",
+      "creating": "Creating...",
+      "noThanks": "No thanks",
+      "accountCreated": "Account created successfully!",
+      "accountCreatedDesc": "You can now sign in to view your order history.",
+      "viewMyOrders": "View My Orders",
+      "continueShopping": "Continue Shopping",
+      "printThankYou": "Thank you for choosing Beky's Flower Boutique! 🌸",
+      "printContact": "Questions? Contact us at orders@bekysflowerboutique.com",
+      "brandName": "🌸 Beky's Flower Boutique"
+    }
   }
 }

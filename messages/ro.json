@@ -245,5 +245,218 @@
     "viewFullCart": "Vezi Coșul Complet",
     "cart": "Coș",
     "orderSummary": "Sumar Comandă"
+  },
+  "checkout": {
+    "title": "Finalizare Comandă",
+    "backToCart": "Înapoi la Coș",
+    "emptyCartTitle": "Coșul Tău Este Gol",
+    "emptyCartDescription": "Adaugă niște flori frumoase în coș înainte de a finaliza comanda.",
+    "browseCollection": "Descoperă Colecția",
+    "buildCustom": "Creează un Buchet Personalizat",
+    "continue": "Continuă",
+    "continueToReview": "Continuă la Revizuire",
+    "total": "Total",
+
+    "steps": {
+      "cart": "Coș",
+      "delivery": "Livrare",
+      "review": "Revizuire",
+      "payment": "Plată"
+    },
+
+    "delivery": {
+      "deliveryType": "Tip Livrare",
+      "deliveryDate": "Data Livrării",
+      "timeSlot": "Interval Orar",
+      "deliveryAddress": "Adresa de Livrare",
+      "selectDeliveryType": "Te rugăm să selectezi un tip de livrare",
+      "selectDeliveryDate": "Te rugăm să selectezi o dată de livrare",
+      "selectTimeSlot": "Te rugăm să selectezi un interval orar",
+      "selectDeliveryTypeFirst": "Selectează mai întâi un tip de livrare",
+      "selectDeliveryDateFirst": "Selectează mai întâi o dată de livrare",
+      "standardDelivery": "Livrare Standard",
+      "expressDelivery": "Livrare Express",
+      "sameDayDelivery": "Livrare în Aceeași Zi",
+      "standardDesc": "2-3 zile lucrătoare",
+      "expressDesc": "Ziua lucrătoare următoare",
+      "sameDayDesc": "Azi (comandă înainte de ora 12)",
+      "freeOnOrdersOver": "Gratuită pentru comenzi peste {amount}",
+      "free": "GRATUIT"
+    },
+
+    "timeSlots": {
+      "morning": "Dimineața",
+      "afternoon": "După-amiaza",
+      "evening": "Seara",
+      "morningDesc": "8:00 - 12:00",
+      "afternoonDesc": "12:00 - 17:00",
+      "eveningDesc": "17:00 - 20:00",
+      "morningRange": "9:00 - 12:00",
+      "afternoonRange": "12:00 - 17:00",
+      "eveningRange": "17:00 - 20:00"
+    },
+
+    "datePicker": {
+      "daysShort": ["Dum", "Lun", "Mar", "Mie", "Joi", "Vin", "Sâm"],
+      "months": ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"],
+      "today": "Azi",
+      "selected": "Selectat",
+      "unavailable": "Indisponibil"
+    },
+
+    "address": {
+      "recipientName": "Numele Destinatarului",
+      "recipientNamePlaceholder": "Nume complet",
+      "street": "Adresa Stradală",
+      "streetPlaceholder": "Str. Exemplu nr. 123",
+      "apt": "Apartament / Bloc / Scară",
+      "aptPlaceholder": "Opțional",
+      "city": "Oraș",
+      "cityPlaceholder": "Oraș",
+      "state": "Județ",
+      "zip": "Cod Poștal",
+      "zipPlaceholder": "123456",
+      "county": "Județ",
+      "postalCode": "Cod Poștal",
+      "postalCodePlaceholder": "123456",
+      "phone": "Număr de Telefon",
+      "phonePlaceholder": "+40 7XX XXX XXX",
+      "phonePlaceholderRO": "+40 7XX XXX XXX",
+      "instructions": "Instrucțiuni de Livrare",
+      "instructionsPlaceholder": "Cod poartă, acces clădire, cerințe speciale...",
+      "errors": {
+        "recipientNameRequired": "Numele destinatarului este obligatoriu",
+        "streetRequired": "Adresa stradală este obligatorie",
+        "cityRequired": "Orașul este obligatoriu",
+        "stateRequired": "Județul este obligatoriu",
+        "countyRequired": "Județul este obligatoriu",
+        "zipRequired": "Codul poștal este obligatoriu",
+        "zipInvalid": "Introduceți un cod poștal valid de 6 cifre",
+        "postalCodeRequired": "Codul poștal este obligatoriu",
+        "postalCodeInvalid": "Introduceți un cod poștal valid de 6 cifre",
+        "phoneRequired": "Numărul de telefon este obligatoriu",
+        "phoneInvalid": "Introduceți un număr de telefon valid"
+      }
+    },
+
+    "contact": {
+      "emailAddress": "Adresă de Email",
+      "emailPlaceholder": "tu@exemplu.com",
+      "emailHelper": "Vom trimite confirmarea comenzii și actualizările la acest email",
+      "emailRequired": "Email-ul este obligatoriu",
+      "emailInvalid": "Te rugăm să introduci o adresă de email validă"
+    },
+
+    "review": {
+      "backToDelivery": "Înapoi la Livrare",
+      "contactInformation": "Informații Contact",
+      "deliveryDetails": "Detalii Livrare",
+      "date": "Data",
+      "time": "Ora",
+      "deliveringTo": "Livrare către",
+      "orderItems": "Articole Comandă",
+      "orderSummary": "Sumar Comandă",
+      "subtotal": "Subtotal",
+      "itemCount": "{count, plural, one {# articol} other {# articole}}",
+      "delivery": "Livrare",
+      "total": "Total",
+      "continueToPayment": "Continuă la Plată",
+      "paymentNote": "Vei introduce detaliile de plată în pasul următor",
+      "qty": "Cant: {qty}"
+    },
+
+    "payment": {
+      "backToReview": "Înapoi la Revizuire",
+      "paymentDetails": "Detalii Plată",
+      "cardNumber": "Număr card",
+      "cardNumberPlaceholder": "4242 4242 4242 4242",
+      "expiryDate": "Data expirării",
+      "expiryPlaceholder": "LL/AA",
+      "cvc": "CVC",
+      "cardholderName": "Numele titularului",
+      "cardholderPlaceholder": "Ion Popescu",
+      "pay": "Plătește {amount}",
+      "processing": "Se procesează...",
+      "paymentComplete": "Plată Finalizată",
+      "paymentSuccess": "Plată reușită! Redirecționare...",
+      "securityNote": "Informațiile de plată sunt securizate și criptate",
+      "testCards": "Carduri de test:",
+      "testCardSuccess": "Succes",
+      "testCardDeclined": "Refuzat",
+      "errors": {
+        "cardRequired": "Numărul cardului este obligatoriu",
+        "cardInvalid": "Introduceți un număr de card valid",
+        "expiryRequired": "Data expirării este obligatorie",
+        "expiryFormat": "Introduceți LL/AA",
+        "expiryMonthInvalid": "Luna invalidă",
+        "cardExpired": "Cardul a expirat",
+        "cvcRequired": "CVC este obligatoriu",
+        "cvcDigitsOnly": "CVC trebuie să conțină doar cifre",
+        "cvcLength": "Introduceți {length} cifre",
+        "nameRequired": "Numele este obligatoriu",
+        "nameMinLength": "Introduceți numele complet"
+      }
+    },
+
+    "compact": {
+      "items": "{count, plural, one {# articol} other {# articole}}",
+      "edit": "Editează",
+      "delivery": "Livrare",
+      "shippingTo": "Livrare către",
+      "notSelected": "Neselectat",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "free": "Gratuit",
+      "moreItems": "+{count} {count, plural, one {articol} other {articole}} în plus"
+    },
+
+    "summary": {
+      "orderSummary": "Sumar Comandă",
+      "subtotal": "Subtotal",
+      "delivery": "Livrare",
+      "selectDelivery": "Selectează livrarea",
+      "freeDeliveryHint": "Adaugă încă {amount} pentru livrare standard gratuită",
+      "total": "Total",
+      "free": "GRATUIT"
+    },
+
+    "confirmation": {
+      "orderConfirmed": "Comandă Confirmată!",
+      "thankYou": "Mulțumim pentru comandă. Vom trimite un email de confirmare la",
+      "yourEmail": "email-ul tău",
+      "printReceipt": "Printează Chitanța",
+      "orderNumber": "Număr Comandă",
+      "orderDetails": "Detalii Comandă",
+      "orderConfirmation": "Confirmare Comandă",
+      "subtotal": "Subtotal",
+      "delivery": "Livrare",
+      "free": "GRATUIT",
+      "total": "Total",
+      "deliveryInformation": "Informații Livrare",
+      "deliveryDate": "Data Livrării",
+      "timeSlot": "Interval Orar",
+      "deliveryType": "Tip Livrare",
+      "deliveringTo": "Livrare către",
+      "deliveryInstructions": "Instrucțiuni de Livrare",
+      "notSpecified": "Nespecificat",
+      "estimatedDelivery": "Livrare Estimată:",
+      "yourSelectedTime": "intervalul tău selectat",
+      "createAccount": "Creează un cont pentru a urmări comenzile",
+      "createAccountDesc": "Salvează preferințele de livrare și vezi istoricul comenzilor cu ușurință.",
+      "email": "Email",
+      "createPassword": "Creează Parola",
+      "passwordPlaceholder": "••••••••",
+      "passwordMinLength": "Minimum 8 caractere",
+      "createAccountBtn": "Creează Cont",
+      "creating": "Se creează...",
+      "noThanks": "Nu, mulțumesc",
+      "accountCreated": "Cont creat cu succes!",
+      "accountCreatedDesc": "Acum te poți autentifica pentru a vedea istoricul comenzilor.",
+      "viewMyOrders": "Vezi Comenzile Mele",
+      "continueShopping": "Continuă Cumpărăturile",
+      "printThankYou": "Mulțumim că ai ales Beky's Flower Boutique! 🌸",
+      "printContact": "Întrebări? Contactează-ne la orders@bekysflowerboutique.com",
+      "brandName": "🌸 Beky's Flower Boutique"
+    }
   }
 }

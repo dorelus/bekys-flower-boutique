@@ -6,14 +6,14 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-007",
+  "currentChunk": "US-009",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-006 completed, advancing to US-007",
-    "contextAnchor": "src/components/builder/bouquet-summary.tsx",
-    "lastAction": "US-006 committed: builder + note i18n strings (12 files, 82 EN + 82 RO translation keys). Typecheck + lint + build pass.",
-    "updatedAt": "2026-03-10T15:10:00Z"
+    "description": "US-008 completed, advancing to US-009",
+    "contextAnchor": "src/components/checkout/address-form.tsx",
+    "lastAction": "US-008 committed: checkout + delivery i18n (12+ files, 200+ keys), locale-aware address form (RO counties, postal codes, phone format), validation returns translation keys. Typecheck + lint + build pass.",
+    "updatedAt": "2026-03-10T16:00:00Z"
   },
   "chunks": [
     {
@@ -56,12 +56,15 @@
     {
       "id": "US-007",
       "title": "Extract and Translate Cart Strings",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T15:25:00Z",
+      "commitHash": "d0a4e48"
     },
     {
       "id": "US-008",
       "title": "Extract and Translate Checkout + Delivery Strings (+ Address Localization)",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T16:00:00Z"
     },
     {
       "id": "US-009",

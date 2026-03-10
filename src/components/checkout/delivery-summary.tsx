@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Truck, Calendar, Clock, MapPin } from 'lucide-react'
 import type { DeliveryType, TimeSlot, DeliveryAddress } from '@/types/delivery'
 import {
@@ -21,6 +22,18 @@ type DeliverySummaryProps = {
   subtotal: number
 }
 
+const deliveryNameKeys: Record<DeliveryType, string> = {
+  standard: 'delivery.standardDelivery',
+  express: 'delivery.expressDelivery',
+  'same-day': 'delivery.sameDayDelivery',
+}
+
+const deliveryDescKeys: Record<DeliveryType, string> = {
+  standard: 'delivery.standardDesc',
+  express: 'delivery.expressDesc',
+  'same-day': 'delivery.sameDayDesc',
+}
+
 export function DeliverySummary({
   deliveryType,
   deliveryDate,
@@ -28,6 +41,7 @@ export function DeliverySummary({
   address,
   subtotal,
 }: DeliverySummaryProps) {
+  const t = useTranslations('checkout')
   const deliveryOption = deliveryType ? getDeliveryOption(deliveryType) : null
   const timeSlotOption = timeSlot ? getTimeSlotOption(timeSlot) : null
   const deliveryFee = deliveryType ? getDeliveryPrice(deliveryType, subtotal) : 0
@@ -40,17 +54,17 @@ export function DeliverySummary({
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-lg">
           <Truck className="h-5 w-5 text-primary" />
-          Order Summary
+          {t('summary.orderSummary')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Delivery Type */}
-        {deliveryOption && (
+        {deliveryOption && deliveryType && (
           <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
             <span className="text-xl">{deliveryOption.emoji}</span>
             <div className="flex-1">
-              <p className="font-medium text-foreground">{deliveryOption.name}</p>
-              <p className="text-sm text-muted-foreground">{deliveryOption.description}</p>
+              <p className="font-medium text-foreground">{t(deliveryNameKeys[deliveryType])}</p>
+              <p className="text-sm text-muted-foreground">{t(deliveryDescKeys[deliveryType])}</p>
             </div>
           </div>
         )}
@@ -66,11 +80,11 @@ export function DeliverySummary({
         )}
 
         {/* Time Slot */}
-        {timeSlotOption && (
+        {timeSlotOption && timeSlot && (
           <div className="flex items-center gap-3 text-sm">
             <Clock className="h-4 w-4 text-muted-foreground" />
             <span className="text-foreground">
-              {timeSlotOption.name} ({timeSlotOption.description})
+              {t(`timeSlots.${timeSlot}`)} ({t(`timeSlots.${timeSlot}Desc`)})
             </span>
           </div>
         )}
@@ -96,31 +110,31 @@ export function DeliverySummary({
         {/* Price Breakdown */}
         <div className="border-t pt-4 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Subtotal</span>
+            <span className="text-muted-foreground">{t('summary.subtotal')}</span>
             <span className="text-foreground">{formatPrice(subtotal)}</span>
           </div>
           
           <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Delivery</span>
+            <span className="text-muted-foreground">{t('summary.delivery')}</span>
             {deliveryType ? (
               <span className={deliveryFee === 0 ? 'text-green-600 font-medium' : 'text-foreground'}>
-                {deliveryFee === 0 ? 'FREE' : formatPrice(deliveryFee)}
+                {deliveryFee === 0 ? t('summary.free') : formatPrice(deliveryFee)}
               </span>
             ) : (
-              <span className="text-muted-foreground italic">Select delivery</span>
+              <span className="text-muted-foreground italic">{t('summary.selectDelivery')}</span>
             )}
           </div>
 
           {/* Free delivery hint */}
           {deliveryType === 'standard' && subtotal < FREE_DELIVERY_THRESHOLD && (
             <p className="text-xs text-muted-foreground">
-              Add {formatPrice(FREE_DELIVERY_THRESHOLD - subtotal)} more for free standard delivery
+              {t('summary.freeDeliveryHint', { amount: formatPrice(FREE_DELIVERY_THRESHOLD - subtotal) })}
             </p>
           )}
 
           <div className="border-t pt-2 mt-2">
             <div className="flex justify-between text-base font-semibold">
-              <span className="text-foreground">Total</span>
+              <span className="text-foreground">{t('summary.total')}</span>
               <span className="text-foreground">{formatPrice(total)}</span>
             </div>
           </div>

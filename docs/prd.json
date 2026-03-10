@@ -203,6 +203,8 @@
     {
       "id": "US-007",
       "title": "Extract and Translate Cart Strings",
+      "status": "completed",
+      "completedAt": "2026-03-10T15:25:00Z",
       "description": "As a Romanian customer, I want to manage my cart with all labels and buttons in Romanian.",
       "acceptanceCriteria": [
         "Cart sheet strings extracted: title, empty state, item labels, quantity, remove, checkout button",
@@ -215,8 +217,8 @@
         "Verify in browser"
       ],
       "priority": 7,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All cart strings extracted and translated (6 files). Fixed 3 locale-aware routing imports (Link, useRouter). ICU plural format for item counts. Typecheck + lint + build pass.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -250,8 +252,8 @@
         "Verify in browser — complete full checkout flow in /ro"
       ],
       "priority": 8,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "12+ files, 200+ checkout translation keys, locale-aware address form (RO counties/postal code/phone), validation returns translation keys, delivery/time slot translations",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -262,7 +264,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": []
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-10T16:00:00Z"
     },
     {
       "id": "US-009",
