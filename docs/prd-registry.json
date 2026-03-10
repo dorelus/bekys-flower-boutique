@@ -15,8 +15,7 @@
       "currentStory": "US-012",
       "summary": "Full MVP e-commerce flower shop: catalog, custom bouquet builder, handwritten notes, delivery scheduling, Stripe payments, guest checkout, admin panel",
       "completedAt": "2026-03-09T20:15:00Z"
-    }
-    ,
+    },
     {
       "id": "prd-i18n-ron-currency",
       "name": "Internationalization (EN/RO) + RON Currency + Typo Fixes",
@@ -27,8 +26,8 @@
       "updatedAt": "2026-03-10",
       "startedAt": "2026-03-10T12:29:59Z",
       "storyCount": 13,
-      "storiesCompleted": 3,
-      "currentStory": "US-004",
+      "storiesCompleted": 4,
+      "currentStory": "US-005",
       "summary": "Full i18n (English + Romanian) with URL routing, RON/USD currency toggle, address localization, date formatting, email localization, and brand typo fix"
     }
   ]

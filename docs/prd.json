@@ -115,8 +115,8 @@
         "Verify in browser — switch language on each page"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All storefront strings extracted and translated (header, footer, homepage, about, contact). 7 files changed. Typecheck + lint + build pass.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -127,7 +127,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": []
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-10T14:30:00Z"
     },
     {
       "id": "US-005",

@@ -16,19 +16,74 @@
     "updatedAt": "2026-03-10T12:55:00Z"
   },
   "chunks": [
-    { "id": "US-001", "title": "Fix Brand Name Typo and Spelling Audit", "status": "completed", "commitHash": "2c0ec8d" },
-    { "id": "US-002", "title": "i18n Infrastructure Setup (next-intl + Locale Routing)", "status": "completed" },
-    { "id": "US-003", "title": "Language Switcher + Currency Toggle UI", "status": "completed" },
-    { "id": "US-004", "title": "Extract and Translate Storefront Strings (Layout + Homepage + Static Pages)", "status": "pending" },
-    { "id": "US-005", "title": "Extract and Translate Shop + Catalog Strings", "status": "pending" },
-    { "id": "US-006", "title": "Extract and Translate Custom Builder + Note Strings", "status": "pending" },
-    { "id": "US-007", "title": "Extract and Translate Cart Strings", "status": "pending" },
-    { "id": "US-008", "title": "Extract and Translate Checkout + Delivery Strings (+ Address Localization)", "status": "pending" },
-    { "id": "US-009", "title": "Extract and Translate Auth + Orders Strings", "status": "pending" },
-    { "id": "US-010", "title": "Extract and Translate Admin Panel Strings", "status": "pending" },
-    { "id": "US-011", "title": "Currency System — RON Default + USD Toggle", "status": "pending" },
-    { "id": "US-012", "title": "Localize Date/Time Formatting", "status": "pending" },
-    { "id": "US-013", "title": "Localize Email Templates", "status": "pending" }
+    {
+      "id": "US-001",
+      "title": "Fix Brand Name Typo and Spelling Audit",
+      "status": "completed",
+      "commitHash": "2c0ec8d"
+    },
+    {
+      "id": "US-002",
+      "title": "i18n Infrastructure Setup (next-intl + Locale Routing)",
+      "status": "completed"
+    },
+    {
+      "id": "US-003",
+      "title": "Language Switcher + Currency Toggle UI",
+      "status": "completed"
+    },
+    {
+      "id": "US-004",
+      "title": "Extract and Translate Storefront Strings (Layout + Homepage + Static Pages)",
+      "status": "completed",
+      "committedAt": "2026-03-10T14:30:00Z",
+      "commitHash": "ef03679"
+    },
+    {
+      "id": "US-005",
+      "title": "Extract and Translate Shop + Catalog Strings",
+      "status": "pending"
+    },
+    {
+      "id": "US-006",
+      "title": "Extract and Translate Custom Builder + Note Strings",
+      "status": "pending"
+    },
+    {
+      "id": "US-007",
+      "title": "Extract and Translate Cart Strings",
+      "status": "pending"
+    },
+    {
+      "id": "US-008",
+      "title": "Extract and Translate Checkout + Delivery Strings (+ Address Localization)",
+      "status": "pending"
+    },
+    {
+      "id": "US-009",
+      "title": "Extract and Translate Auth + Orders Strings",
+      "status": "pending"
+    },
+    {
+      "id": "US-010",
+      "title": "Extract and Translate Admin Panel Strings",
+      "status": "pending"
+    },
+    {
+      "id": "US-011",
+      "title": "Currency System — RON Default + USD Toggle",
+      "status": "pending"
+    },
+    {
+      "id": "US-012",
+      "title": "Localize Date/Time Formatting",
+      "status": "pending"
+    },
+    {
+      "id": "US-013",
+      "title": "Localize Email Templates",
+      "status": "pending"
+    }
   ],
   "decisions": []
 }
