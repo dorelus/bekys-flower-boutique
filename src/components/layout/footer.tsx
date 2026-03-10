@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -6,7 +6,7 @@ const navLinks = [
   { href: "/custom", label: "Custom Bouquet" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-]
+] as const
 
 export function Footer() {
   return (

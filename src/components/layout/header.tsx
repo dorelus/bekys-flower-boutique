@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import { Menu, ShoppingBag, Package, Settings } from "lucide-react"
+import { useLocale } from "next-intl"
+import { Menu, ShoppingBag, Package, Settings, Globe } from "lucide-react"
 import { useSession } from "next-auth/react"
 import { useHydratedCart } from "@/stores/cart-store"
 import { Button } from "@/components/ui/button"
@@ -14,9 +14,17 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { CartSheet, CartSheetTrigger } from "@/components/cart"
 import { UserMenu, LoginDialog, RegisterDialog } from "@/components/auth"
 import { isAdminEmail } from "@/lib/auth"
+import { Link, usePathname, useRouter } from "@/i18n/navigation"
+import { locales } from "@/i18n/config"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -24,7 +32,12 @@ const navLinks = [
   { href: "/custom", label: "Custom Bouquet" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-]
+] as const
+
+const localeLabels: Record<string, string> = {
+  ro: "Română",
+  en: "English",
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -33,9 +46,16 @@ export function Header() {
   const [registerOpen, setRegisterOpen] = useState(false)
   const { totalItems, hydrated } = useHydratedCart()
   const { data: session, status } = useSession()
+  const locale = useLocale()
+  const router = useRouter()
+  const pathname = usePathname()
 
   const isAuthenticated = status === 'authenticated' && session?.user
   const isAdmin = isAuthenticated && session.user.email && isAdminEmail(session.user.email)
+
+  const handleLocaleChange = (newLocale: string) => {
+    router.replace(pathname, { locale: newLocale })
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -70,8 +90,29 @@ export function Header() {
           )}
         </nav>
 
-        {/* Right side: User Menu + Cart + Mobile Menu */}
+        {/* Right side: Language Switcher + User Menu + Cart + Mobile Menu */}
         <div className="flex items-center gap-2">
+          {/* Language Switcher - Desktop */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="hidden md:flex">
+                <Globe className="h-5 w-5" />
+                <span className="sr-only">Change language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {locales.map((loc) => (
+                <DropdownMenuItem
+                  key={loc}
+                  onClick={() => handleLocaleChange(loc)}
+                  className={locale === loc ? "bg-accent" : ""}
+                >
+                  {localeLabels[loc] || loc}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {/* User Menu - Desktop */}
           <div className="hidden md:block">
             <UserMenu />
@@ -155,6 +196,30 @@ export function Header() {
                     <Badge className="ml-auto">{totalItems}</Badge>
                   )}
                 </button>
+
+                {/* Language Switcher - Mobile */}
+                <div className="flex items-center gap-2 py-2 border-b border-border/50">
+                  <Globe className="h-5 w-5 text-muted-foreground" />
+                  <span className="text-lg text-foreground">Language:</span>
+                  <div className="ml-auto flex gap-2">
+                    {locales.map((loc) => (
+                      <button
+                        key={loc}
+                        onClick={() => {
+                          handleLocaleChange(loc)
+                          setMobileMenuOpen(false)
+                        }}
+                        className={`px-2 py-1 text-sm rounded ${
+                          locale === loc
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                        }`}
+                      >
+                        {loc.toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </nav>
             </SheetContent>
           </Sheet>

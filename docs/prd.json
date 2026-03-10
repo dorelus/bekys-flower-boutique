@@ -50,8 +50,10 @@
         "Verify in browser — navigate between /en and /ro without errors"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "status": "completed",
+      "completedAt": "2026-03-10T12:45:00Z",
+      "notes": "Installed next-intl, restructured all routes under [locale], created middleware for locale detection/redirect, added translation file structure, language switcher in header, i18n-aware Link navigation. All 37 files changed, build produces /en and /ro routes.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
