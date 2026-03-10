@@ -421,8 +421,10 @@
         "Lint passes"
       ],
       "priority": 13,
-      "passes": false,
-      "notes": "",
+      "status": "completed",
+      "completedAt": "2026-03-10T21:30:00Z",
+      "passes": true,
+      "notes": "Email template fully localized. Inline emailStrings translation object with RO/EN for all strings. Checkout passes locale+currency to confirm-payment API, which passes to template. formatPrice uses order currency, formatDate uses order locale. Subject line localized in both API routes.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],

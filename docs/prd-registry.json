@@ -19,16 +19,17 @@
     {
       "id": "prd-i18n-ron-currency",
       "name": "Internationalization (EN/RO) + RON Currency + Typo Fixes",
-      "status": "in_progress",
+      "status": "completed",
       "filePath": "docs/prds/prd-i18n-ron-currency.md",
       "jsonPath": "docs/prds/prd-i18n-ron-currency.json",
       "createdAt": "2026-03-10",
       "updatedAt": "2026-03-10",
       "startedAt": "2026-03-10T12:29:59Z",
       "storyCount": 13,
-      "storiesCompleted": 12,
-      "currentStory": "US-013",
-      "summary": "Full i18n (English + Romanian) with URL routing, RON/USD currency toggle, address localization, date formatting, email localization, and brand typo fix"
+      "storiesCompleted": 13,
+      "currentStory": null,
+      "summary": "Full i18n (English + Romanian) with URL routing, RON/USD currency toggle, address localization, date formatting, email localization, and brand typo fix",
+      "completedAt": "2026-03-10T21:30:00Z"
     }
   ]
 }

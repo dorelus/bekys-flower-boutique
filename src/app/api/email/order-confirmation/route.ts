@@ -34,10 +34,16 @@ export async function POST(
     // Generate the email HTML
     const html = generateOrderConfirmationEmail(orderData)
 
+    // Use locale-aware subject
+    const emailLocale = orderData.locale === 'en' ? 'en' : 'ro'
+    const subject = emailLocale === 'ro'
+      ? `Comandă confirmată! 🌸 ${orderData.orderNumber}`
+      : `Order Confirmed! 🌸 ${orderData.orderNumber}`
+
     // Send the email
     const result = await sendEmail({
       to,
-      subject: `Order Confirmed! 🌸 ${orderData.orderNumber}`,
+      subject,
       html,
     })
 

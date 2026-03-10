@@ -35,6 +35,8 @@ type ConfirmPaymentRequest = {
   deliveryDate?: string
   timeSlot?: string
   address?: DeliveryAddress
+  locale?: string
+  currency?: string
 }
 
 type ConfirmPaymentResponse = {
@@ -129,7 +131,9 @@ async function sendOrderConfirmationEmail(
   deliveryType: string,
   deliveryDate: string,
   timeSlot: string,
-  address: DeliveryAddress
+  address: DeliveryAddress,
+  locale?: string,
+  currency?: string
 ): Promise<void> {
   try {
     const html = generateOrderConfirmationEmail({
@@ -143,11 +147,18 @@ async function sendOrderConfirmationEmail(
       timeSlot,
       address,
       customerName,
+      locale,
+      currency,
     })
+
+    const emailLocale = locale === 'en' ? 'en' : 'ro'
+    const subject = emailLocale === 'ro'
+      ? `Comandă confirmată! 🌸 ${orderNumber}`
+      : `Order Confirmed! 🌸 ${orderNumber}`
 
     const result = await sendEmail({
       to: customerEmail,
-      subject: `Order Confirmed! 🌸 ${orderNumber}`,
+      subject,
       html,
     })
 
@@ -178,6 +189,8 @@ export async function POST(request: Request): Promise<NextResponse<ConfirmPaymen
       deliveryDate,
       timeSlot,
       address,
+      locale,
+      currency,
     } = body
     
     // Clean card number (remove spaces)
@@ -281,7 +294,9 @@ export async function POST(request: Request): Promise<NextResponse<ConfirmPaymen
         deliveryType || 'standard',
         deliveryDate || '',
         timeSlot || '',
-        address
+        address,
+        locale,
+        currency
       )
     }
     

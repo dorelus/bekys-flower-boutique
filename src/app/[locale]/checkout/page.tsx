@@ -223,6 +223,8 @@ export default function CheckoutPage() {
           deliveryDate,
           timeSlot,
           address,
+          locale,
+          currency: currency.toLowerCase() === 'usd' ? 'USD' : 'RON',
         }),
       })
       
