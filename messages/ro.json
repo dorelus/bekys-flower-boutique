@@ -458,5 +458,68 @@
       "printContact": "Întrebări? Contactează-ne la orders@bekysflowerboutique.com",
       "brandName": "🌸 Beky's Flower Boutique"
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Autentificare",
+      "description": "Autentifică-te pentru a urmări comenzile și multe altele.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "tu@exemplu.com",
+      "passwordLabel": "Parolă",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Autentificare",
+      "submitting": "Se autentifică...",
+      "errorInvalid": "Email sau parolă invalidă",
+      "errorGeneric": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
+      "noAccount": "Nu ai un cont?",
+      "createOne": "Creează unul"
+    },
+    "register": {
+      "title": "Creează Cont",
+      "description": "Creează un cont pentru a salva comenzile și preferințele tale.",
+      "nameLabel": "Nume",
+      "namePlaceholder": "Numele tău",
+      "emailLabel": "Email",
+      "emailPlaceholder": "tu@exemplu.com",
+      "passwordLabel": "Parolă",
+      "passwordPlaceholder": "••••••••",
+      "passwordHint": "Trebuie să aibă cel puțin 8 caractere",
+      "submit": "Creează Cont",
+      "submitting": "Se creează contul...",
+      "errorFailed": "Înregistrarea a eșuat. Te rugăm să încerci din nou.",
+      "errorDemo": "Mod demo: Folosește beky@flowers.com / password123 pentru a testa.",
+      "errorGeneric": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
+      "hasAccount": "Ai deja un cont?",
+      "signIn": "Autentifică-te"
+    },
+    "userMenu": {
+      "signIn": "Autentificare",
+      "myOrders": "Comenzile Mele",
+      "signOut": "Deconectare"
+    }
+  },
+  "orders": {
+    "title": "Comenzile Mele",
+    "subtitle": "Vezi și urmărește comenzile tale",
+    "signInTitle": "Autentifică-te pentru a vedea comenzile",
+    "signInDescription": "Urmărește livrările, vezi istoricul comenzilor și recomandă aranjamentele tale preferate.",
+    "signInButton": "Autentificare",
+    "createAccountButton": "Creează Cont",
+    "emptyTitle": "Nicio comandă încă",
+    "emptyDescription": "Când plasezi o comandă, va apărea aici.",
+    "browseCollection": "Răsfoiește Colecția Noastră",
+    "orderNumber": "Număr Comandă",
+    "ordered": "Comandat:",
+    "delivery": "Livrare:",
+    "viewDetails": "Vezi Detalii",
+    "itemCount": "{count, plural, one {# articol} other {# articole}}",
+    "status": {
+      "pending": "În așteptare",
+      "confirmed": "Confirmat",
+      "preparing": "În pregătire",
+      "out-for-delivery": "În curs de livrare",
+      "delivered": "Livrat",
+      "cancelled": "Anulat"
+    }
   }
 }

@@ -6,14 +6,14 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-009",
+  "currentChunk": "US-010",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-008 completed, advancing to US-009",
-    "contextAnchor": "src/components/checkout/address-form.tsx",
-    "lastAction": "US-008 committed: checkout + delivery i18n (12+ files, 200+ keys), locale-aware address form (RO counties, postal codes, phone format), validation returns translation keys. Typecheck + lint + build pass.",
-    "updatedAt": "2026-03-10T16:00:00Z"
+    "description": "US-009 completed, advancing to US-010",
+    "contextAnchor": "src/components/auth/login-dialog.tsx",
+    "lastAction": "US-009 committed: auth + orders i18n (6 files, 48 keys per lang), fixed Link import in user-menu. Typecheck + lint + build pass.",
+    "updatedAt": "2026-03-10T16:30:00Z"
   },
   "chunks": [
     {
@@ -69,7 +69,8 @@
     {
       "id": "US-009",
       "title": "Extract and Translate Auth + Orders Strings",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T16:30:00Z"
     },
     {
       "id": "US-010",

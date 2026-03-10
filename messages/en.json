@@ -458,5 +458,68 @@
       "printContact": "Questions? Contact us at orders@bekysflowerboutique.com",
       "brandName": "🌸 Beky's Flower Boutique"
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "description": "Sign in to your account to track orders and more.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Sign In",
+      "submitting": "Signing in...",
+      "errorInvalid": "Invalid email or password",
+      "errorGeneric": "Something went wrong. Please try again.",
+      "noAccount": "Don't have an account?",
+      "createOne": "Create one"
+    },
+    "register": {
+      "title": "Create Account",
+      "description": "Create an account to save your orders and preferences.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "passwordHint": "Must be at least 8 characters",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "errorFailed": "Registration failed. Please try again.",
+      "errorDemo": "Demo mode: Use beky@flowers.com / password123 to test.",
+      "errorGeneric": "Something went wrong. Please try again.",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "userMenu": {
+      "signIn": "Sign In",
+      "myOrders": "My Orders",
+      "signOut": "Sign Out"
+    }
+  },
+  "orders": {
+    "title": "My Orders",
+    "subtitle": "View and track your orders",
+    "signInTitle": "Sign in to view your orders",
+    "signInDescription": "Track your deliveries, view order history, and reorder your favorite arrangements.",
+    "signInButton": "Sign In",
+    "createAccountButton": "Create Account",
+    "emptyTitle": "No orders yet",
+    "emptyDescription": "When you place an order, it will appear here.",
+    "browseCollection": "Browse Our Collection",
+    "orderNumber": "Order Number",
+    "ordered": "Ordered:",
+    "delivery": "Delivery:",
+    "viewDetails": "View Details",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "preparing": "Preparing",
+      "out-for-delivery": "Out for Delivery",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    }
   }
 }

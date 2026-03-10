@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { Package, Calendar, Clock, ArrowRight, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +12,7 @@ import { getOrdersByEmail, orderStatusConfig } from '@/server/data/orders'
 import type { Order } from '@/types/order'
 
 function OrderCard({ order }: { order: Order }) {
+  const t = useTranslations('orders')
   const statusConfig = orderStatusConfig[order.status]
   
   const formatDate = (dateStr: string) => {
@@ -26,21 +28,21 @@ function OrderCard({ order }: { order: Order }) {
     <div className="bg-card border border-border rounded-lg p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
-          <p className="text-sm text-muted-foreground">Order Number</p>
+          <p className="text-sm text-muted-foreground">{t('orderNumber')}</p>
           <p className="font-semibold text-lg">{order.orderNumber}</p>
         </div>
-        <Badge className={statusConfig.color}>{statusConfig.label}</Badge>
+        <Badge className={statusConfig.color}>{t(`status.${order.status}`)}</Badge>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4 mb-4">
         <div className="flex items-center gap-2 text-sm">
           <Calendar className="h-4 w-4 text-muted-foreground" />
-          <span className="text-muted-foreground">Ordered:</span>
+          <span className="text-muted-foreground">{t('ordered')}</span>
           <span>{formatDate(order.createdAt)}</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
           <Clock className="h-4 w-4 text-muted-foreground" />
-          <span className="text-muted-foreground">Delivery:</span>
+          <span className="text-muted-foreground">{t('delivery')}</span>
           <span>{formatDate(order.deliveryDate)}</span>
         </div>
       </div>
@@ -49,13 +51,13 @@ function OrderCard({ order }: { order: Order }) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm text-muted-foreground">
-              {order.items.length} {order.items.length === 1 ? 'item' : 'items'}
+              {t('itemCount', { count: order.items.length })}
             </p>
             <p className="font-semibold">${order.total.toFixed(2)}</p>
           </div>
           <Button variant="outline" size="sm" asChild>
             <Link href={`/orders/${order.id}`}>
-              View Details
+              {t('viewDetails')}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
@@ -66,6 +68,7 @@ function OrderCard({ order }: { order: Order }) {
 }
 
 function SignInPrompt() {
+  const t = useTranslations('orders')
   const [loginOpen, setLoginOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
 
@@ -75,17 +78,17 @@ function SignInPrompt() {
         <User className="h-10 w-10 text-muted-foreground" />
       </div>
       <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-        Sign in to view your orders
+        {t('signInTitle')}
       </h1>
       <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-        Track your deliveries, view order history, and reorder your favorite arrangements.
+        {t('signInDescription')}
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Button onClick={() => setLoginOpen(true)}>
-          Sign In
+          {t('signInButton')}
         </Button>
         <Button variant="outline" onClick={() => setRegisterOpen(true)}>
-          Create Account
+          {t('createAccountButton')}
         </Button>
       </div>
 
@@ -104,19 +107,20 @@ function SignInPrompt() {
 }
 
 function EmptyOrders() {
+  const t = useTranslations('orders')
   return (
     <div className="text-center py-16">
       <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-secondary/50 flex items-center justify-center">
         <Package className="h-10 w-10 text-muted-foreground" />
       </div>
       <h2 className="text-xl font-semibold text-foreground mb-2">
-        No orders yet
+        {t('emptyTitle')}
       </h2>
       <p className="text-muted-foreground mb-6">
-        When you place an order, it will appear here.
+        {t('emptyDescription')}
       </p>
       <Button asChild>
-        <Link href="/shop">Browse Our Collection</Link>
+        <Link href="/shop">{t('browseCollection')}</Link>
       </Button>
     </div>
   )
@@ -124,6 +128,7 @@ function EmptyOrders() {
 
 export default function OrdersPage() {
   const { data: session, status } = useSession()
+  const t = useTranslations('orders')
 
   // Loading state
   if (status === 'loading') {
@@ -157,10 +162,10 @@ export default function OrdersPage() {
       <div className="max-w-3xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            My Orders
+            {t('title')}
           </h1>
           <p className="text-muted-foreground mt-1">
-            View and track your orders
+            {t('subtitle')}
           </p>
         </div>
 

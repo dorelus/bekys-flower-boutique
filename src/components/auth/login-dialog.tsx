@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -26,6 +27,7 @@ export function LoginDialog({
   onSuccess,
   onSwitchToRegister,
 }: LoginDialogProps) {
+  const t = useTranslations('auth.login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -44,7 +46,7 @@ export function LoginDialog({
       })
 
       if (result?.error) {
-        setError('Invalid email or password')
+        setError(t('errorInvalid'))
       } else {
         onOpenChange(false)
         setEmail('')
@@ -52,7 +54,7 @@ export function LoginDialog({
         onSuccess?.()
       }
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(t('errorGeneric'))
     } finally {
       setLoading(false)
     }
@@ -64,22 +66,22 @@ export function LoginDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span className="text-xl">🌸</span>
-            Sign In
+            {t('title')}
           </DialogTitle>
           <DialogDescription>
-            Sign in to your account to track orders and more.
+            {t('description')}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
             <label htmlFor="login-email" className="text-sm font-medium">
-              Email
+              {t('emailLabel')}
             </label>
             <Input
               id="login-email"
               type="email"
-              placeholder="you@example.com"
+              placeholder={t('emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -89,12 +91,12 @@ export function LoginDialog({
 
           <div className="space-y-2">
             <label htmlFor="login-password" className="text-sm font-medium">
-              Password
+              {t('passwordLabel')}
             </label>
             <Input
               id="login-password"
               type="password"
-              placeholder="••••••••"
+              placeholder={t('passwordPlaceholder')}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -110,15 +112,15 @@ export function LoginDialog({
             {loading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Signing in...
+                {t('submitting')}
               </>
             ) : (
-              'Sign In'
+              t('submit')
             )}
           </Button>
 
           <p className="text-sm text-center text-muted-foreground">
-            Don&apos;t have an account?{' '}
+            {t('noAccount')}{' '}
             <button
               type="button"
               onClick={() => {
@@ -127,7 +129,7 @@ export function LoginDialog({
               }}
               className="text-primary hover:underline"
             >
-              Create one
+              {t('createOne')}
             </button>
           </p>
         </form>

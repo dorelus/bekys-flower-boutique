@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { useSession, signOut } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { User, LogOut, Package, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LoginDialog } from './login-dialog'
@@ -10,6 +11,7 @@ import { RegisterDialog } from './register-dialog'
 
 export function UserMenu() {
   const { data: session, status } = useSession()
+  const t = useTranslations('auth.userMenu')
   const [loginOpen, setLoginOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,7 +35,7 @@ export function UserMenu() {
           className="hidden sm:flex"
         >
           <User className="h-4 w-4 mr-2" />
-          Sign In
+          {t('signIn')}
         </Button>
         <Button
           variant="ghost"
@@ -42,7 +44,7 @@ export function UserMenu() {
           className="sm:hidden"
         >
           <User className="h-5 w-5" />
-          <span className="sr-only">Sign In</span>
+          <span className="sr-only">{t('signIn')}</span>
         </Button>
 
         <LoginDialog
@@ -99,7 +101,7 @@ export function UserMenu() {
               className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-secondary transition-colors"
             >
               <Package className="h-4 w-4" />
-              My Orders
+              {t('myOrders')}
             </Link>
             <button
               onClick={() => {
@@ -109,7 +111,7 @@ export function UserMenu() {
               className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-secondary transition-colors w-full text-left text-destructive"
             >
               <LogOut className="h-4 w-4" />
-              Sign Out
+              {t('signOut')}
             </button>
           </div>
         </>

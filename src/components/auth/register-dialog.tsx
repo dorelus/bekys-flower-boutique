@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,6 +30,7 @@ export function RegisterDialog({
   onSwitchToLogin,
   initialEmail = '',
 }: RegisterDialogProps) {
+  const t = useTranslations('auth.register')
   const [name, setName] = useState('')
   const [email, setEmail] = useState(initialEmail)
   const [password, setPassword] = useState('')
@@ -67,7 +69,7 @@ export function RegisterDialog({
         })
 
         if (result?.error) {
-          setError('Registration failed. Please try again.')
+          setError(t('errorFailed'))
         } else {
           onOpenChange(false)
           setName('')
@@ -78,10 +80,10 @@ export function RegisterDialog({
       } else {
         // For any other email, show that registration would work
         // but we can't actually store it without a database
-        setError('Demo mode: Use beky@flowers.com / password123 to test.')
+        setError(t('errorDemo'))
       }
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(t('errorGeneric'))
     } finally {
       setLoading(false)
     }
@@ -93,22 +95,22 @@ export function RegisterDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <span className="text-xl">🌸</span>
-            Create Account
+            {t('title')}
           </DialogTitle>
           <DialogDescription>
-            Create an account to save your orders and preferences.
+            {t('description')}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
             <label htmlFor="register-name" className="text-sm font-medium">
-              Name
+              {t('nameLabel')}
             </label>
             <Input
               id="register-name"
               type="text"
-              placeholder="Your name"
+              placeholder={t('namePlaceholder')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -118,12 +120,12 @@ export function RegisterDialog({
 
           <div className="space-y-2">
             <label htmlFor="register-email" className="text-sm font-medium">
-              Email
+              {t('emailLabel')}
             </label>
             <Input
               id="register-email"
               type="email"
-              placeholder="you@example.com"
+              placeholder={t('emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -133,12 +135,12 @@ export function RegisterDialog({
 
           <div className="space-y-2">
             <label htmlFor="register-password" className="text-sm font-medium">
-              Password
+              {t('passwordLabel')}
             </label>
             <Input
               id="register-password"
               type="password"
-              placeholder="••••••••"
+              placeholder={t('passwordPlaceholder')}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -146,7 +148,7 @@ export function RegisterDialog({
               disabled={loading}
             />
             <p className="text-xs text-muted-foreground">
-              Must be at least 8 characters
+              {t('passwordHint')}
             </p>
           </div>
 
@@ -158,15 +160,15 @@ export function RegisterDialog({
             {loading ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Creating account...
+                {t('submitting')}
               </>
             ) : (
-              'Create Account'
+              t('submit')
             )}
           </Button>
 
           <p className="text-sm text-center text-muted-foreground">
-            Already have an account?{' '}
+            {t('hasAccount')}{' '}
             <button
               type="button"
               onClick={() => {
@@ -175,7 +177,7 @@ export function RegisterDialog({
               }}
               className="text-primary hover:underline"
             >
-              Sign in
+              {t('signIn')}
             </button>
           </p>
         </form>
