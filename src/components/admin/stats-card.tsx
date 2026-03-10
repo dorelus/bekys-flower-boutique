@@ -1,6 +1,7 @@
 'use client'
 
 import type { LucideIcon } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 
 type StatsCardProps = {
@@ -15,6 +16,8 @@ type StatsCardProps = {
 }
 
 export function StatsCard({ label, value, icon: Icon, trend, className }: StatsCardProps) {
+  const t = useTranslations('admin')
+  
   return (
     <div
       className={cn(
@@ -34,7 +37,7 @@ export function StatsCard({ label, value, icon: Icon, trend, className }: StatsC
               )}
             >
               {trend.isPositive ? '+' : '-'}{Math.abs(trend.value)}%{' '}
-              <span className="text-slate-500">vs last week</span>
+              <span className="text-slate-500">{t('stats.vsLastWeek')}</span>
             </p>
           )}
         </div>

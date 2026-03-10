@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { Plus, Pencil, Trash2, Search, Filter, Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,6 +25,7 @@ import {
 
 export function ProductsTable() {
   const router = useRouter()
+  const t = useTranslations('admin')
   const { flowers, categories, toggleFlowerStock, bulkToggleStock, deleteFlower } = useAdminStore()
   
   const [searchQuery, setSearchQuery] = useState('')
@@ -87,7 +88,7 @@ export function ProductsTable() {
           <div className="relative flex-1 sm:max-w-xs">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input
-              placeholder="Search flowers..."
+              placeholder={t('productsTable.searchFlowers')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9 bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
@@ -98,11 +99,11 @@ export function ProductsTable() {
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
             <SelectTrigger className="w-[160px] bg-slate-800 border-slate-700 text-white">
               <Filter className="h-4 w-4 mr-2 text-slate-400" />
-              <SelectValue placeholder="Category" />
+              <SelectValue placeholder={t('productsTable.category')} />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-slate-700">
               <SelectItem value="all" className="text-white focus:bg-slate-700 focus:text-white">
-                All Categories
+                {t('productsTable.allCategories')}
               </SelectItem>
               {categories.map((cat) => (
                 <SelectItem
@@ -121,7 +122,7 @@ export function ProductsTable() {
         <Link href="/admin/products/new">
           <Button className="bg-pink-600 hover:bg-pink-700">
             <Plus className="h-4 w-4 mr-2" />
-            Add Flower
+            {t('productsPage.addFlower')}
           </Button>
         </Link>
       </div>
@@ -130,7 +131,7 @@ export function ProductsTable() {
       {selectedIds.length > 0 && (
         <div className="flex items-center gap-4 p-3 bg-slate-800/50 rounded-lg border border-slate-700">
           <span className="text-sm text-slate-300">
-            {selectedIds.length} selected
+            {t('productsTable.selected', { count: selectedIds.length })}
           </span>
           <Button
             size="sm"
@@ -138,7 +139,7 @@ export function ProductsTable() {
             onClick={handleBulkInStock}
             className="border-green-500/50 text-green-400 hover:bg-green-500/10 hover:text-green-300"
           >
-            Mark In Stock
+            {t('productsTable.markInStock')}
           </Button>
           <Button
             size="sm"
@@ -146,7 +147,7 @@ export function ProductsTable() {
             onClick={handleBulkOutOfStock}
             className="border-red-500/50 text-red-400 hover:bg-red-500/10 hover:text-red-300"
           >
-            Mark Out of Stock
+            {t('productsTable.markOutOfStock')}
           </Button>
           <Button
             size="sm"
@@ -154,7 +155,7 @@ export function ProductsTable() {
             onClick={() => setSelectedIds([])}
             className="text-slate-400 hover:text-white"
           >
-            Clear selection
+            {t('productsTable.clearSelection')}
           </Button>
         </div>
       )}
@@ -179,13 +180,13 @@ export function ProductsTable() {
                     )}
                   </button>
                 </th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Image</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Name</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Category</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Price</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Colors</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">In Stock</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Actions</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.image')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.name')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.category')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.price')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.colors')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.stock')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('productsTable.actions')}</th>
               </tr>
             </thead>
             <tbody>
@@ -275,7 +276,7 @@ export function ProductsTable() {
               {filteredFlowers.length === 0 && (
                 <tr>
                   <td colSpan={8} className="p-8 text-center text-slate-500">
-                    No flowers found. Try adjusting your filters.
+                    {t('productsTable.noFlowers')}
                   </td>
                 </tr>
               )}
@@ -288,9 +289,9 @@ export function ProductsTable() {
       <Dialog open={!!deleteConfirm} onOpenChange={() => setDeleteConfirm(null)}>
         <DialogContent className="bg-slate-800 border-slate-700">
           <DialogHeader>
-            <DialogTitle className="text-white">Delete Flower</DialogTitle>
+            <DialogTitle className="text-white">{t('productsTable.deleteFlower')}</DialogTitle>
             <DialogDescription className="text-slate-400">
-              Are you sure you want to delete this flower? This action cannot be undone.
+              {t('productsTable.confirmDelete')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -299,14 +300,14 @@ export function ProductsTable() {
               onClick={() => setDeleteConfirm(null)}
               className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
             >
-              Cancel
+              {t('statusUpdate.cancel')}
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               className="bg-red-600 hover:bg-red-700"
             >
-              Delete
+              {t('productsTable.delete')}
             </Button>
           </DialogFooter>
         </DialogContent>

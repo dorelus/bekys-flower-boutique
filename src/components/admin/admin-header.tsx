@@ -1,9 +1,9 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import { Link, usePathname } from '@/i18n/navigation'
 import { Menu, ChevronRight, User, LogOut } from 'lucide-react'
 import { signOut, useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 
 type AdminHeaderProps = {
@@ -13,6 +13,7 @@ type AdminHeaderProps = {
 export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
   const pathname = usePathname()
   const { data: session } = useSession()
+  const t = useTranslations('admin')
 
   // Generate breadcrumbs from pathname
   const getBreadcrumbs = () => {
@@ -24,8 +25,14 @@ export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
       let label = path.charAt(0).toUpperCase() + path.slice(1)
 
       // Handle special cases
-      if (path === 'admin') label = 'Dashboard'
-      if (path.startsWith('ord_')) label = 'Order Details'
+      if (path === 'admin') label = t('sidebar.dashboard')
+      if (path === 'orders') label = t('sidebar.orders')
+      if (path === 'products') label = t('sidebar.products')
+      if (path === 'settings') label = t('sidebar.settings')
+      if (path === 'categories') label = t('sidebar.categories')
+      if (path === 'presets') label = t('sidebar.presets')
+      if (path === 'new') label = t('flowerForm.addFlower')
+      if (path.startsWith('ord_')) label = t('orderDetail.order')
 
       breadcrumbs.push({ label, href })
     })
@@ -86,7 +93,7 @@ export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
             className="text-slate-400 hover:text-white hover:bg-slate-800"
           >
             <LogOut className="h-4 w-4 mr-2" />
-            <span className="hidden sm:inline">Sign Out</span>
+            <span className="hidden sm:inline">{t('signOut')}</span>
           </Button>
         </div>
       </div>

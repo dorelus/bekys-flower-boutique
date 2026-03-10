@@ -1,33 +1,33 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import { LayoutDashboard, Package, ShoppingBag, Settings, ChevronDown, X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
 type NavItem = {
   href: string
-  label: string
+  labelKey: string
   icon: React.ComponentType<{ className?: string }>
-  subItems?: { href: string; label: string }[]
+  subItems?: { href: string; labelKey: string }[]
 }
 
 const navItems: NavItem[] = [
-  { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/admin/orders', label: 'Orders', icon: Package },
+  { href: '/admin', labelKey: 'sidebar.dashboard', icon: LayoutDashboard },
+  { href: '/admin/orders', labelKey: 'sidebar.orders', icon: Package },
   { 
     href: '/admin/products', 
-    label: 'Products', 
+    labelKey: 'sidebar.products', 
     icon: ShoppingBag,
     subItems: [
-      { href: '/admin/products', label: 'Flowers' },
-      { href: '/admin/products/categories', label: 'Categories' },
-      { href: '/admin/products/presets', label: 'Presets' },
+      { href: '/admin/products', labelKey: 'sidebar.flowers' },
+      { href: '/admin/products/categories', labelKey: 'sidebar.categories' },
+      { href: '/admin/products/presets', labelKey: 'sidebar.presets' },
     ],
   },
-  { href: '/admin/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/settings', labelKey: 'sidebar.settings', icon: Settings },
 ]
 
 type AdminSidebarProps = {
@@ -37,6 +37,7 @@ type AdminSidebarProps = {
 
 export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
   const pathname = usePathname()
+  const t = useTranslations('admin')
   const [expandedItems, setExpandedItems] = useState<string[]>(['/admin/products'])
 
   const isActive = (href: string) => {
@@ -81,7 +82,7 @@ export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
           <span className="text-2xl">🌸</span>
           <div>
             <span className="font-semibold text-white block">Beky&apos;s Flowers</span>
-            <span className="text-xs text-slate-500 uppercase tracking-wider">Admin Panel</span>
+            <span className="text-xs text-slate-500 uppercase tracking-wider">{t('title')}</span>
           </div>
         </Link>
       </div>
@@ -109,7 +110,7 @@ export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
                   >
                     <div className="flex items-center gap-3">
                       <Icon className="h-5 w-5" />
-                      <span className="font-medium">{item.label}</span>
+                      <span className="font-medium">{t(item.labelKey)}</span>
                     </div>
                     <ChevronDown
                       className={cn(
@@ -132,7 +133,7 @@ export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
                               : 'text-slate-400 hover:text-white hover:bg-slate-800/30'
                           )}
                         >
-                          {subItem.label}
+                          {t(subItem.labelKey)}
                         </Link>
                       ))}
                     </div>
@@ -150,7 +151,7 @@ export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
                   )}
                 >
                   <Icon className="h-5 w-5" />
-                  <span className="font-medium">{item.label}</span>
+                  <span className="font-medium">{t(item.labelKey)}</span>
                 </Link>
               )}
             </div>
@@ -164,7 +165,7 @@ export function AdminSidebar({ open = true, onClose }: AdminSidebarProps) {
           href="/"
           className="flex items-center justify-center gap-2 px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors"
         >
-          <span>← Back to Store</span>
+          <span>← {t('backToSite')}</span>
         </Link>
       </div>
     </aside>

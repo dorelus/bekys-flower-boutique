@@ -7,12 +7,14 @@ import { Button } from '@/components/ui/button'
 import { OrderDetail } from '@/components/admin'
 import { getAdminOrderById, type AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
+import { useTranslations } from 'next-intl'
 
 type PageProps = {
   params: Promise<{ id: string }>
 }
 
 export default function AdminOrderDetailPage({ params }: PageProps) {
+  const t = useTranslations('admin.orderDetail')
   const resolvedParams = use(params)
 
   // Get initial order data
@@ -31,11 +33,11 @@ export default function AdminOrderDetailPage({ params }: PageProps) {
         >
           <Link href="/admin/orders">
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Orders
+            {t('backToOrders')}
           </Link>
         </Button>
         <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-12 text-center">
-          <p className="text-slate-400">Order not found.</p>
+          <p className="text-slate-400">{t('notFound')}</p>
         </div>
       </div>
     )
@@ -87,7 +89,7 @@ export default function AdminOrderDetailPage({ params }: PageProps) {
       >
         <Link href="/admin/orders">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Orders
+          {t('backToOrders')}
         </Link>
       </Button>
 

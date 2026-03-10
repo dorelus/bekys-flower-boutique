@@ -12,8 +12,10 @@ import {
 import { Button } from '@/components/ui/button'
 import { StatsCard, StatusBadge } from '@/components/admin'
 import { getDashboardStats, getRecentOrders } from '@/server/data/admin'
+import { useTranslations } from 'next-intl'
 
 export default function AdminDashboardPage() {
+  const t = useTranslations('admin.dashboardPage')
   const stats = getDashboardStats()
   const recentOrders = getRecentOrders(10)
 
@@ -37,33 +39,33 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Dashboard Overview</h1>
+        <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
         <p className="text-slate-400 mt-1">
-          Welcome back! Here&apos;s what&apos;s happening with your store.
+          {t('subtitle')}
         </p>
       </div>
 
       {/* Stats Cards */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
-          label="Today's Orders"
+          label={t('todaysOrders')}
           value={stats.todayOrders}
           icon={ShoppingCart}
           trend={{ value: 12, isPositive: true }}
         />
         <StatsCard
-          label="Revenue This Week"
+          label={t('revenueThisWeek')}
           value={`$${stats.weekRevenue.toFixed(2)}`}
           icon={DollarSign}
           trend={{ value: 8, isPositive: true }}
         />
         <StatsCard
-          label="Pending Orders"
+          label={t('pendingOrders')}
           value={stats.pendingOrders}
           icon={Clock}
         />
         <StatsCard
-          label="Total Products"
+          label={t('totalProducts')}
           value={stats.totalProducts}
           icon={Flower2}
         />
@@ -77,9 +79,9 @@ export default function AdminDashboardPage() {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-white">View All Orders</h3>
+              <h3 className="text-lg font-semibold text-white">{t('viewAllOrdersAction')}</h3>
               <p className="text-slate-400 text-sm mt-1">
-                Manage and update order statuses
+                {t('viewAllOrdersDesc')}
               </p>
             </div>
             <ArrowRight className="h-5 w-5 text-slate-500 group-hover:text-white transition-colors" />
@@ -91,9 +93,9 @@ export default function AdminDashboardPage() {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-white">Manage Products</h3>
+              <h3 className="text-lg font-semibold text-white">{t('manageProducts')}</h3>
               <p className="text-slate-400 text-sm mt-1">
-                View and edit your flower inventory
+                {t('manageProductsDesc')}
               </p>
             </div>
             <ArrowRight className="h-5 w-5 text-slate-500 group-hover:text-white transition-colors" />
@@ -105,9 +107,9 @@ export default function AdminDashboardPage() {
       <div className="bg-slate-800/50 border border-slate-700 rounded-lg">
         <div className="p-6 border-b border-slate-700">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-white">Recent Orders</h2>
+            <h2 className="text-lg font-semibold text-white">{t('recentOrders')}</h2>
             <Button variant="ghost" size="sm" asChild className="text-slate-400 hover:text-white">
-              <Link href="/admin/orders">View all →</Link>
+              <Link href="/admin/orders">{t('viewAll')}</Link>
             </Button>
           </div>
         </div>
@@ -116,22 +118,22 @@ export default function AdminDashboardPage() {
             <thead>
               <tr className="border-b border-slate-700/50">
                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Order
+                  {t('order')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Customer
+                  {t('customer')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Date
+                  {t('date')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Status
+                  {t('status')}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Total
+                  {t('total')}
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">
-                  Action
+                  {t('action')}
                 </th>
               </tr>
             </thead>

@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import { Plus, Trash2 } from 'lucide-react'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
@@ -36,6 +37,7 @@ type PresetFormProps = {
 
 export function PresetForm({ preset, mode }: PresetFormProps) {
   const router = useRouter()
+  const t = useTranslations('admin.presetForm')
   const { flowers, addPreset, updatePreset } = useAdminStore()
   
   const [formData, setFormData] = useState<PresetFormData>({
@@ -55,15 +57,15 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
     const newErrors: Partial<Record<keyof PresetFormData, string>> = {}
     
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required'
+      newErrors.name = t('errors.nameRequired')
     }
     
     if (!formData.price || isNaN(parseFloat(formData.price)) || parseFloat(formData.price) <= 0) {
-      newErrors.price = 'Price must be a positive number'
+      newErrors.price = t('errors.priceRequired')
     }
     
     if (formData.items.length === 0) {
-      newErrors.items = 'At least one flower is required'
+      newErrors.items = t('errors.flowersRequired')
     }
     
     setErrors(newErrors)
@@ -149,18 +151,18 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
     <Card className="bg-slate-800 border-slate-700">
       <CardHeader>
         <CardTitle className="text-white">
-          {mode === 'create' ? 'Create New Preset' : 'Edit Preset'}
+          {mode === 'create' ? t('createNewPreset') : t('editPresetTitle')}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Name</label>
+            <label className="text-sm font-medium text-slate-300">{t('name')}</label>
             <Input
               value={formData.name}
               onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-              placeholder="e.g., Classic Romance"
+              placeholder={t('namePlaceholder')}
               className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500"
             />
             {errors.name && <p className="text-sm text-red-400">{errors.name}</p>}
@@ -168,11 +170,11 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
 
           {/* Description */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Description</label>
+            <label className="text-sm font-medium text-slate-300">{t('description')}</label>
             <textarea
               value={formData.description}
               onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
-              placeholder="Describe this bouquet preset..."
+              placeholder={t('descriptionPlaceholder')}
               rows={3}
               className="w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
@@ -180,7 +182,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
 
           {/* Price */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Price</label>
+            <label className="text-sm font-medium text-slate-300">{t('price')}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
               <Input
@@ -189,7 +191,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                 min="0"
                 value={formData.price}
                 onChange={(e) => setFormData((prev) => ({ ...prev, price: e.target.value }))}
-                placeholder="0.00"
+                placeholder={t('pricePlaceholder')}
                 className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 pl-7"
               />
             </div>
@@ -200,7 +202,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium text-slate-300">
-                Included Flowers ({totalStems} stems)
+                {t('includedFlowers')} ({t('stems', { count: totalStems })})
               </label>
               <Button
                 type="button"
@@ -210,7 +212,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                 className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
               >
                 <Plus className="h-4 w-4 mr-1" />
-                Add Flower
+                {t('addFlower')}
               </Button>
             </div>
 
@@ -227,7 +229,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                       onValueChange={(value) => updateItem(index, 'flowerId', value)}
                     >
                       <SelectTrigger className="flex-1 bg-slate-900 border-slate-600 text-white">
-                        <SelectValue placeholder="Select flower" />
+                        <SelectValue placeholder={t('selectFlower')} />
                       </SelectTrigger>
                       <SelectContent className="bg-slate-800 border-slate-700">
                         {flowers.map((flower) => (
@@ -236,7 +238,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                             value={flower.id}
                             className="text-white focus:bg-slate-700 focus:text-white"
                           >
-                            {flower.name} - ${flower.basePrice.toFixed(2)}/stem
+                            {flower.name} - ${flower.basePrice.toFixed(2)}{t('perStem')}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -244,7 +246,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
 
                     {/* Quantity */}
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-slate-400">Qty:</span>
+                      <span className="text-sm text-slate-400">{t('quantity')}</span>
                       <Input
                         type="number"
                         min="1"
@@ -270,7 +272,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
 
               {formData.items.length === 0 && (
                 <p className="text-center text-slate-500 py-4 bg-slate-900/30 rounded-lg border border-dashed border-slate-700">
-                  No flowers added yet. Click &quot;Add Flower&quot; to start building your preset.
+                  {t('noFlowersAdded')}
                 </p>
               )}
             </div>
@@ -279,16 +281,16 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
 
           {/* Image URL */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Image</label>
+            <label className="text-sm font-medium text-slate-300">{t('image')}</label>
             <Input
               type="text"
               value={formData.imageUrl}
               onChange={(e) => setFormData((prev) => ({ ...prev, imageUrl: e.target.value }))}
-              placeholder="/images/bouquets/preset-name.jpg"
+              placeholder={t('imageUrlPlaceholder')}
               className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500"
             />
             <p className="text-xs text-slate-500">
-              Enter the path to the image. File upload will be available when the backend is connected.
+              {t('imageHelp')}
             </p>
             {formData.imageUrl && (
               <div className="mt-2 w-24 h-24 rounded-lg bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center overflow-hidden">
@@ -300,7 +302,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
           {/* Actions */}
           <div className="flex gap-3 pt-4">
             <Button type="submit" className="bg-pink-600 hover:bg-pink-700">
-              {mode === 'create' ? 'Create Preset' : 'Save Changes'}
+              {mode === 'create' ? t('create') : t('save')}
             </Button>
             <Button
               type="button"
@@ -308,14 +310,14 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
               onClick={() => router.push('/admin/products/presets')}
               className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
             >
-              Cancel
+              {t('cancel')}
             </Button>
           </div>
         </form>
 
         {/* Note about persistence */}
         <p className="mt-6 text-xs text-slate-500 border-t border-slate-700 pt-4">
-          Note: Changes are stored in-memory only and will reset on page refresh.
+          {t('persistenceNote')}
         </p>
       </CardContent>
     </Card>

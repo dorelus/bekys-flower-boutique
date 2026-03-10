@@ -15,6 +15,7 @@ import {
   Pencil,
   AlertCircle,
 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -37,6 +38,7 @@ type OrderDetailProps = {
 
 export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetailProps) {
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
+  const t = useTranslations('admin')
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr)
@@ -66,9 +68,9 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
   }
 
   const deliveryTypeLabels: Record<string, string> = {
-    standard: 'Standard Delivery',
-    express: 'Express Delivery',
-    'same-day': 'Same-Day Delivery',
+    standard: t('deliverySettings.standard'),
+    express: t('deliverySettings.express'),
+    'same-day': t('deliverySettings.sameDay'),
   }
 
   const canCancel = order.status !== 'delivered' && order.status !== 'cancelled'
@@ -81,7 +83,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           <div>
             <h2 className="text-xl font-bold text-white mb-1">{order.orderNumber}</h2>
             <p className="text-sm text-slate-400">
-              Placed on {formatDateTime(order.createdAt)}
+              {t('orderDetail.orderPlaced')} {formatDateTime(order.createdAt)}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -95,7 +97,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                 size="sm"
                 onClick={() => setCancelDialogOpen(true)}
               >
-                Cancel Order
+                {t('orderDetail.cancelOrder')}
               </Button>
             )}
           </div>
@@ -107,7 +109,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
         <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <User className="h-5 w-5 text-slate-400" />
-            Customer Information
+            {t('orderDetail.customerInfo')}
           </h3>
           <div className="space-y-3">
             <div className="flex items-center gap-3">
@@ -139,7 +141,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
         <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <Truck className="h-5 w-5 text-slate-400" />
-            Delivery Details
+            {t('orderDetail.deliveryDetails')}
           </h3>
           <div className="space-y-3">
             <div className="flex items-start gap-3">
@@ -157,7 +159,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                 </p>
                 {order.address.instructions && (
                   <p className="text-slate-500 text-sm mt-1 italic">
-                    Note: {order.address.instructions}
+                    {t('orderDetail.note')}: {order.address.instructions}
                   </p>
                 )}
               </div>
@@ -185,7 +187,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
       <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
         <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
           <Package className="h-5 w-5 text-slate-400" />
-          Order Items
+          {t('orderDetail.orderItems')}
         </h3>
         <div className="space-y-4">
           {order.items.map((item, index) => (
@@ -196,7 +198,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
               <div>
                 <p className="text-slate-200 font-medium">{item.name}</p>
                 <p className="text-sm text-slate-400">
-                  Qty: {item.quantity} × ${item.unitPrice.toFixed(2)}
+                  {t('orderDetail.qty', { qty: item.quantity })} × ${item.unitPrice.toFixed(2)}
                 </p>
               </div>
               <p className="text-slate-200 font-medium">${item.total.toFixed(2)}</p>
@@ -207,7 +209,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           {order.bouquetDetails && (
             <div className="pt-4 border-t border-slate-600">
               <p className="text-sm text-slate-400 mb-2">
-                {order.bouquetDetails.type === 'preset' ? 'Preset Bouquet' : 'Custom Bouquet'}
+                {order.bouquetDetails.type === 'preset' ? t('orderDetail.presetBouquet') : t('orderDetail.customBouquet')}
                 {order.bouquetDetails.presetName && `: ${order.bouquetDetails.presetName}`}
               </p>
               {order.bouquetDetails.flowers && order.bouquetDetails.flowers.length > 0 && (
@@ -236,7 +238,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                 )}
                 <div>
                   <p className="text-xs text-slate-400 mb-1">
-                    {order.noteType === 'handwritten' ? 'Handwritten Note' : 'Typed Note'}
+                    {order.noteType === 'handwritten' ? t('orderDetail.handwrittenNote') : t('orderDetail.typedNote')}
                   </p>
                   <p className="text-slate-200 italic">&quot;{order.noteText}&quot;</p>
                 </div>
@@ -248,7 +250,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           {order.packagingType && (
             <div className="pt-4 border-t border-slate-600">
               <p className="text-sm text-slate-400">
-                Packaging: <span className="text-slate-200 capitalize">{order.packagingType}</span>
+                {t('orderDetail.packaging')}: <span className="text-slate-200 capitalize">{order.packagingType}</span>
               </p>
             </div>
           )}
@@ -256,17 +258,17 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           {/* Totals */}
           <div className="pt-4 border-t border-slate-600 space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="text-slate-400">Subtotal</span>
+              <span className="text-slate-400">{t('orderDetail.subtotal')}</span>
               <span className="text-slate-200">${order.subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-sm">
-              <span className="text-slate-400">Delivery</span>
+              <span className="text-slate-400">{t('orderDetail.delivery')}</span>
               <span className="text-slate-200">
-                {order.deliveryFee > 0 ? `$${order.deliveryFee.toFixed(2)}` : 'Free'}
+                {order.deliveryFee > 0 ? `$${order.deliveryFee.toFixed(2)}` : t('orderDetail.free')}
               </span>
             </div>
             <div className="flex justify-between text-lg font-bold pt-2 border-t border-slate-600">
-              <span className="text-white">Total</span>
+              <span className="text-white">{t('orderDetail.total')}</span>
               <span className="text-white">${order.total.toFixed(2)}</span>
             </div>
           </div>
@@ -277,12 +279,12 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
       <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
         <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-slate-400" />
-          Payment Information
+          {t('orderDetail.paymentInfo')}
         </h3>
         <div className="flex items-center justify-between">
           <div>
             <p className="text-slate-200">${order.total.toFixed(2)}</p>
-            <p className="text-sm text-slate-400">via Credit Card</p>
+            <p className="text-sm text-slate-400">{t('orderDetail.viaCreditCard')}</p>
           </div>
           <span
             className={`px-3 py-1 rounded-full text-sm font-medium ${
@@ -293,14 +295,14 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                 : 'bg-red-900/30 text-red-200'
             }`}
           >
-            {order.paymentStatus.charAt(0).toUpperCase() + order.paymentStatus.slice(1)}
+            {t(`orderDetail.paymentStatus.${order.paymentStatus}`)}
           </span>
         </div>
       </div>
 
       {/* Status History Timeline */}
       <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
-        <h3 className="text-lg font-semibold text-white mb-4">Status History</h3>
+        <h3 className="text-lg font-semibold text-white mb-4">{t('orderDetail.statusHistory')}</h3>
         <div className="relative">
           <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-slate-700" />
           <div className="space-y-6">
@@ -336,11 +338,10 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           <DialogHeader>
             <DialogTitle className="text-white flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-red-400" />
-              Cancel Order
+              {t('orderDetail.cancelOrder')}
             </DialogTitle>
             <DialogDescription className="text-slate-400">
-              Are you sure you want to cancel order {order.orderNumber}? This action cannot be
-              undone.
+              {t('orderDetail.cancelConfirm', { orderNumber: order.orderNumber })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
@@ -349,7 +350,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
               onClick={() => setCancelDialogOpen(false)}
               className="border-slate-600 text-slate-200 hover:bg-slate-700"
             >
-              Keep Order
+              {t('orderDetail.keepOrder')}
             </Button>
             <Button
               variant="destructive"
@@ -358,7 +359,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                 setCancelDialogOpen(false)
               }}
             >
-              Cancel Order
+              {t('orderDetail.cancelOrder')}
             </Button>
           </DialogFooter>
         </DialogContent>

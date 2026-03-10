@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/i18n/navigation'
 import { Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -33,6 +34,7 @@ type FlowerFormProps = {
 
 export function FlowerForm({ flower, mode }: FlowerFormProps) {
   const router = useRouter()
+  const t = useTranslations('admin')
   const { categories, colors, addFlower, updateFlower } = useAdminStore()
   
   const [formData, setFormData] = useState<FlowerFormData>({
@@ -51,19 +53,19 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
     const newErrors: Partial<Record<keyof FlowerFormData, string>> = {}
     
     if (!formData.name.trim()) {
-      newErrors.name = 'Name is required'
+      newErrors.name = t('flowerForm.errors.nameRequired')
     }
     
     if (!formData.basePrice || isNaN(parseFloat(formData.basePrice)) || parseFloat(formData.basePrice) <= 0) {
-      newErrors.basePrice = 'Price must be a positive number'
+      newErrors.basePrice = t('flowerForm.errors.priceRequired')
     }
     
     if (!formData.categoryId) {
-      newErrors.categoryId = 'Category is required'
+      newErrors.categoryId = t('flowerForm.errors.categoryRequired')
     }
     
     if (formData.colorIds.length === 0) {
-      newErrors.colorIds = 'At least one color is required'
+      newErrors.colorIds = t('flowerForm.errors.colorRequired')
     }
     
     setErrors(newErrors)
@@ -119,18 +121,18 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
     <Card className="bg-slate-800 border-slate-700">
       <CardHeader>
         <CardTitle className="text-white">
-          {mode === 'create' ? 'Add New Flower' : 'Edit Flower'}
+          {mode === 'create' ? t('flowerForm.addFlower') : t('flowerForm.editFlower')}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Name</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.name')}</label>
             <Input
               value={formData.name}
               onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-              placeholder="e.g., Roses"
+              placeholder={t('flowerForm.namePlaceholder')}
               className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500"
             />
             {errors.name && <p className="text-sm text-red-400">{errors.name}</p>}
@@ -138,11 +140,11 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* Description */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Description</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.description')}</label>
             <textarea
               value={formData.description}
               onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
-              placeholder="Describe this flower..."
+              placeholder={t('flowerForm.descriptionPlaceholder')}
               rows={3}
               className="w-full rounded-md border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
@@ -150,7 +152,7 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* Base Price */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Base Price (per stem)</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.price')}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
               <Input
@@ -159,7 +161,7 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
                 min="0"
                 value={formData.basePrice}
                 onChange={(e) => setFormData((prev) => ({ ...prev, basePrice: e.target.value }))}
-                placeholder="0.00"
+                placeholder={t('flowerForm.pricePlaceholder')}
                 className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 pl-7"
               />
             </div>
@@ -168,13 +170,13 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* Category */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Category</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.category')}</label>
             <Select
               value={formData.categoryId}
               onValueChange={(value) => setFormData((prev) => ({ ...prev, categoryId: value }))}
             >
               <SelectTrigger className="bg-slate-900 border-slate-600 text-white">
-                <SelectValue placeholder="Select a category" />
+                <SelectValue placeholder={t('flowerForm.selectCategory')} />
               </SelectTrigger>
               <SelectContent className="bg-slate-800 border-slate-700">
                 {categories.map((category) => (
@@ -193,7 +195,7 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* Colors */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Available Colors</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.colors')}</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
               {colors.map((color) => {
                 const isSelected = formData.colorIds.includes(color.id)
@@ -223,7 +225,7 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* In Stock Toggle */}
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-slate-300">In Stock</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.inStock')}</label>
             <button
               type="button"
               onClick={() => setFormData((prev) => ({ ...prev, inStock: !prev.inStock }))}
@@ -241,17 +243,16 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
 
           {/* Image URL */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Image</label>
+            <label className="text-sm font-medium text-slate-300">{t('flowerForm.imageUrl')}</label>
             <Input
               type="text"
               value={formData.imageUrl}
               onChange={(e) => setFormData((prev) => ({ ...prev, imageUrl: e.target.value }))}
-              placeholder="/images/flowers/flower-name.jpg"
+              placeholder={t('flowerForm.imageUrlPlaceholder')}
               className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500"
             />
             <p className="text-xs text-slate-500">
-              Enter the path to the image (e.g., /images/flowers/roses.jpg).
-              File upload will be available when the backend is connected.
+              {t('flowerForm.imageHelp')}
             </p>
             {formData.imageUrl && (
               <div className="mt-2 w-24 h-24 rounded-lg bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center overflow-hidden">
@@ -263,7 +264,7 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
           {/* Actions */}
           <div className="flex gap-3 pt-4">
             <Button type="submit" className="bg-pink-600 hover:bg-pink-700">
-              {mode === 'create' ? 'Add Flower' : 'Save Changes'}
+              {mode === 'create' ? t('flowerForm.create') : t('flowerForm.save')}
             </Button>
             <Button
               type="button"
@@ -271,15 +272,14 @@ export function FlowerForm({ flower, mode }: FlowerFormProps) {
               onClick={() => router.push('/admin/products')}
               className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
             >
-              Cancel
+              {t('flowerForm.cancel')}
             </Button>
           </div>
         </form>
 
         {/* Note about persistence */}
         <p className="mt-6 text-xs text-slate-500 border-t border-slate-700 pt-4">
-          Note: Changes are stored in-memory only and will reset on page refresh.
-          Database persistence will be added when Prisma is connected.
+          {t('flowerForm.persistenceNote')}
         </p>
       </CardContent>
     </Card>

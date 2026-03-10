@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Plus, Trash2, Calendar } from 'lucide-react'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
@@ -8,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 
 export function DeliverySettings() {
+  const t = useTranslations('admin.deliverySettings')
   const { deliverySettings, updateDeliverySettings, addBlockedDate, removeBlockedDate } = useAdminStore()
   
   const [newBlockedDate, setNewBlockedDate] = useState('')
@@ -34,17 +36,17 @@ export function DeliverySettings() {
       {/* Same-Day Delivery */}
       <Card className="bg-slate-800 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-white">Same-Day Delivery</CardTitle>
+          <CardTitle className="text-white">{t('sameDayDelivery')}</CardTitle>
           <CardDescription className="text-slate-400">
-            Configure same-day delivery availability and cutoff time
+            {t('sameDayDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Enable/Disable toggle */}
           <div className="flex items-center justify-between">
             <div>
-              <label className="text-sm font-medium text-slate-300">Enable Same-Day Delivery</label>
-              <p className="text-xs text-slate-500">Allow customers to receive orders on the same day</p>
+              <label className="text-sm font-medium text-slate-300">{t('enableSameDay')}</label>
+              <p className="text-xs text-slate-500">{t('enableSameDayDesc')}</p>
             </div>
             <button
               onClick={() => updateDeliverySettings({ sameDayEnabled: !deliverySettings.sameDayEnabled })}
@@ -62,9 +64,9 @@ export function DeliverySettings() {
 
           {/* Cutoff hour */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Cutoff Hour (24h format)</label>
+            <label className="text-sm font-medium text-slate-300">{t('cutoffHour')}</label>
             <p className="text-xs text-slate-500">
-              Orders must be placed before this hour to qualify for same-day delivery
+              {t('cutoffHourDesc')}
             </p>
             <div className="flex items-center gap-2">
               <Input
@@ -91,17 +93,17 @@ export function DeliverySettings() {
       {/* Delivery Pricing */}
       <Card className="bg-slate-800 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-white">Delivery Pricing</CardTitle>
+          <CardTitle className="text-white">{t('deliveryPricing')}</CardTitle>
           <CardDescription className="text-slate-400">
-            Set delivery fees for each tier
+            {t('deliveryPricingDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Free delivery threshold */}
           <div className="space-y-2">
-            <label className="text-sm font-medium text-slate-300">Free Standard Delivery Threshold</label>
+            <label className="text-sm font-medium text-slate-300">{t('freeThreshold')}</label>
             <p className="text-xs text-slate-500">
-              Orders above this amount get free standard delivery
+              {t('freeThresholdDesc')}
             </p>
             <div className="relative w-32">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
@@ -121,9 +123,9 @@ export function DeliverySettings() {
             <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-700">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-lg">📦</span>
-                <span className="font-medium text-white">Standard</span>
+                <span className="font-medium text-white">{t('standard')}</span>
               </div>
-              <p className="text-xs text-slate-500 mb-2">2-3 business days</p>
+              <p className="text-xs text-slate-500 mb-2">{t('standardDesc')}</p>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
                 <Input
@@ -141,9 +143,9 @@ export function DeliverySettings() {
             <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-700">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-lg">🚀</span>
-                <span className="font-medium text-white">Express</span>
+                <span className="font-medium text-white">{t('express')}</span>
               </div>
-              <p className="text-xs text-slate-500 mb-2">Next business day</p>
+              <p className="text-xs text-slate-500 mb-2">{t('expressDesc')}</p>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
                 <Input
@@ -161,9 +163,9 @@ export function DeliverySettings() {
             <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-700">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-lg">⚡</span>
-                <span className="font-medium text-white">Same-Day</span>
+                <span className="font-medium text-white">{t('sameDay')}</span>
               </div>
-              <p className="text-xs text-slate-500 mb-2">Today (before cutoff)</p>
+              <p className="text-xs text-slate-500 mb-2">{t('sameDayDesc')}</p>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
                 <Input
@@ -183,9 +185,9 @@ export function DeliverySettings() {
       {/* Blocked Dates */}
       <Card className="bg-slate-800 border-slate-700">
         <CardHeader>
-          <CardTitle className="text-white">Blocked Dates</CardTitle>
+          <CardTitle className="text-white">{t('blockedDates')}</CardTitle>
           <CardDescription className="text-slate-400">
-            Dates when delivery is not available (holidays, closures, etc.)
+            {t('blockedDatesDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -202,7 +204,7 @@ export function DeliverySettings() {
             </div>
             <Button type="submit" className="bg-pink-600 hover:bg-pink-700">
               <Plus className="h-4 w-4 mr-2" />
-              Block Date
+              {t('blockDate')}
             </Button>
           </form>
 
@@ -231,7 +233,7 @@ export function DeliverySettings() {
 
             {deliverySettings.blockedDates.length === 0 && (
               <p className="text-center text-slate-500 py-4">
-                No blocked dates. All business days are available for delivery.
+                {t('noBlockedDates')}
               </p>
             )}
           </div>
@@ -240,8 +242,7 @@ export function DeliverySettings() {
 
       {/* Note about persistence */}
       <p className="text-xs text-slate-500 text-center">
-        Note: Changes are stored in-memory only and will reset on page refresh.
-        Database persistence will be added when Prisma is connected.
+        {t('persistenceNote')}
       </p>
     </div>
   )

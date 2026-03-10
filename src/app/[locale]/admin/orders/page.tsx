@@ -17,11 +17,14 @@ import {
   type AdminOrder,
 } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
+import { useTranslations } from 'next-intl'
 
 type SortOption = 'date-asc' | 'date-desc' | 'total-asc' | 'total-desc'
 type DateRangeOption = 'all' | 'today' | 'this-week' | 'this-month'
 
 export default function AdminOrdersPage() {
+  const t = useTranslations('admin.ordersPage')
+  const tStatus = useTranslations('orders.status')
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'all'>('all')
   const [dateFilter, setDateFilter] = useState<DateRangeOption>('all')
   const [searchQuery, setSearchQuery] = useState('')
@@ -105,9 +108,9 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Orders</h1>
+        <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
         <p className="text-slate-400 mt-1">
-          Manage and track all customer orders
+          {t('subtitle')}
         </p>
       </div>
 
@@ -118,7 +121,7 @@ export default function AdminOrdersPage() {
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input
-              placeholder="Search by order #, customer name or email..."
+              placeholder={t('searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10 bg-slate-900 border-slate-600 text-slate-200 placeholder:text-slate-500"
@@ -133,29 +136,29 @@ export default function AdminOrdersPage() {
               onValueChange={(value) => setStatusFilter(value as OrderStatus | 'all')}
             >
               <SelectTrigger className="w-[180px] bg-slate-900 border-slate-600 text-slate-200">
-                <SelectValue placeholder="Status" />
+                <SelectValue placeholder={t('filterByStatus')} />
               </SelectTrigger>
               <SelectContent className="bg-slate-800 border-slate-600">
                 <SelectItem value="all" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  All Statuses
+                  {t('allStatuses')}
                 </SelectItem>
                 <SelectItem value="pending" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Pending
+                  {tStatus('pending')}
                 </SelectItem>
                 <SelectItem value="confirmed" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Confirmed
+                  {tStatus('confirmed')}
                 </SelectItem>
                 <SelectItem value="preparing" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Preparing
+                  {tStatus('preparing')}
                 </SelectItem>
                 <SelectItem value="out-for-delivery" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Out for Delivery
+                  {tStatus('out-for-delivery')}
                 </SelectItem>
                 <SelectItem value="delivered" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Delivered
+                  {tStatus('delivered')}
                 </SelectItem>
                 <SelectItem value="cancelled" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                  Cancelled
+                  {tStatus('cancelled')}
                 </SelectItem>
               </SelectContent>
             </Select>
@@ -167,20 +170,20 @@ export default function AdminOrdersPage() {
             onValueChange={(value) => setDateFilter(value as DateRangeOption)}
           >
             <SelectTrigger className="w-[150px] bg-slate-900 border-slate-600 text-slate-200">
-              <SelectValue placeholder="Date range" />
+              <SelectValue placeholder={t('allTime')} />
             </SelectTrigger>
             <SelectContent className="bg-slate-800 border-slate-600">
               <SelectItem value="all" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                All Time
+                {t('allTime')}
               </SelectItem>
               <SelectItem value="today" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                Today
+                {t('today')}
               </SelectItem>
               <SelectItem value="this-week" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                This Week
+                {t('thisWeek')}
               </SelectItem>
               <SelectItem value="this-month" className="text-slate-200 focus:bg-slate-700 focus:text-white">
-                This Month
+                {t('thisMonth')}
               </SelectItem>
             </SelectContent>
           </Select>
@@ -188,7 +191,7 @@ export default function AdminOrdersPage() {
 
         {/* Results count */}
         <div className="mt-4 text-sm text-slate-400">
-          Showing {filteredOrders.length} of {orders.length} orders
+          {t('showingResults', { filtered: filteredOrders.length, total: orders.length })}
         </div>
       </div>
 

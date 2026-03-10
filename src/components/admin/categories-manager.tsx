@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Plus, Pencil, Trash2, Check, X, AlertTriangle } from 'lucide-react'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
@@ -16,6 +17,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export function CategoriesManager() {
+  const t = useTranslations('admin.categories')
   const { categories, addCategory, updateCategory, deleteCategory } = useAdminStore()
   
   const [newCategoryName, setNewCategoryName] = useState('')
@@ -54,7 +56,7 @@ export function CategoriesManager() {
     
     const success = deleteCategory(deleteConfirm)
     if (!success) {
-      setDeleteError('Cannot delete this category because it has flowers assigned to it. Please reassign or delete those flowers first.')
+      setDeleteError(t('cannotDelete'))
     } else {
       setDeleteConfirm(null)
       setDeleteError(null)
@@ -64,7 +66,7 @@ export function CategoriesManager() {
   return (
     <Card className="bg-slate-800 border-slate-700">
       <CardHeader>
-        <CardTitle className="text-white">Categories</CardTitle>
+        <CardTitle className="text-white">{t('title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Add new category */}
@@ -72,12 +74,12 @@ export function CategoriesManager() {
           <Input
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            placeholder="New category name..."
+            placeholder={t('namePlaceholder')}
             className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500"
           />
           <Button type="submit" className="bg-pink-600 hover:bg-pink-700">
             <Plus className="h-4 w-4 mr-2" />
-            Add
+            {t('add')}
           </Button>
         </form>
 
@@ -122,7 +124,9 @@ export function CategoriesManager() {
                   <div className="flex items-center gap-3">
                     <span className="text-white font-medium">{category.name}</span>
                     <span className="text-xs text-slate-500 bg-slate-800 px-2 py-1 rounded">
-                      {category._count.flowers} flower{category._count.flowers !== 1 ? 's' : ''}
+                      {category._count.flowers === 1 
+                        ? t('flowerCount', { count: category._count.flowers })
+                        : t('flowerCountPlural', { count: category._count.flowers })}
                     </span>
                   </div>
                   <div className="flex gap-2">
@@ -150,14 +154,14 @@ export function CategoriesManager() {
 
           {categories.length === 0 && (
             <p className="text-center text-slate-500 py-4">
-              No categories yet. Add your first category above.
+              {t('noCategories')}
             </p>
           )}
         </div>
 
         {/* Note about persistence */}
         <p className="text-xs text-slate-500 border-t border-slate-700 pt-4">
-          Note: Changes are stored in-memory only and will reset on page refresh.
+          {t('persistenceNote')}
         </p>
       </CardContent>
 
@@ -165,7 +169,7 @@ export function CategoriesManager() {
       <Dialog open={!!deleteConfirm} onOpenChange={() => { setDeleteConfirm(null); setDeleteError(null); }}>
         <DialogContent className="bg-slate-800 border-slate-700">
           <DialogHeader>
-            <DialogTitle className="text-white">Delete Category</DialogTitle>
+            <DialogTitle className="text-white">{t('deleteCategory')}</DialogTitle>
             <DialogDescription className="text-slate-400">
               {deleteError ? (
                 <div className="flex items-start gap-2 text-amber-400 mt-2">
@@ -173,7 +177,7 @@ export function CategoriesManager() {
                   <span>{deleteError}</span>
                 </div>
               ) : (
-                'Are you sure you want to delete this category? This action cannot be undone.'
+                t('confirmDelete')
               )}
             </DialogDescription>
           </DialogHeader>
@@ -183,7 +187,7 @@ export function CategoriesManager() {
               onClick={() => { setDeleteConfirm(null); setDeleteError(null); }}
               className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
             >
-              {deleteError ? 'Close' : 'Cancel'}
+              {deleteError ? t('close') : t('cancel')}
             </Button>
             {!deleteError && (
               <Button
@@ -191,7 +195,7 @@ export function CategoriesManager() {
                 onClick={handleDelete}
                 className="bg-red-600 hover:bg-red-700"
               >
-                Delete
+                {t('delete')}
               </Button>
             )}
           </DialogFooter>

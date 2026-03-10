@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,6 +17,7 @@ import {
 
 export function PresetsTable() {
   const router = useRouter()
+  const t = useTranslations('admin')
   const { presets, deletePreset } = useAdminStore()
   
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null)
@@ -37,11 +38,11 @@ export function PresetsTable() {
     <div className="space-y-4">
       {/* Header */}
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold text-white">Preset Bouquets</h2>
+        <h2 className="text-lg font-semibold text-white">{t('productsPage.presets')}</h2>
         <Link href="/admin/products/presets/new">
           <Button className="bg-pink-600 hover:bg-pink-700">
             <Plus className="h-4 w-4 mr-2" />
-            Add Preset
+            {t('productsPage.addPreset')}
           </Button>
         </Link>
       </div>
@@ -52,12 +53,12 @@ export function PresetsTable() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-700 bg-slate-800/50">
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Image</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Name</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Description</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Price</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Flowers</th>
-                <th className="p-4 text-left text-sm font-medium text-slate-400">Actions</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.image')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.name')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.description')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.price')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.flowers')}</th>
+                <th className="p-4 text-left text-sm font-medium text-slate-400">{t('presetsTable.actions')}</th>
               </tr>
             </thead>
             <tbody>
@@ -73,7 +74,7 @@ export function PresetsTable() {
                   </td>
                   <td className="p-4 max-w-xs">
                     <span className="text-slate-400 text-sm line-clamp-2">
-                      {preset.description || 'No description'}
+                      {preset.description || t('presetsTable.noDescription')}
                     </span>
                   </td>
                   <td className="p-4">
@@ -81,7 +82,7 @@ export function PresetsTable() {
                   </td>
                   <td className="p-4">
                     <div className="space-y-1">
-                      <span className="text-white">{getTotalStems(preset.items)} stems</span>
+                      <span className="text-white">{t('presetsTable.stems', { count: getTotalStems(preset.items) })}</span>
                       <div className="text-xs text-slate-500">
                         {preset.items.map((item) => item.flower.name).join(', ')}
                       </div>
@@ -112,7 +113,7 @@ export function PresetsTable() {
               {presets.length === 0 && (
                 <tr>
                   <td colSpan={6} className="p-8 text-center text-slate-500">
-                    No preset bouquets yet. Create your first preset above.
+                    {t('presetsTable.noPresets')}
                   </td>
                 </tr>
               )}
@@ -125,9 +126,9 @@ export function PresetsTable() {
       <Dialog open={!!deleteConfirm} onOpenChange={() => setDeleteConfirm(null)}>
         <DialogContent className="bg-slate-800 border-slate-700">
           <DialogHeader>
-            <DialogTitle className="text-white">Delete Preset</DialogTitle>
+            <DialogTitle className="text-white">{t('presetsTable.deletePreset')}</DialogTitle>
             <DialogDescription className="text-slate-400">
-              Are you sure you want to delete this preset bouquet? This action cannot be undone.
+              {t('presetsTable.confirmDelete')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -136,14 +137,14 @@ export function PresetsTable() {
               onClick={() => setDeleteConfirm(null)}
               className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white"
             >
-              Cancel
+              {t('statusUpdate.cancel')}
             </Button>
             <Button
               variant="destructive"
               onClick={handleDelete}
               className="bg-red-600 hover:bg-red-700"
             >
-              Delete
+              {t('presetsTable.delete')}
             </Button>
           </DialogFooter>
         </DialogContent>

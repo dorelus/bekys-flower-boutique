@@ -5,8 +5,11 @@ import { Link } from '@/i18n/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { useAdminStore } from '@/stores/admin-store'
 import { FlowerForm } from '@/components/admin'
+import { useTranslations } from 'next-intl'
 
 export default function EditFlowerPage() {
+  const t = useTranslations('admin.flowerForm')
+  const tProducts = useTranslations('admin.productsPage')
   const params = useParams()
   const flowerId = params.id as string
   const { flowers } = useAdminStore()
@@ -21,10 +24,10 @@ export default function EditFlowerPage() {
           className="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Products
+          {t('backToProducts')}
         </Link>
         <div className="text-center py-12">
-          <p className="text-slate-400">Flower not found</p>
+          <p className="text-slate-400">{tProducts('flowerNotFound')}</p>
         </div>
       </div>
     )
@@ -37,7 +40,7 @@ export default function EditFlowerPage() {
         className="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to Products
+        {t('backToProducts')}
       </Link>
 
       <div className="max-w-2xl">

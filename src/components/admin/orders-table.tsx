@@ -1,7 +1,8 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { ArrowUpDown, Eye } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from './status-badge'
 import { StatusUpdate } from './status-update'
@@ -21,6 +22,8 @@ export function OrdersTable({
   onSortChange,
   onStatusChange,
 }: OrdersTableProps) {
+  const t = useTranslations('admin')
+
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr)
     return date.toLocaleDateString('en-US', {
@@ -49,7 +52,7 @@ export function OrdersTable({
   if (orders.length === 0) {
     return (
       <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-12 text-center">
-        <p className="text-slate-400">No orders found matching your filters.</p>
+        <p className="text-slate-400">{t('ordersPage.noOrders')}</p>
       </div>
     )
   }
@@ -61,37 +64,37 @@ export function OrdersTable({
           <thead>
             <tr className="border-b border-slate-700 bg-slate-800/80">
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Order #
+                {t('ordersTable.order')}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Customer
+                {t('ordersTable.customer')}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                 <button
                   onClick={toggleDateSort}
                   className="flex items-center gap-1 hover:text-slate-200 transition-colors"
                 >
-                  Date
+                  {t('ordersTable.date')}
                   <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Status
+                {t('ordersTable.status')}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Items
+                {t('ordersTable.items')}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider">
                 <button
                   onClick={toggleTotalSort}
                   className="flex items-center gap-1 hover:text-slate-200 transition-colors"
                 >
-                  Total
+                  {t('ordersTable.total')}
                   <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
               <th className="px-4 py-3 text-right text-xs font-medium text-slate-400 uppercase tracking-wider">
-                Actions
+                {t('ordersTable.actions')}
               </th>
             </tr>
           </thead>
@@ -128,7 +131,7 @@ export function OrdersTable({
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap">
                   <p className="text-sm text-slate-200">
-                    {order.items.reduce((sum, item) => sum + item.quantity, 0)} items
+                    {t('ordersTable.itemCount', { count: order.items.reduce((sum, item) => sum + item.quantity, 0) })}
                   </p>
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap">

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import {
   Select,
   SelectContent,
@@ -16,28 +17,21 @@ type StatusUpdateProps = {
   disabled?: boolean
 }
 
-const statusLabels: Record<OrderStatus, string> = {
-  pending: 'Pending',
-  confirmed: 'Confirmed',
-  preparing: 'Preparing',
-  'out-for-delivery': 'Out for Delivery',
-  delivered: 'Delivered',
-  cancelled: 'Cancelled',
-}
-
 export function StatusUpdate({
   currentStatus,
   onStatusChange,
   disabled = false,
 }: StatusUpdateProps) {
+  const t = useTranslations('orders')
+  const tAdmin = useTranslations('admin')
   const allowedTransitions = getAllowedStatusTransitions(currentStatus)
 
   // If no transitions allowed, just show the current status as text
   if (allowedTransitions.length === 0) {
     return (
       <div className="text-sm text-slate-400">
-        Status: <span className="font-medium text-slate-200">{statusLabels[currentStatus]}</span>
-        <span className="text-xs ml-2">(Final status)</span>
+        {tAdmin('statusUpdate.updateStatus')}: <span className="font-medium text-slate-200">{t(`status.${currentStatus}`)}</span>
+        <span className="text-xs ml-2">({tAdmin('statusUpdate.finalStatus')})</span>
       </div>
     )
   }
@@ -49,14 +43,14 @@ export function StatusUpdate({
       disabled={disabled}
     >
       <SelectTrigger className="w-[200px] bg-slate-800 border-slate-600 text-slate-200">
-        <SelectValue placeholder="Update status" />
+        <SelectValue placeholder={tAdmin('statusUpdate.selectStatus')} />
       </SelectTrigger>
       <SelectContent className="bg-slate-800 border-slate-600">
         <SelectItem
           value={currentStatus}
           className="text-slate-200 focus:bg-slate-700 focus:text-white"
         >
-          {statusLabels[currentStatus]} (Current)
+          {t(`status.${currentStatus}`)} ({tAdmin('statusUpdate.current')})
         </SelectItem>
         {allowedTransitions.map((status) => (
           <SelectItem
@@ -64,7 +58,7 @@ export function StatusUpdate({
             value={status}
             className="text-slate-200 focus:bg-slate-700 focus:text-white"
           >
-            {statusLabels[status]}
+            {t(`status.${status}`)}
           </SelectItem>
         ))}
       </SelectContent>
