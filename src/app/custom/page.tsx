@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import { CustomBouquetBuilder } from './builder-client'
 
 export const metadata = {
-  title: 'Custom Bouquet Builder | Beky\'s Flower Bootique',
+  title: 'Custom Bouquet Builder | Beky\'s Flower Boutique',
   description: 'Design your own perfect bouquet. Choose your favorite flowers, colors, and packaging.',
 }
 

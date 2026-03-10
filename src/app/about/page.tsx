@@ -5,13 +5,13 @@ export default function AboutPage() {
         <div className="text-center mb-12">
           <div className="text-6xl mb-4">🌸</div>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            About Beky&apos;s Flower Bootique
+            About Beky&apos;s Flower Boutique
           </h1>
         </div>
 
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-6">
           <p className="text-lg leading-relaxed">
-            Welcome to Beky&apos;s Flower Bootique, where every bouquet is crafted with love and care. Founded with a passion for bringing beauty into people&apos;s lives, our little shop has grown into a beloved destination for flower enthusiasts.
+            Welcome to Beky&apos;s Flower Boutique, where every bouquet is crafted with love and care. Founded with a passion for bringing beauty into people&apos;s lives, our little shop has grown into a beloved destination for flower enthusiasts.
           </p>
 
           <p className="text-lg leading-relaxed">

@@ -1,5 +1,5 @@
 {
-  "project": "Bekys Flower Bootique",
+  "project": "Beky's Flower Boutique",
   "branchName": "feature/mvp-launch",
   "description": "Full MVP e-commerce flower shop: catalog, custom bouquet builder, handwritten notes, delivery scheduling, Stripe payments, guest checkout, admin panel",
   "credentialRequirements": [

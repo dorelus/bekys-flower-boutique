@@ -18,7 +18,7 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <span className="text-2xl">🌸</span>
               <span className="font-semibold text-lg text-foreground">
-                Beky&apos;s Flower Bootique
+                Beky&apos;s Flower Boutique
               </span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
@@ -65,7 +65,7 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Beky&apos;s Flower Bootique. Made with 💕</p>
+          <p>&copy; {new Date().getFullYear()} Beky&apos;s Flower Boutique. Made with 💕</p>
         </div>
       </div>
     </footer>

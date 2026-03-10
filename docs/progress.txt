@@ -1,0 +1,30 @@
+# Progress Log — Beky's Flower Boutique
+
+## Codebase Patterns
+
+- **Brand name format:** "Beky's Flower Boutique" (with apostrophe in user-facing strings)
+- **Package/config identifiers:** `bekys-flower-boutique` (kebab-case, no apostrophe)
+- **Database name:** `bekys_flower_boutique` (snake_case)
+
+---
+
+## 2026-03-10 - US-001: Fix Brand Name Typo and Spelling Audit
+- Replaced all ~26 occurrences of "Bootique" with "Boutique" across:
+  - `package.json`, `package-lock.json` (project name)
+  - `docker-compose.yml` (database name)
+  - `.env`, `.env.example` (DATABASE_URL)
+  - `prisma/seed.ts` (console log)
+  - `src/components/layout/header.tsx`, `footer.tsx` (brand name)
+  - `src/app/layout.tsx` (metadata title)
+  - `src/app/custom/page.tsx` (page title)
+  - `src/app/about/page.tsx` (headings, paragraphs)
+  - `src/app/checkout/confirmation/page.tsx` (print header, footer)
+  - `src/lib/email-templates/order-confirmation.ts` (email header, footer)
+  - `docs/project.json`, `docs/CONVENTIONS.md`, `docs/prd-registry.json`
+  - `docs/prds/prd-mvp-launch.md`, `prd-mvp-launch.json`
+- Ensured brand name uses proper apostrophe: "Beky's" not "Bekys"
+- Audited for other misspellings — none found
+- **Learnings:**
+  - PRD documentation that describes the typo fix intentionally mentions "Bootique" — these are not bugs
+  - The projectId uses kebab-case without apostrophe for valid identifier format
+---

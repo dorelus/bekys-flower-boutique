@@ -3,7 +3,7 @@
   "prds": [
     {
       "id": "prd-mvp-launch",
-      "name": "Bekys Flower Bootique — MVP Launch",
+      "name": "Beky's Flower Boutique — MVP Launch",
       "status": "completed",
       "filePath": "docs/prds/prd-mvp-launch.md",
       "jsonPath": "docs/prds/prd-mvp-launch.json",
@@ -15,6 +15,21 @@
       "currentStory": "US-012",
       "summary": "Full MVP e-commerce flower shop: catalog, custom bouquet builder, handwritten notes, delivery scheduling, Stripe payments, guest checkout, admin panel",
       "completedAt": "2026-03-09T20:15:00Z"
+    }
+    ,
+    {
+      "id": "prd-i18n-ron-currency",
+      "name": "Internationalization (EN/RO) + RON Currency + Typo Fixes",
+      "status": "in_progress",
+      "filePath": "docs/prds/prd-i18n-ron-currency.md",
+      "jsonPath": "docs/prds/prd-i18n-ron-currency.json",
+      "createdAt": "2026-03-10",
+      "updatedAt": "2026-03-10",
+      "startedAt": "2026-03-10T12:29:59Z",
+      "storyCount": 13,
+      "storiesCompleted": 1,
+      "currentStory": "US-001",
+      "summary": "Full i18n (English + Romanian) with URL routing, RON/USD currency toggle, address localization, date formatting, email localization, and brand typo fix"
     }
   ]
 }

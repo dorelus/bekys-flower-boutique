@@ -3,7 +3,7 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌸 Seeding Beky's Flower Bootique database...\n");
+  console.log("🌸 Seeding Beky's Flower Boutique database...\n");
 
   // ============================================================================
   // Categories

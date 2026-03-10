@@ -100,7 +100,7 @@ export function generateOrderConfirmationEmail(data: OrderConfirmationEmailData)
           <tr>
             <td style="padding: 40px 40px 30px; text-align: center; background-color: #DB2777; border-radius: 12px 12px 0 0;">
               <h1 style="margin: 0 0 8px; font-size: 28px; color: #FFFFFF;">
-                🌸 Beky's Flower Bootique
+                🌸 Beky's Flower Boutique
               </h1>
               <p style="margin: 0; font-size: 18px; color: #FDE7F3;">
                 Your order has been confirmed!
@@ -238,7 +238,7 @@ export function generateOrderConfirmationEmail(data: OrderConfirmationEmailData)
                 Reply to this email or contact us at orders@bekysflowerboutique.com
               </p>
               <p style="margin: 0; font-size: 12px; color: #9CA3AF;">
-                © ${new Date().getFullYear()} Beky's Flower Bootique. Made with 💐
+                © ${new Date().getFullYear()} Beky's Flower Boutique. Made with 💐
               </p>
             </td>
           </tr>

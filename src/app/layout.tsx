@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Beky's Flower Bootique",
+  title: "Beky's Flower Boutique",
   description:
     "Handcrafted bouquets made with love. Build your perfect arrangement with our fresh, beautiful flowers.",
   keywords: ["flowers", "bouquets", "flower delivery", "florist", "roses", "gifts"],

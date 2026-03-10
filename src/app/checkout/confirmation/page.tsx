@@ -110,7 +110,7 @@ function ConfirmationContent() {
           </div>
           {/* Print header */}
           <div className="hidden print:block mb-4">
-            <h1 className="text-2xl font-bold">🌸 Beky&apos;s Flower Bootique</h1>
+            <h1 className="text-2xl font-bold">🌸 Beky&apos;s Flower Boutique</h1>
             <p className="text-sm text-gray-500">Order Confirmation</p>
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 print:text-xl">
@@ -334,7 +334,7 @@ function ConfirmationContent() {
 
         {/* Print Footer */}
         <div className="hidden print:block mt-8 pt-4 border-t border-gray-300 text-center text-sm text-gray-500">
-          <p>Thank you for choosing Beky&apos;s Flower Bootique! 🌸</p>
+          <p>Thank you for choosing Beky&apos;s Flower Boutique! 🌸</p>
           <p className="mt-1">Questions? Contact us at orders@bekysflowerboutique.com</p>
         </div>
       </div>

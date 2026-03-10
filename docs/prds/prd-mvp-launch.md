@@ -1,8 +1,8 @@
-# PRD: Bekys Flower Bootique — MVP Launch
+# PRD: Beky's Flower Boutique — MVP Launch
 
 ## Introduction
 
-Bekys Flower Bootique is an online flower shop where customers can browse, customize, and order flower bouquets for delivery. Customers can choose from preset bouquets or build fully custom arrangements by selecting individual flower types, colors, and quantities. They can add a personal touch with a typed or handwritten note, select a delivery date and time (including express/same-day), and check out as a guest or with an account. An admin panel lets Beky manage her flower inventory, pricing, and incoming orders.
+Beky's Flower Boutique is an online flower shop where customers can browse, customize, and order flower bouquets for delivery. Customers can choose from preset bouquets or build fully custom arrangements by selecting individual flower types, colors, and quantities. They can add a personal touch with a typed or handwritten note, select a delivery date and time (including express/same-day), and check out as a guest or with an account. An admin panel lets Beky manage her flower inventory, pricing, and incoming orders.
 
 ## Goals
 

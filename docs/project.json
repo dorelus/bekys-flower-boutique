@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "projectId": "bekys-flower-bootique",
-  "projectName": "Bekys Flower Bootique",
+  "projectId": "bekys-flower-boutique",
+  "projectName": "Beky's Flower Boutique",
   "description": "Online flower shop where customers can build custom bouquets — pick flowers by type, color, and amount, customize their bucket, add handwritten notes, and get delivery to an address.",
   "stack": {
     "language": "typescript",

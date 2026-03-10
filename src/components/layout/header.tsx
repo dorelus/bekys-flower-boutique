@@ -44,7 +44,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <span className="text-2xl">🌸</span>
           <span className="font-semibold text-lg text-foreground">
-            Beky&apos;s Flower Bootique
+            Beky&apos;s Flower Boutique
           </span>
         </Link>
 

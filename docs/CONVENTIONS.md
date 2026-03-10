@@ -1,4 +1,4 @@
-# Bekys Flower Bootique — Conventions
+# Beky's Flower Boutique — Conventions
 
 ## Code Style
 
