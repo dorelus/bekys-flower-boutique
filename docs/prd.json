@@ -184,8 +184,10 @@
         "Verify in browser"
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All builder + note strings extracted and translated (12 files). Builder namespace: flower picker, bouquet summary, packaging options (Hârtie Clasică, Iută, Cutie de Lux, Vază de Sticlă), size options (Mic, Mediu, Mare), preset loader. Note namespace: note composer tabs, typed note, canvas controls, card preview. Typecheck + lint + build pass.",
+      "status": "completed",
+      "completedAt": "2026-03-10T15:10:00Z",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],

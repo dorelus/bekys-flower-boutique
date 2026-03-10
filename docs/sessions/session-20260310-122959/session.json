@@ -6,14 +6,14 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-004",
+  "currentChunk": "US-007",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-003 completed, advancing to US-004",
-    "contextAnchor": "src/components/layout/header.tsx",
-    "lastAction": "US-003 verified: currency store + language/currency toggles in header. Typecheck, lint, build pass.",
-    "updatedAt": "2026-03-10T12:55:00Z"
+    "description": "US-006 completed, advancing to US-007",
+    "contextAnchor": "src/components/builder/bouquet-summary.tsx",
+    "lastAction": "US-006 committed: builder + note i18n strings (12 files, 82 EN + 82 RO translation keys). Typecheck + lint + build pass.",
+    "updatedAt": "2026-03-10T15:10:00Z"
   },
   "chunks": [
     {
@@ -49,7 +49,9 @@
     {
       "id": "US-006",
       "title": "Extract and Translate Custom Builder + Note Strings",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T15:10:00Z",
+      "commitHash": "58239e2"
     },
     {
       "id": "US-007",

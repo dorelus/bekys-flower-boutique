@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/navigation"
 import Image from "next/image"
 import { Minus, Plus, Pencil, Trash2, StickyNote, ImageIcon } from "lucide-react"
 import type { CartItem as CartItemType } from "@/types/cart"
@@ -16,6 +17,8 @@ type CartItemProps = {
 }
 
 export function CartItem({ item }: CartItemProps) {
+  const t = useTranslations("cart")
+  const tBuilder = useTranslations("builder")
   const router = useRouter()
   const [confirmingRemove, setConfirmingRemove] = useState(false)
   const updateQuantity = useCartStore((state) => state.updateQuantity)
@@ -103,7 +106,7 @@ export function CartItem({ item }: CartItemProps) {
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h3 className="font-semibold text-foreground">
-              {item.type === "custom" ? "Custom Bouquet" : item.name}
+              {item.type === "custom" ? t("customBouquet") : item.name}
             </h3>
             
             {/* Flower summary for custom bouquets */}
@@ -128,7 +131,7 @@ export function CartItem({ item }: CartItemProps) {
         {/* Packaging */}
         {packagingDetails && (
           <p className="text-sm text-muted-foreground mt-2">
-            {packagingDetails.emoji} {packagingDetails.name}
+            {packagingDetails.emoji} {tBuilder(`packagingOption.${item.packaging}.name` as Parameters<typeof tBuilder>[0])}
           </p>
         )}
 
@@ -147,7 +150,7 @@ export function CartItem({ item }: CartItemProps) {
             <div className="w-12 h-12 rounded border overflow-hidden relative bg-white">
               <Image
                 src={item.customDetails.noteImageUrl}
-                alt="Handwritten note"
+                alt={t("handwrittenNote")}
                 fill
                 className="object-contain"
               />
@@ -159,7 +162,7 @@ export function CartItem({ item }: CartItemProps) {
         <div className="flex items-center justify-between mt-4 gap-4">
           {/* Quantity adjuster */}
           <div className="flex items-center gap-1">
-            <span className="text-sm text-muted-foreground mr-2">Qty:</span>
+            <span className="text-sm text-muted-foreground mr-2">{t("qtyLabel")}</span>
             <Button
               variant="outline"
               size="icon"
@@ -168,7 +171,7 @@ export function CartItem({ item }: CartItemProps) {
               disabled={item.quantity <= 1}
             >
               <Minus className="h-3 w-3" />
-              <span className="sr-only">Decrease quantity</span>
+              <span className="sr-only">{t("decreaseQty")}</span>
             </Button>
             <span className="w-8 text-center font-medium">{item.quantity}</span>
             <Button
@@ -179,7 +182,7 @@ export function CartItem({ item }: CartItemProps) {
               disabled={item.quantity >= 10}
             >
               <Plus className="h-3 w-3" />
-              <span className="sr-only">Increase quantity</span>
+              <span className="sr-only">{t("increaseQty")}</span>
             </Button>
           </div>
 
@@ -198,26 +201,26 @@ export function CartItem({ item }: CartItemProps) {
                 className="text-muted-foreground hover:text-foreground"
               >
                 <Pencil className="h-4 w-4 mr-1" />
-                Edit
+                {t("edit")}
               </Button>
             )}
 
             {confirmingRemove ? (
               <div className="flex items-center gap-2">
-                <span className="text-sm text-destructive">Remove?</span>
+                <span className="text-sm text-destructive">{t("removeConfirm")}</span>
                 <Button
                   variant="destructive"
                   size="sm"
                   onClick={handleRemove}
                 >
-                  Yes
+                  {t("yes")}
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleCancelRemove}
                 >
-                  No
+                  {t("no")}
                 </Button>
               </div>
             ) : (
@@ -228,7 +231,7 @@ export function CartItem({ item }: CartItemProps) {
                 className="text-muted-foreground hover:text-destructive"
               >
                 <Trash2 className="h-4 w-4 mr-1" />
-                Remove
+                {t("remove")}
               </Button>
             )}
           </div>
