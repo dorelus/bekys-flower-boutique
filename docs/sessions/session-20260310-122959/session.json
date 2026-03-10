@@ -42,7 +42,9 @@
     {
       "id": "US-005",
       "title": "Extract and Translate Shop + Catalog Strings",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T14:45:00Z",
+      "commitHash": "9f0fc6b"
     },
     {
       "id": "US-006",

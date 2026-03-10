@@ -150,8 +150,8 @@
         "Verify in browser"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All shop/catalog strings extracted and translated. Flower names (Trandafiri, Lalele, etc.), categories, colors, filter UI, bouquet detail page. 8 files changed.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -162,7 +162,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": []
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-10T14:45:00Z"
     },
     {
       "id": "US-006",
