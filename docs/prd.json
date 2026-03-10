@@ -82,8 +82,10 @@
         "Verify in browser"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "status": "completed",
+      "completedAt": "2026-03-10T13:30:00Z",
+      "notes": "Created currency store (src/stores/currency-store.ts) with Zustand persist + hydration pattern matching cart-store. Updated header with improved language switcher showing flag emojis (🇷🇴/🇬🇧) and locale code, currency toggle (RON/USD segmented control), both desktop and mobile. Typecheck, lint, and build all pass.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],

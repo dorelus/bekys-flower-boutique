@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import { useLocale } from "next-intl"
-import { Menu, ShoppingBag, Package, Settings, Globe } from "lucide-react"
+import { Menu, ShoppingBag, Package, Settings, Check } from "lucide-react"
 import { useSession } from "next-auth/react"
 import { useHydratedCart } from "@/stores/cart-store"
+import { useHydratedCurrency, type Currency } from "@/stores/currency-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -24,7 +25,7 @@ import { CartSheet, CartSheetTrigger } from "@/components/cart"
 import { UserMenu, LoginDialog, RegisterDialog } from "@/components/auth"
 import { isAdminEmail } from "@/lib/auth"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
-import { locales } from "@/i18n/config"
+import { locales, type Locale } from "@/i18n/config"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -34,10 +35,12 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ] as const
 
-const localeLabels: Record<string, string> = {
-  ro: "Română",
-  en: "English",
+const localeConfig: Record<Locale, { label: string; flag: string }> = {
+  ro: { label: "Română", flag: "🇷🇴" },
+  en: { label: "English", flag: "🇬🇧" },
 }
+
+const currencies: Currency[] = ['RON', 'USD']
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -45,8 +48,9 @@ export function Header() {
   const [loginOpen, setLoginOpen] = useState(false)
   const [registerOpen, setRegisterOpen] = useState(false)
   const { totalItems, hydrated } = useHydratedCart()
+  const { currency, setCurrency, hydrated: currencyHydrated } = useHydratedCurrency()
   const { data: session, status } = useSession()
-  const locale = useLocale()
+  const locale = useLocale() as Locale
   const router = useRouter()
   const pathname = usePathname()
 
@@ -55,6 +59,10 @@ export function Header() {
 
   const handleLocaleChange = (newLocale: string) => {
     router.replace(pathname, { locale: newLocale })
+  }
+
+  const handleCurrencyChange = (newCurrency: Currency) => {
+    setCurrency(newCurrency)
   }
 
   return (
@@ -90,14 +98,14 @@ export function Header() {
           )}
         </nav>
 
-        {/* Right side: Language Switcher + User Menu + Cart + Mobile Menu */}
+        {/* Right side: Language Switcher + Currency Toggle + User Menu + Cart + Mobile Menu */}
         <div className="flex items-center gap-2">
           {/* Language Switcher - Desktop */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="hidden md:flex">
-                <Globe className="h-5 w-5" />
-                <span className="sr-only">Change language</span>
+              <Button variant="ghost" size="sm" className="hidden md:flex items-center gap-1.5 px-2">
+                <span className="text-base">{localeConfig[locale].flag}</span>
+                <span className="text-sm font-medium">{locale.toUpperCase()}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -105,13 +113,32 @@ export function Header() {
                 <DropdownMenuItem
                   key={loc}
                   onClick={() => handleLocaleChange(loc)}
-                  className={locale === loc ? "bg-accent" : ""}
+                  className="flex items-center gap-2"
                 >
-                  {localeLabels[loc] || loc}
+                  <span className="text-base">{localeConfig[loc].flag}</span>
+                  <span>{localeConfig[loc].label}</span>
+                  {locale === loc && <Check className="h-4 w-4 ml-auto text-primary" />}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {/* Currency Toggle - Desktop */}
+          <div className="hidden md:flex items-center border rounded-md overflow-hidden">
+            {currencies.map((curr) => (
+              <button
+                key={curr}
+                onClick={() => handleCurrencyChange(curr)}
+                className={`px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  currencyHydrated && currency === curr
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                }`}
+              >
+                {curr}
+              </button>
+            ))}
+          </div>
 
           {/* User Menu - Desktop */}
           <div className="hidden md:block">
@@ -199,7 +226,6 @@ export function Header() {
 
                 {/* Language Switcher - Mobile */}
                 <div className="flex items-center gap-2 py-2 border-b border-border/50">
-                  <Globe className="h-5 w-5 text-muted-foreground" />
                   <span className="text-lg text-foreground">Language:</span>
                   <div className="ml-auto flex gap-2">
                     {locales.map((loc) => (
@@ -209,13 +235,34 @@ export function Header() {
                           handleLocaleChange(loc)
                           setMobileMenuOpen(false)
                         }}
-                        className={`px-2 py-1 text-sm rounded ${
+                        className={`flex items-center gap-1 px-2.5 py-1.5 text-sm rounded transition-colors ${
                           locale === loc
                             ? "bg-primary text-primary-foreground"
                             : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                         }`}
                       >
-                        {loc.toUpperCase()}
+                        <span>{localeConfig[loc].flag}</span>
+                        <span>{loc.toUpperCase()}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Currency Toggle - Mobile */}
+                <div className="flex items-center gap-2 py-2 border-b border-border/50">
+                  <span className="text-lg text-foreground">Currency:</span>
+                  <div className="ml-auto flex gap-2">
+                    {currencies.map((curr) => (
+                      <button
+                        key={curr}
+                        onClick={() => handleCurrencyChange(curr)}
+                        className={`px-3 py-1.5 text-sm rounded transition-colors ${
+                          currencyHydrated && currency === curr
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                        }`}
+                      >
+                        {curr}
                       </button>
                     ))}
                   </div>

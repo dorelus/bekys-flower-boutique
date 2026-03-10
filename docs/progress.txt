@@ -5,7 +5,29 @@
 - **Brand name format:** "Beky's Flower Boutique" (with apostrophe in user-facing strings)
 - **Package/config identifiers:** `bekys-flower-boutique` (kebab-case, no apostrophe)
 - **Database name:** `bekys_flower_boutique` (snake_case)
+- **Zustand persist pattern:** Use `hydrated` flag + `onRehydrateStorage` callback for SSR-safe state; see `cart-store.ts` and `currency-store.ts`
 
+---
+
+## 2026-03-10 - US-003: Language Switcher + Currency Toggle UI
+- Created `src/stores/currency-store.ts`:
+  - Zustand store with `persist` middleware (localStorage key: `bekys-currency`)
+  - `hydrated` flag pattern matching cart-store to avoid SSR mismatches
+  - `useHydratedCurrency()` hook for safe client-side access
+- Updated `src/components/layout/header.tsx`:
+  - Desktop language switcher: shows flag emoji (🇷🇴/🇬🇧) + locale code, dropdown with checkmark for active
+  - Desktop currency toggle: segmented control (RON | USD) with primary color highlight
+  - Mobile language switcher: flag + code buttons with proper highlight
+  - Mobile currency toggle: RON/USD buttons in hamburger menu
+- **Acceptance criteria verified:**
+  - Language switcher navigates between locales (/ro/shop ↔ /en/shop)
+  - Language preference persisted via next-intl middleware cookie
+  - Currency preference persisted in localStorage
+  - Both controls work on mobile
+  - Typecheck passes, lint passes, build passes
+- **Learnings:**
+  - Import `type Locale` from `@/i18n/config` for type safety with locale keys
+  - Currency display is UI-only for now; actual price formatting handled in US-011
 ---
 
 ## 2026-03-10 - US-001: Fix Brand Name Typo and Spelling Audit

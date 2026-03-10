@@ -27,8 +27,8 @@
       "updatedAt": "2026-03-10",
       "startedAt": "2026-03-10T12:29:59Z",
       "storyCount": 13,
-      "storiesCompleted": 2,
-      "currentStory": "US-003",
+      "storiesCompleted": 3,
+      "currentStory": "US-004",
       "summary": "Full i18n (English + Romanian) with URL routing, RON/USD currency toggle, address localization, date formatting, email localization, and brand typo fix"
     }
   ]
