@@ -17,13 +17,17 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 function PackagingSelector({
   value,
   onChange,
+  currency,
 }: {
   value: PackagingOption
   onChange: (option: PackagingOption) => void
+  currency: 'RON' | 'USD'
 }) {
   const t = useTranslations('builder')
 
@@ -45,7 +49,7 @@ function PackagingSelector({
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm truncate">{t(`packagingOption.${option.id}.name`)}</p>
               <p className="text-xs text-muted-foreground">
-                {option.price === 0 ? t('free') : `$${option.price.toFixed(2)}`}
+                {option.price === 0 ? t('free') : formatPrice(option.price, currency)}
               </p>
             </div>
             {value === option.id && (
@@ -104,6 +108,7 @@ export function BouquetSummary() {
   const t = useTranslations('builder')
   const tProducts = useTranslations('products')
   const [showSuccess, setShowSuccess] = useState(false)
+  const { currency } = useHydratedCurrency()
 
   const flowers = useBuilderStore((state) => state.flowers)
   const packaging = useBuilderStore((state) => state.packaging)
@@ -232,8 +237,7 @@ export function BouquetSummary() {
                         {flowerName}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {colorName} • $
-                        {(flower.pricePerStem * flower.quantity).toFixed(2)}
+                        {colorName} • {formatPrice(flower.pricePerStem * flower.quantity, currency)}
                       </p>
                     </div>
 
@@ -294,17 +298,17 @@ export function BouquetSummary() {
                 <span className="text-muted-foreground">
                   {t('stems', { count: totalStems })}
                 </span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{formatPrice(subtotal, currency)}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t('packagingLabel')}</span>
                 <span>
-                  {packagingPrice === 0 ? t('free') : `$${packagingPrice.toFixed(2)}`}
+                  {packagingPrice === 0 ? t('free') : formatPrice(packagingPrice, currency)}
                 </span>
               </div>
               <div className="flex justify-between font-semibold text-lg pt-1 border-t">
                 <span>{t('total')}</span>
-                <span>${total.toFixed(2)}</span>
+                <span>{formatPrice(total, currency)}</span>
               </div>
             </div>
 
@@ -321,7 +325,7 @@ export function BouquetSummary() {
             {/* Packaging Selector */}
             <div>
               <p className="text-sm font-medium mb-2">{t('packaging')}</p>
-              <PackagingSelector value={packaging} onChange={setPackaging} />
+              <PackagingSelector value={packaging} onChange={setPackaging} currency={currency} />
             </div>
 
             {/* Note Indicator */}
@@ -376,6 +380,7 @@ export function MobileBouquetSummary() {
   const tProducts = useTranslations('products')
   const [isExpanded, setIsExpanded] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  const { currency } = useHydratedCurrency()
 
   const flowers = useBuilderStore((state) => state.flowers)
   const packaging = useBuilderStore((state) => state.packaging)
@@ -469,7 +474,7 @@ export function MobileBouquetSummary() {
               )}
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-semibold">${total.toFixed(2)}</span>
+              <span className="font-semibold">{formatPrice(total, currency)}</span>
               <Badge variant={isExpanded ? 'secondary' : 'default'}>
                 {isExpanded ? t('mobileSummaryHide') : t('mobileSummary')}
               </Badge>
@@ -553,14 +558,14 @@ export function MobileBouquetSummary() {
               <div className="border-t pt-2 space-y-1 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">{t('subtotal')}</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>{formatPrice(subtotal, currency)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">{t('packagingLabel')}</span>
                   <span>
                     {packagingPrice === 0
                       ? t('free')
-                      : `$${packagingPrice.toFixed(2)}`}
+                      : formatPrice(packagingPrice, currency)}
                   </span>
                 </div>
               </div>
@@ -578,7 +583,7 @@ export function MobileBouquetSummary() {
               {/* Packaging */}
               <div>
                 <p className="text-xs font-medium mb-1">{t('packaging')}</p>
-                <PackagingSelector value={packaging} onChange={setPackaging} />
+                <PackagingSelector value={packaging} onChange={setPackaging} currency={currency} />
               </div>
 
               {/* Note Indicator */}

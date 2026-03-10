@@ -12,6 +12,8 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type FlowerCardProps = {
   flower: FlowerWithColors
@@ -21,6 +23,7 @@ type FlowerCardProps = {
 function FlowerCard({ flower, onAdd }: FlowerCardProps) {
   const t = useTranslations('builder')
   const tProducts = useTranslations('products')
+  const { currency } = useHydratedCurrency()
   const [selectedColorId, setSelectedColorId] = useState<string>(
     flower.colors[0]?.colorId ?? ''
   )
@@ -61,7 +64,7 @@ function FlowerCard({ flower, onAdd }: FlowerCardProps) {
             <div>
               <h3 className="font-semibold text-foreground">{flowerName}</h3>
               <p className="text-sm text-muted-foreground">
-                ${flower.basePrice.toFixed(2)} {t('perStem')}
+                {formatPrice(flower.basePrice, currency)} {t('perStem')}
               </p>
             </div>
             <Badge variant="secondary" className="text-xs">

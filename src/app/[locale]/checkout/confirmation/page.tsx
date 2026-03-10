@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { useHydratedCart, useCartStore } from '@/stores/cart-store'
 import { useDeliveryStore, useHydratedDelivery } from '@/stores/delivery-store'
 import { useCheckoutStore, useHydratedCheckout } from '@/stores/checkout-store'
+import { useHydratedCurrency } from '@/stores/currency-store'
 import { formatPrice } from '@/lib/format'
 import type { TimeSlot } from '@/types/delivery'
 
@@ -36,6 +37,7 @@ function ConfirmationContent() {
   
   const { guestEmail, hydrated: checkoutHydrated } = useHydratedCheckout()
   const resetCheckout = useCheckoutStore((state) => state.resetCheckout)
+  const { currency } = useHydratedCurrency()
   
   const [password, setPassword] = useState('')
   const [creatingAccount, setCreatingAccount] = useState(false)
@@ -154,21 +156,21 @@ function ConfirmationContent() {
                   <span className="text-muted-foreground">
                     {item.name} × {item.quantity}
                   </span>
-                  <span>{formatPrice(item.unitPrice * item.quantity)}</span>
+                  <span>{formatPrice(item.unitPrice * item.quantity, currency)}</span>
                 </div>
               ))}
               <div className="pt-2 border-t border-border space-y-1">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">{t('subtotal')}</span>
-                  <span>{formatPrice(subtotal)}</span>
+                  <span>{formatPrice(subtotal, currency)}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">{t('delivery')}</span>
-                  <span>{deliveryFee === 0 ? t('free') : formatPrice(deliveryFee || 0)}</span>
+                  <span>{deliveryFee === 0 ? t('free') : formatPrice(deliveryFee || 0, currency)}</span>
                 </div>
                 <div className="pt-2 border-t border-border flex justify-between font-semibold">
                   <span>{t('total')}</span>
-                  <span className="text-primary">{formatPrice(orderTotal)}</span>
+                  <span className="text-primary">{formatPrice(orderTotal, currency)}</span>
                 </div>
               </div>
             </div>

@@ -11,6 +11,8 @@ import { useHydratedCart } from '@/stores/cart-store'
 import { useDeliveryStore } from '@/stores/delivery-store'
 import { useCheckoutStore } from '@/stores/checkout-store'
 import type { DeliveryType, TimeSlot } from '@/types/delivery'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type ReviewStepProps = {
   onBack: () => void
@@ -21,6 +23,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
   const t = useTranslations('checkout')
   const { data: session } = useSession()
   const { items, totalPrice } = useHydratedCart()
+  const { currency } = useHydratedCurrency()
   
   const deliveryType = useDeliveryStore((state) => state.deliveryType)
   const deliveryDate = useDeliveryStore((state) => state.deliveryDate)
@@ -198,11 +201,11 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{item.name}</p>
                     <p className="text-sm text-muted-foreground">
-                      {t('review.qty', { qty: item.quantity })} × ${item.unitPrice.toFixed(2)}
+                      {t('review.qty', { qty: item.quantity })} × {formatPrice(item.unitPrice, currency)}
                     </p>
                   </div>
                   <p className="font-medium">
-                    ${(item.unitPrice * item.quantity).toFixed(2)}
+                    {formatPrice(item.unitPrice * item.quantity, currency)}
                   </p>
                 </li>
               ))}
@@ -220,7 +223,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                 <span className="text-muted-foreground">
                   {t('review.subtotal')} ({t('review.itemCount', { count: items.length })})
                 </span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>{formatPrice(totalPrice, currency)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
@@ -230,7 +233,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                   {deliveryFee === 0 ? (
                     <span className="text-green-600">{t('delivery.free')}</span>
                   ) : (
-                    `$${deliveryFee.toFixed(2)}`
+                    formatPrice(deliveryFee, currency)
                   )}
                 </span>
               </div>
@@ -239,7 +242,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
             <div className="pt-4 border-t border-border">
               <div className="flex justify-between text-lg font-semibold">
                 <span>{t('review.total')}</span>
-                <span>${total.toFixed(2)}</span>
+                <span>{formatPrice(total, currency)}</span>
               </div>
             </div>
 

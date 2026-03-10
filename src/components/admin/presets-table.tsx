@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { formatPrice } from '@/lib/format'
 
 export function PresetsTable() {
   const router = useRouter()
@@ -78,7 +79,7 @@ export function PresetsTable() {
                     </span>
                   </td>
                   <td className="p-4">
-                    <span className="text-white font-medium">${preset.price.toFixed(2)}</span>
+                    <span className="text-white font-medium">{formatPrice(preset.price)}</span>
                   </td>
                   <td className="p-4">
                     <div className="space-y-1">

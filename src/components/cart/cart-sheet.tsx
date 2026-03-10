@@ -5,6 +5,7 @@ import { useRouter } from "@/i18n/navigation"
 import Image from "next/image"
 import { ShoppingBag } from "lucide-react"
 import { useHydratedCart } from "@/stores/cart-store"
+import { useHydratedCurrency } from "@/stores/currency-store"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -26,6 +27,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
   const tBuilder = useTranslations("builder")
   const router = useRouter()
   const { items, totalItems, totalPrice, hydrated } = useHydratedCart()
+  const { currency } = useHydratedCurrency()
 
   const handleViewCart = () => {
     onOpenChange(false)
@@ -63,12 +65,12 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
             <div className="flex items-center justify-center h-32">
               <div className="animate-pulse text-muted-foreground">{t("loading")}</div>
             </div>
-          ) : items.length === 0 ? (
+          )           : items.length === 0 ? (
             <EmptyCartState onShopNow={handleShopNow} t={t} />
           ) : (
             <div className="space-y-4">
               {items.map((item) => (
-                <CartSheetItem key={item.id} item={item} t={t} tBuilder={tBuilder} />
+                <CartSheetItem key={item.id} item={item} t={t} tBuilder={tBuilder} currency={currency} />
               ))}
             </div>
           )}
@@ -79,7 +81,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
           <SheetFooter className="flex-col gap-3 border-t pt-4">
             <div className="flex justify-between items-center w-full text-sm">
               <span className="text-muted-foreground">{t("subtotal")}</span>
-              <span className="font-semibold">{formatPrice(totalPrice)}</span>
+              <span className="font-semibold">{formatPrice(totalPrice, currency)}</span>
             </div>
             <Button onClick={handleCheckout} className="w-full">
               {t("checkout")}
@@ -131,9 +133,10 @@ function EmptyCartState({ onShopNow, t }: { onShopNow: () => void; t: ReturnType
 }
 
 import type { CartItem } from "@/types/cart"
+import type { Currency } from "@/stores/currency-store"
 import { getPackagingDetails } from "@/types/builder"
 
-function CartSheetItem({ item, t, tBuilder }: { item: CartItem; t: ReturnType<typeof useTranslations<"cart">>; tBuilder: ReturnType<typeof useTranslations<"builder">> }) {
+function CartSheetItem({ item, t, tBuilder, currency }: { item: CartItem; t: ReturnType<typeof useTranslations<"cart">>; tBuilder: ReturnType<typeof useTranslations<"builder">>; currency: Currency }) {
   const packagingDetails = item.packaging ? getPackagingDetails(item.packaging) : null
   
   const flowerSummary = item.customDetails?.flowers
@@ -175,7 +178,7 @@ function CartSheetItem({ item, t, tBuilder }: { item: CartItem; t: ReturnType<ty
         <div className="flex items-center justify-between mt-2">
           <span className="text-xs text-muted-foreground">{t("qty", { count: item.quantity })}</span>
           <span className="text-sm font-medium">
-            {formatPrice(item.unitPrice * item.quantity)}
+            {formatPrice(item.unitPrice * item.quantity, currency)}
           </span>
         </div>
       </div>

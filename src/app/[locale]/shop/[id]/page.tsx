@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft } from 'lucide-react';
 import { AddToCartButton } from './add-to-cart-button';
 import { locales } from '@/i18n/config';
+import { formatPrice } from '@/lib/format';
 
 type BouquetDetailPageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -82,7 +83,7 @@ export default async function BouquetDetailPage({
           </p>
 
           <p className="text-3xl font-bold text-primary mb-8">
-            ${bouquet.price.toFixed(2)}
+            {formatPrice(bouquet.price)}
           </p>
 
           {/* Included Flowers */}
@@ -103,7 +104,7 @@ export default async function BouquetDetailPage({
                   <div className="text-right">
                     <span className="font-semibold">{t('shop.stems', { count: item.quantity })}</span>
                     <span className="text-sm text-muted-foreground ml-2">
-                      @ ${item.flower.basePrice.toFixed(2)} each
+                      @ {formatPrice(item.flower.basePrice)} each
                     </span>
                   </div>
                 </li>

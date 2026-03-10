@@ -12,6 +12,7 @@ import {
 } from '@/server/data/delivery'
 import { cn } from '@/lib/utils'
 import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type DeliveryTypeSelectorProps = {
   selected: DeliveryType | null
@@ -37,6 +38,7 @@ export function DeliveryTypeSelector({
   onSelect,
 }: DeliveryTypeSelectorProps) {
   const t = useTranslations('checkout')
+  const { currency } = useHydratedCurrency()
   const sameDayAvailable = isSameDayAvailable()
 
   return (
@@ -77,7 +79,7 @@ export function DeliveryTypeSelector({
                 </p>
                 {option.id === 'standard' && subtotal < FREE_DELIVERY_THRESHOLD && (
                   <p className="text-xs text-muted-foreground mt-1">
-                    {t('delivery.freeOnOrdersOver', { amount: formatPrice(FREE_DELIVERY_THRESHOLD) })}
+                    {t('delivery.freeOnOrdersOver', { amount: formatPrice(FREE_DELIVERY_THRESHOLD, currency) })}
                   </p>
                 )}
               </div>
@@ -86,12 +88,12 @@ export function DeliveryTypeSelector({
                   <div>
                     <span className="font-semibold text-green-600">{t('delivery.free')}</span>
                     <p className="text-xs text-muted-foreground line-through">
-                      {formatPrice(STANDARD_DELIVERY_FEE)}
+                      {formatPrice(STANDARD_DELIVERY_FEE, currency)}
                     </p>
                   </div>
                 ) : (
                   <span className="font-semibold text-foreground">
-                    {price === 0 ? t('delivery.free') : formatPrice(price)}
+                    {price === 0 ? t('delivery.free') : formatPrice(price, currency)}
                   </span>
                 )}
               </div>

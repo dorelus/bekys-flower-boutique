@@ -34,7 +34,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-roses',
     name: 'Roses',
     description: 'Classic romantic roses, perfect for expressing love and admiration. Available in multiple colors to suit any occasion.',
-    basePrice: 4.50,
+    basePrice: 20.25,
     imageUrl: '/images/flowers/roses.jpg',
     inStock: true,
     categoryId: 'cat-classic',
@@ -50,7 +50,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-tulips',
     name: 'Tulips',
     description: 'Elegant spring tulips that bring freshness and color to any arrangement. Symbol of perfect love.',
-    basePrice: 3.50,
+    basePrice: 15.75,
     imageUrl: '/images/flowers/tulips.jpg',
     inStock: true,
     categoryId: 'cat-garden',
@@ -66,7 +66,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-lilies',
     name: 'Lilies',
     description: 'Majestic lilies with an enchanting fragrance. Perfect for adding elegance to any bouquet.',
-    basePrice: 5.00,
+    basePrice: 22.50,
     imageUrl: '/images/flowers/lilies.jpg',
     inStock: true,
     categoryId: 'cat-classic',
@@ -81,7 +81,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-sunflowers',
     name: 'Sunflowers',
     description: 'Bright and cheerful sunflowers that bring warmth and happiness. Perfect for brightening someone\'s day.',
-    basePrice: 4.00,
+    basePrice: 18.00,
     imageUrl: '/images/flowers/sunflowers.jpg',
     inStock: true,
     categoryId: 'cat-seasonal',
@@ -95,7 +95,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-daisies',
     name: 'Daisies',
     description: 'Simple and charming daisies that represent innocence and purity. Great for casual arrangements.',
-    basePrice: 2.50,
+    basePrice: 11.25,
     imageUrl: '/images/flowers/daisies.jpg',
     inStock: true,
     categoryId: 'cat-garden',
@@ -110,7 +110,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-peonies',
     name: 'Peonies',
     description: 'Luxurious peonies with lush, full blooms. A symbol of romance, prosperity, and good fortune.',
-    basePrice: 6.50,
+    basePrice: 29.25,
     imageUrl: '/images/flowers/peonies.jpg',
     inStock: true,
     categoryId: 'cat-exotic',
@@ -124,7 +124,7 @@ export const flowers: FlowerWithColors[] = [
     id: 'flower-orchids',
     name: 'Orchids',
     description: 'Exotic and sophisticated orchids that make a stunning statement. Perfect for special occasions.',
-    basePrice: 7.00,
+    basePrice: 31.50,
     imageUrl: '/images/flowers/orchids.jpg',
     inStock: true,
     categoryId: 'cat-exotic',
@@ -143,7 +143,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
     id: 'bouquet-classic-romance',
     name: 'Classic Romance',
     description: 'A stunning arrangement of 12 red roses, the timeless symbol of love. Perfect for anniversaries, Valentine\'s Day, or expressing your deepest feelings.',
-    price: 54.00,
+    price: 243.00,
     imageUrl: '/images/bouquets/classic-romance.jpg',
     items: [
       {
@@ -153,7 +153,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-roses',
           name: 'Roses',
-          basePrice: 4.50,
+          basePrice: 20.25,
           imageUrl: '/images/flowers/roses.jpg',
         },
       },
@@ -163,7 +163,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
     id: 'bouquet-spring-garden',
     name: 'Spring Garden',
     description: 'A delightful mix of tulips, daisies, and sunflowers that captures the essence of a spring garden. Brings joy and freshness to any space.',
-    price: 42.50,
+    price: 191.25,
     imageUrl: '/images/bouquets/spring-garden.jpg',
     items: [
       {
@@ -173,7 +173,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-tulips',
           name: 'Tulips',
-          basePrice: 3.50,
+          basePrice: 15.75,
           imageUrl: '/images/flowers/tulips.jpg',
         },
       },
@@ -184,7 +184,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-daisies',
           name: 'Daisies',
-          basePrice: 2.50,
+          basePrice: 11.25,
           imageUrl: '/images/flowers/daisies.jpg',
         },
       },
@@ -195,7 +195,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-sunflowers',
           name: 'Sunflowers',
-          basePrice: 4.00,
+          basePrice: 18.00,
           imageUrl: '/images/flowers/sunflowers.jpg',
         },
       },
@@ -205,7 +205,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
     id: 'bouquet-elegant-orchid',
     name: 'Elegant Orchid',
     description: 'A sophisticated arrangement featuring exotic orchids paired with elegant lilies. Perfect for those who appreciate refined beauty.',
-    price: 76.00,
+    price: 342.00,
     imageUrl: '/images/bouquets/elegant-orchid.jpg',
     items: [
       {
@@ -215,7 +215,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-orchids',
           name: 'Orchids',
-          basePrice: 7.00,
+          basePrice: 31.50,
           imageUrl: '/images/flowers/orchids.jpg',
         },
       },
@@ -226,7 +226,7 @@ export const bouquetPresets: BouquetPresetWithItems[] = [
         flower: {
           id: 'flower-lilies',
           name: 'Lilies',
-          basePrice: 5.00,
+          basePrice: 22.50,
           imageUrl: '/images/flowers/lilies.jpg',
         },
       },

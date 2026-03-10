@@ -12,6 +12,7 @@ import {
   FREE_DELIVERY_THRESHOLD,
 } from '@/server/data/delivery'
 import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 type DeliverySummaryProps = {
@@ -42,6 +43,7 @@ export function DeliverySummary({
   subtotal,
 }: DeliverySummaryProps) {
   const t = useTranslations('checkout')
+  const { currency } = useHydratedCurrency()
   const deliveryOption = deliveryType ? getDeliveryOption(deliveryType) : null
   const timeSlotOption = timeSlot ? getTimeSlotOption(timeSlot) : null
   const deliveryFee = deliveryType ? getDeliveryPrice(deliveryType, subtotal) : 0
@@ -111,14 +113,14 @@ export function DeliverySummary({
         <div className="border-t pt-4 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">{t('summary.subtotal')}</span>
-            <span className="text-foreground">{formatPrice(subtotal)}</span>
+            <span className="text-foreground">{formatPrice(subtotal, currency)}</span>
           </div>
           
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">{t('summary.delivery')}</span>
             {deliveryType ? (
               <span className={deliveryFee === 0 ? 'text-green-600 font-medium' : 'text-foreground'}>
-                {deliveryFee === 0 ? t('summary.free') : formatPrice(deliveryFee)}
+                {deliveryFee === 0 ? t('summary.free') : formatPrice(deliveryFee, currency)}
               </span>
             ) : (
               <span className="text-muted-foreground italic">{t('summary.selectDelivery')}</span>
@@ -128,14 +130,14 @@ export function DeliverySummary({
           {/* Free delivery hint */}
           {deliveryType === 'standard' && subtotal < FREE_DELIVERY_THRESHOLD && (
             <p className="text-xs text-muted-foreground">
-              {t('summary.freeDeliveryHint', { amount: formatPrice(FREE_DELIVERY_THRESHOLD - subtotal) })}
+              {t('summary.freeDeliveryHint', { amount: formatPrice(FREE_DELIVERY_THRESHOLD - subtotal, currency) })}
             </p>
           )}
 
           <div className="border-t pt-2 mt-2">
             <div className="flex justify-between text-base font-semibold">
               <span className="text-foreground">{t('summary.total')}</span>
-              <span className="text-foreground">{formatPrice(total)}</span>
+              <span className="text-foreground">{formatPrice(total, currency)}</span>
             </div>
           </div>
         </div>

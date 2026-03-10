@@ -1,4 +1,5 @@
 import type { DeliveryAddress } from '@/types/delivery'
+import { formatPrice } from '@/lib/format'
 
 export type OrderConfirmationEmailData = {
   orderNumber: string
@@ -38,13 +39,6 @@ function formatDate(dateStr: string): string {
     day: 'numeric',
     year: 'numeric',
   })
-}
-
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(price)
 }
 
 /**

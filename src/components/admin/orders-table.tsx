@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from './status-badge'
 import { StatusUpdate } from './status-update'
+import { formatPrice } from '@/lib/format'
 import type { AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
 
@@ -136,7 +137,7 @@ export function OrdersTable({
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap">
                   <p className="text-sm font-medium text-slate-200">
-                    ${order.total.toFixed(2)}
+                    {formatPrice(order.total)}
                   </p>
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap text-right">

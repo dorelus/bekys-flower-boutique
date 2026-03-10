@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatPrice } from '@/lib/format'
 import type { BouquetPresetWithItems, BouquetPresetItem } from '@/types/flower'
 
 type PresetItem = {
@@ -184,7 +185,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
           <div className="space-y-2">
             <label className="text-sm font-medium text-slate-300">{t('price')}</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">lei</span>
               <Input
                 type="number"
                 step="0.01"
@@ -192,7 +193,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                 value={formData.price}
                 onChange={(e) => setFormData((prev) => ({ ...prev, price: e.target.value }))}
                 placeholder={t('pricePlaceholder')}
-                className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 pl-7"
+                className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 pl-8"
               />
             </div>
             {errors.price && <p className="text-sm text-red-400">{errors.price}</p>}
@@ -238,7 +239,7 @@ export function PresetForm({ preset, mode }: PresetFormProps) {
                             value={flower.id}
                             className="text-white focus:bg-slate-700 focus:text-white"
                           >
-                            {flower.name} - ${flower.basePrice.toFixed(2)}{t('perStem')}
+                            {flower.name} - {formatPrice(flower.basePrice)}{t('perStem')}
                           </SelectItem>
                         ))}
                       </SelectContent>

@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { StatsCard, StatusBadge } from '@/components/admin'
 import { getDashboardStats, getRecentOrders } from '@/server/data/admin'
+import { formatPrice } from '@/lib/format'
 import { useTranslations } from 'next-intl'
 
 export default function AdminDashboardPage() {
@@ -55,7 +56,7 @@ export default function AdminDashboardPage() {
         />
         <StatsCard
           label={t('revenueThisWeek')}
-          value={`$${stats.weekRevenue.toFixed(2)}`}
+          value={formatPrice(stats.weekRevenue)}
           icon={DollarSign}
           trend={{ value: 8, isPositive: true }}
         />
@@ -159,7 +160,7 @@ export default function AdminDashboardPage() {
                     <StatusBadge status={order.status} size="sm" />
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <p className="text-sm text-slate-200">${order.total.toFixed(2)}</p>
+                    <p className="text-sm text-slate-200">{formatPrice(order.total)}</p>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right">
                     <Button

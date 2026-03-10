@@ -8,6 +8,7 @@ import { Minus, Plus, Pencil, Trash2, StickyNote, ImageIcon } from "lucide-react
 import type { CartItem as CartItemType } from "@/types/cart"
 import { useCartStore } from "@/stores/cart-store"
 import { useBuilderStore } from "@/stores/builder-store"
+import { useHydratedCurrency } from "@/stores/currency-store"
 import { getPackagingDetails } from "@/types/builder"
 import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/format"
@@ -20,6 +21,7 @@ export function CartItem({ item }: CartItemProps) {
   const t = useTranslations("cart")
   const tBuilder = useTranslations("builder")
   const router = useRouter()
+  const { currency } = useHydratedCurrency()
   const [confirmingRemove, setConfirmingRemove] = useState(false)
   const updateQuantity = useCartStore((state) => state.updateQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
@@ -124,7 +126,7 @@ export function CartItem({ item }: CartItemProps) {
 
           {/* Line total - shown on desktop */}
           <span className="font-semibold text-foreground hidden sm:block">
-            {formatPrice(lineTotal)}
+            {formatPrice(lineTotal, currency)}
           </span>
         </div>
 
@@ -188,7 +190,7 @@ export function CartItem({ item }: CartItemProps) {
 
           {/* Line total - shown on mobile */}
           <span className="font-semibold text-foreground sm:hidden">
-            {formatPrice(lineTotal)}
+            {formatPrice(lineTotal, currency)}
           </span>
 
           {/* Edit and Remove buttons */}

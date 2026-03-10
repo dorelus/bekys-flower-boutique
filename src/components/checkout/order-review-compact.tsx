@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { Pencil, Package, Truck, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 import type { DeliveryType, TimeSlot, DeliveryAddress } from '@/types/delivery'
 import type { CartItem } from '@/types/cart'
 
@@ -43,6 +44,7 @@ export function OrderReviewCompact({
   onEditDelivery,
 }: OrderReviewCompactProps) {
   const t = useTranslations('checkout')
+  const { currency } = useHydratedCurrency()
   const itemCount = items.reduce((count, item) => count + item.quantity, 0)
 
   const deliveryTypeLabels: Record<DeliveryType, string> = {
@@ -82,16 +84,16 @@ export function OrderReviewCompact({
         </div>
         
         <ul className="space-y-2">
-          {items.slice(0, 3).map((item) => (
-            <li key={item.id} className="flex justify-between text-sm">
-              <span className="text-muted-foreground truncate pr-4">
-                {item.quantity}x {item.name}
-              </span>
-              <span className="flex-shrink-0">
-                {formatPrice(item.unitPrice * item.quantity)}
-              </span>
-            </li>
-          ))}
+            {items.slice(0, 3).map((item) => (
+              <li key={item.id} className="flex justify-between text-sm">
+                <span className="text-muted-foreground truncate pr-4">
+                  {item.quantity}x {item.name}
+                </span>
+                <span className="flex-shrink-0">
+                  {formatPrice(item.unitPrice * item.quantity, currency)}
+                </span>
+              </li>
+            ))}
           {items.length > 3 && (
             <li className="text-sm text-muted-foreground">
               {t('compact.moreItems', { count: items.length - 3 })}
@@ -157,7 +159,7 @@ export function OrderReviewCompact({
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span className="text-muted-foreground">{t('compact.subtotal')}</span>
-            <span>{formatPrice(subtotal)}</span>
+            <span>{formatPrice(subtotal, currency)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">
@@ -167,7 +169,7 @@ export function OrderReviewCompact({
               {deliveryFee === 0 ? (
                 <span className="text-green-600">{t('compact.free')}</span>
               ) : (
-                formatPrice(deliveryFee)
+                formatPrice(deliveryFee, currency)
               )}
             </span>
           </div>
@@ -176,7 +178,7 @@ export function OrderReviewCompact({
         <div className="mt-3 pt-3 border-t border-border">
           <div className="flex justify-between text-lg font-semibold">
             <span>{t('compact.total')}</span>
-            <span>{formatPrice(total)}</span>
+            <span>{formatPrice(total, currency)}</span>
           </div>
         </div>
       </div>

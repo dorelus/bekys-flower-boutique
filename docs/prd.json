@@ -320,8 +320,8 @@
         "Verify in browser"
       ],
       "priority": 10,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All 26 admin files translated — 13 components + 11 pages + 2 translation files. Admin namespace added with ~347 keys per locale.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],
@@ -332,7 +332,9 @@
       "toolsType": null,
       "relatedToolNames": [],
       "considerations": [],
-      "requiredCredentials": []
+      "requiredCredentials": [],
+      "status": "completed",
+      "completedAt": "2026-03-10T18:30:00Z"
     },
     {
       "id": "US-011",
@@ -355,8 +357,10 @@
         "Verify in browser — prices consistent across all pages in both currencies"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": "",
+      "status": "completed",
+      "completedAt": "2026-03-10T20:00:00Z",
+      "passes": true,
+      "notes": "All prices converted to RON base. formatPrice(amount, currency?) utility handles RON (XX,XX lei) and USD ($XX.XX) formatting. convertPrice() with fixed rate 4.5. Currency store with useHydratedCurrency() hook. ~30 files updated. Admin always RON. Email uses shared formatPrice.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],

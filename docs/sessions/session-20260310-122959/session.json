@@ -6,14 +6,14 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-010",
+  "currentChunk": "US-012",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-009 completed, advancing to US-010",
-    "contextAnchor": "src/components/auth/login-dialog.tsx",
-    "lastAction": "US-009 committed: auth + orders i18n (6 files, 48 keys per lang), fixed Link import in user-menu. Typecheck + lint + build pass.",
-    "updatedAt": "2026-03-10T16:30:00Z"
+    "description": "US-011 completed, advancing to US-012",
+    "contextAnchor": "src/lib/format.ts",
+    "lastAction": "US-011 committed: RON currency system — formatPrice/convertPrice utilities, ~30 files updated, all prices in RON base, USD conversion at 4.5 rate. Typecheck + lint + build pass.",
+    "updatedAt": "2026-03-10T20:00:00Z"
   },
   "chunks": [
     {
@@ -75,12 +75,15 @@
     {
       "id": "US-010",
       "title": "Extract and Translate Admin Panel Strings",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T18:30:00Z",
+      "commitHash": "bea7eb6"
     },
     {
       "id": "US-011",
       "title": "Currency System — RON Default + USD Toggle",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T20:00:00Z"
     },
     {
       "id": "US-012",

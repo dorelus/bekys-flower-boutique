@@ -22,6 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { formatPrice } from '@/lib/format'
 
 export function ProductsTable() {
   const router = useRouter()
@@ -218,7 +219,7 @@ export function ProductsTable() {
                     <span className="text-slate-300">{flower.category.name}</span>
                   </td>
                   <td className="p-4">
-                    <span className="text-slate-300">${flower.basePrice.toFixed(2)}</span>
+                    <span className="text-slate-300">{formatPrice(flower.basePrice)}</span>
                   </td>
                   <td className="p-4">
                     <div className="flex gap-1">

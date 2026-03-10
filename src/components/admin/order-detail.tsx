@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/dialog'
 import { StatusBadge } from './status-badge'
 import { StatusUpdate } from './status-update'
+import { formatPrice } from '@/lib/format'
 import type { AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
 
@@ -198,10 +199,10 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
               <div>
                 <p className="text-slate-200 font-medium">{item.name}</p>
                 <p className="text-sm text-slate-400">
-                  {t('orderDetail.qty', { qty: item.quantity })} × ${item.unitPrice.toFixed(2)}
+                  {t('orderDetail.qty', { qty: item.quantity })} × {formatPrice(item.unitPrice)}
                 </p>
               </div>
-              <p className="text-slate-200 font-medium">${item.total.toFixed(2)}</p>
+              <p className="text-slate-200 font-medium">{formatPrice(item.total)}</p>
             </div>
           ))}
 
@@ -259,17 +260,17 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           <div className="pt-4 border-t border-slate-600 space-y-2">
             <div className="flex justify-between text-sm">
               <span className="text-slate-400">{t('orderDetail.subtotal')}</span>
-              <span className="text-slate-200">${order.subtotal.toFixed(2)}</span>
+              <span className="text-slate-200">{formatPrice(order.subtotal)}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-slate-400">{t('orderDetail.delivery')}</span>
               <span className="text-slate-200">
-                {order.deliveryFee > 0 ? `$${order.deliveryFee.toFixed(2)}` : t('orderDetail.free')}
+                {order.deliveryFee > 0 ? formatPrice(order.deliveryFee) : t('orderDetail.free')}
               </span>
             </div>
             <div className="flex justify-between text-lg font-bold pt-2 border-t border-slate-600">
               <span className="text-white">{t('orderDetail.total')}</span>
-              <span className="text-white">${order.total.toFixed(2)}</span>
+              <span className="text-white">{formatPrice(order.total)}</span>
             </div>
           </div>
         </div>
@@ -283,7 +284,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
         </h3>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-slate-200">${order.total.toFixed(2)}</p>
+            <p className="text-slate-200">{formatPrice(order.total)}</p>
             <p className="text-sm text-slate-400">{t('orderDetail.viaCreditCard')}</p>
           </div>
           <span

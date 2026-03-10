@@ -24,6 +24,8 @@ import {
   OrderReviewCompact,
 } from '@/components/checkout'
 import type { CardData } from '@/components/checkout/payment-form'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -32,6 +34,7 @@ export default function CheckoutPage() {
   const { data: session } = useSession()
   const { items, totalPrice, hydrated: cartHydrated } = useHydratedCart()
   const clearCart = useCartStore((state) => state.clearCart)
+  const { currency } = useHydratedCurrency()
   
   // Delivery store
   const deliveryType = useDeliveryStore((state) => state.deliveryType)
@@ -178,7 +181,7 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           amount: total,
-          currency: 'usd',
+          currency: currency.toLowerCase(),
           items: items.map((item) => ({
             id: item.id,
             name: item.name,
@@ -415,7 +418,7 @@ export default function CheckoutPage() {
               <div>
                 <p className="text-sm text-muted-foreground">{t('total')}</p>
                 <p className="text-lg font-semibold text-foreground">
-                  ${total.toFixed(2)}
+                  {formatPrice(total, currency)}
                 </p>
               </div>
               <Button size="lg" onClick={handleContinueToReview}>

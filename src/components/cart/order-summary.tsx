@@ -3,12 +3,14 @@
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { useHydratedCart } from "@/stores/cart-store"
+import { useHydratedCurrency } from "@/stores/currency-store"
 import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/format"
 
 export function OrderSummary() {
   const t = useTranslations("cart")
   const { totalPrice, totalItems, hydrated } = useHydratedCart()
+  const { currency } = useHydratedCurrency()
 
   if (!hydrated) {
     return (
@@ -35,7 +37,7 @@ export function OrderSummary() {
             {t("subtotal")} ({t("itemCount", { count: totalItems })})
           </span>
           <span className="font-medium text-foreground">
-            {formatPrice(totalPrice)}
+            {formatPrice(totalPrice, currency)}
           </span>
         </div>
 
@@ -50,7 +52,7 @@ export function OrderSummary() {
           <div className="flex justify-between text-base">
             <span className="font-medium text-foreground">{t("estimatedTotal")}</span>
             <span className="font-semibold text-foreground">
-              {formatPrice(totalPrice)}
+              {formatPrice(totalPrice, currency)}
             </span>
           </div>
         </div>
@@ -72,6 +74,7 @@ export function OrderSummary() {
 export function OrderSummaryMobile() {
   const t = useTranslations("cart")
   const { totalPrice, totalItems, hydrated } = useHydratedCart()
+  const { currency } = useHydratedCurrency()
 
   if (!hydrated || totalItems === 0) {
     return null
@@ -83,7 +86,7 @@ export function OrderSummaryMobile() {
         <div>
           <p className="text-sm text-muted-foreground">{t("estimatedTotal")}</p>
           <p className="text-lg font-semibold text-foreground">
-            {formatPrice(totalPrice)}
+            {formatPrice(totalPrice, currency)}
           </p>
         </div>
         <Button asChild size="lg">

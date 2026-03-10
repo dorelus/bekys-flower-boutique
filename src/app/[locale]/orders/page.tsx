@@ -10,9 +10,12 @@ import { Badge } from '@/components/ui/badge'
 import { LoginDialog, RegisterDialog } from '@/components/auth'
 import { getOrdersByEmail, orderStatusConfig } from '@/server/data/orders'
 import type { Order } from '@/types/order'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 function OrderCard({ order }: { order: Order }) {
   const t = useTranslations('orders')
+  const { currency } = useHydratedCurrency()
   const statusConfig = orderStatusConfig[order.status]
   
   const formatDate = (dateStr: string) => {
@@ -53,7 +56,7 @@ function OrderCard({ order }: { order: Order }) {
             <p className="text-sm text-muted-foreground">
               {t('itemCount', { count: order.items.length })}
             </p>
-            <p className="font-semibold">${order.total.toFixed(2)}</p>
+            <p className="font-semibold">{formatPrice(order.total, currency)}</p>
           </div>
           <Button variant="outline" size="sm" asChild>
             <Link href={`/orders/${order.id}`}>

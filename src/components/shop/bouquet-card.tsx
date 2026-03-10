@@ -10,6 +10,8 @@ import { Eye } from 'lucide-react'
 import type { BouquetPresetWithItems } from '@/types/flower'
 import { getBouquetStemCount } from '@/server/data/flowers'
 import { useCartStore } from '@/stores/cart-store'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type BouquetCardProps = {
   bouquet: BouquetPresetWithItems
@@ -31,6 +33,7 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
   const addItem = useCartStore((state) => state.addItem)
   const stemCount = getBouquetStemCount(bouquet)
   const t = useTranslations()
+  const { currency } = useHydratedCurrency()
 
   const bouquetName = t(`products.bouquets.${bouquet.id}.name`)
   const bouquetDesc = t(`products.bouquets.${bouquet.id}.description`)
@@ -68,7 +71,7 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
           {bouquetDesc}
         </p>
         <p className="text-xl font-bold text-primary">
-          ${bouquet.price.toFixed(2)}
+          {formatPrice(bouquet.price, currency)}
         </p>
       </CardContent>
 

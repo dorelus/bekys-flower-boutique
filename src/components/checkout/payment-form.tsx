@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type CardBrand = 'visa' | 'mastercard' | 'amex' | 'discover' | 'unknown'
 
@@ -191,6 +192,7 @@ function validateCardholderName(name: string): string | null {
 
 export function PaymentForm({ amount, onSubmit, disabled, error, success }: PaymentFormProps) {
   const t = useTranslations('checkout.payment')
+  const { currency } = useHydratedCurrency()
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvc, setCvc] = useState('')
@@ -417,7 +419,7 @@ export function PaymentForm({ amount, onSubmit, disabled, error, success }: Paym
         ) : (
           <>
             <Lock className="mr-2 h-4 w-4" />
-            {t('pay', { amount: formatPrice(amount) })}
+            {t('pay', { amount: formatPrice(amount, currency) })}
           </>
         )}
       </Button>

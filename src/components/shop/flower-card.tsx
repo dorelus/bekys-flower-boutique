@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/badge'
 import { ShoppingCart } from 'lucide-react'
 import type { FlowerWithColors } from '@/types/flower'
 import { useCartStore } from '@/stores/cart-store'
+import { formatPrice } from '@/lib/format'
+import { useHydratedCurrency } from '@/stores/currency-store'
 
 type FlowerCardProps = {
   flower: FlowerWithColors
@@ -33,6 +35,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
   const [isAdding, setIsAdding] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
   const t = useTranslations()
+  const { currency } = useHydratedCurrency()
 
   const flowerName = t(`products.flowers.${flower.id}.name`)
   const flowerDesc = t(`products.flowers.${flower.id}.description`)
@@ -90,7 +93,7 @@ export function FlowerCard({ flower }: FlowerCardProps) {
         </div>
 
         <p className="text-lg font-bold text-primary">
-          ${flower.basePrice.toFixed(2)}
+          {formatPrice(flower.basePrice, currency)}
           <span className="text-sm font-normal text-muted-foreground">
             {' '}
             {t('shop.perStem')}

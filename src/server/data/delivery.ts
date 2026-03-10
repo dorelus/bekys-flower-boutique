@@ -1,19 +1,19 @@
 import type { DeliveryType, DeliveryOption, TimeSlot, TimeSlotOption } from '@/types/delivery'
 
-/** Free delivery threshold in dollars */
-export const FREE_DELIVERY_THRESHOLD = 50
+/** Free delivery threshold in RON */
+export const FREE_DELIVERY_THRESHOLD = 225
 
 /** Same-day delivery cutoff hour (24-hour format, local time) */
 export const SAME_DAY_CUTOFF_HOUR = 12
 
 /** Standard delivery fee when under threshold */
-export const STANDARD_DELIVERY_FEE = 8
+export const STANDARD_DELIVERY_FEE = 36
 
 /** Express delivery flat fee */
-export const EXPRESS_DELIVERY_FEE = 15
+export const EXPRESS_DELIVERY_FEE = 67.50
 
 /** Same-day delivery flat fee */
-export const SAME_DAY_DELIVERY_FEE = 25
+export const SAME_DAY_DELIVERY_FEE = 112.50
 
 /** All available delivery options */
 export const DELIVERY_OPTIONS: DeliveryOption[] = [
@@ -21,7 +21,7 @@ export const DELIVERY_OPTIONS: DeliveryOption[] = [
     id: 'standard',
     name: 'Standard Delivery',
     description: '2-3 business days',
-    price: null, // Calculated: free over $50, otherwise $8
+    price: null, // Calculated: free over 225 lei, otherwise 36 lei
     minDays: 2,
     maxDays: 3,
     emoji: '📦',
