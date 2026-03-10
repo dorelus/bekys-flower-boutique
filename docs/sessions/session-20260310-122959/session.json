@@ -6,14 +6,14 @@
   "branch": "main",
   "startedAt": "2026-03-10T12:29:59Z",
   "lastHeartbeat": "2026-03-10T12:29:59Z",
-  "currentChunk": "US-012",
+  "currentChunk": "US-013",
   "analysisCompleted": true,
   "probeStatus": "confirmed",
   "currentAction": {
-    "description": "US-011 completed, advancing to US-012",
+    "description": "US-012 completed, advancing to US-013",
     "contextAnchor": "src/lib/format.ts",
-    "lastAction": "US-011 committed: RON currency system — formatPrice/convertPrice utilities, ~30 files updated, all prices in RON base, USD conversion at 4.5 rate. Typecheck + lint + build pass.",
-    "updatedAt": "2026-03-10T20:00:00Z"
+    "lastAction": "US-012 committed: centralized formatDate/formatTime/formatDateTime with locale support, replaced en-US in 10 files. Typecheck + lint + build pass.",
+    "updatedAt": "2026-03-10T21:00:00Z"
   },
   "chunks": [
     {
@@ -83,12 +83,14 @@
       "id": "US-011",
       "title": "Currency System — RON Default + USD Toggle",
       "status": "completed",
-      "committedAt": "2026-03-10T20:00:00Z"
+      "committedAt": "2026-03-10T20:00:00Z",
+      "commitHash": "a069646"
     },
     {
       "id": "US-012",
       "title": "Localize Date/Time Formatting",
-      "status": "pending"
+      "status": "completed",
+      "committedAt": "2026-03-10T21:00:00Z"
     },
     {
       "id": "US-013",

@@ -390,8 +390,10 @@
         "Verify in browser"
       ],
       "priority": 12,
-      "passes": false,
-      "notes": "",
+      "status": "completed",
+      "completedAt": "2026-03-10T21:00:00Z",
+      "passes": true,
+      "notes": "Centralized formatDate/formatTime/formatDateTime utilities in format.ts with locale support. Replaced hardcoded en-US in 10 files. Romanian uses ro-RO, English uses en-US via Intl. Calendar already localized via translated arrays.",
       "supportArticleRequired": false,
       "documentationType": null,
       "relatedArticleSlugs": [],

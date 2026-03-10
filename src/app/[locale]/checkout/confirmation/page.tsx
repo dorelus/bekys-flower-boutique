@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense, useCallback } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useRouter, Link } from '@/i18n/navigation'
 import { useSession } from 'next-auth/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { CheckCircle, Package, Calendar, Clock, ArrowRight, Loader2, Printer, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,7 +12,7 @@ import { useHydratedCart, useCartStore } from '@/stores/cart-store'
 import { useDeliveryStore, useHydratedDelivery } from '@/stores/delivery-store'
 import { useCheckoutStore, useHydratedCheckout } from '@/stores/checkout-store'
 import { useHydratedCurrency } from '@/stores/currency-store'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate } from '@/lib/format'
 import type { TimeSlot } from '@/types/delivery'
 
 function ConfirmationContent() {
@@ -21,6 +21,7 @@ function ConfirmationContent() {
   const { data: session } = useSession()
   const t = useTranslations('checkout.confirmation')
   const tTime = useTranslations('checkout.timeSlots')
+  const locale = useLocale()
   
   const { items, totalPrice, hydrated: cartHydrated } = useHydratedCart()
   const clearCart = useCartStore((state) => state.clearCart)
@@ -66,14 +67,9 @@ function ConfirmationContent() {
     }
   }, [cartHydrated, deliveryHydrated, checkoutHydrated, cleared, clearCart, clearDelivery, resetCheckout])
 
-  const formatDate = (dateStr: string | null) => {
+  const formatDeliveryDate = (dateStr: string | null) => {
     if (!dateStr) return t('notSpecified')
-    const date = new Date(dateStr + 'T00:00:00')
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    })
+    return formatDate(dateStr, locale, 'full')
   }
 
   const handlePrint = useCallback(() => {
@@ -187,7 +183,7 @@ function ConfirmationContent() {
                   <Calendar className="h-5 w-5 text-muted-foreground mt-0.5 print:hidden" />
                   <div>
                     <p className="text-sm text-muted-foreground">{t('deliveryDate')}</p>
-                    <p className="font-medium">{formatDate(deliveryDate)}</p>
+                    <p className="font-medium">{formatDeliveryDate(deliveryDate)}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -240,7 +236,7 @@ function ConfirmationContent() {
         <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 mb-6 print:p-3">
           <p className="text-sm text-center">
             <span className="font-medium">🌷 {t('estimatedDelivery')}</span>{' '}
-            {formatDate(deliveryDate)} between {timeSlot ? timeSlotLabels[timeSlot] : t('yourSelectedTime')}
+            {formatDeliveryDate(deliveryDate)} between {timeSlot ? timeSlotLabels[timeSlot] : t('yourSelectedTime')}
           </p>
         </div>
 

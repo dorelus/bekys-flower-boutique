@@ -12,29 +12,14 @@ import {
 import { Button } from '@/components/ui/button'
 import { StatsCard, StatusBadge } from '@/components/admin'
 import { getDashboardStats, getRecentOrders } from '@/server/data/admin'
-import { formatPrice } from '@/lib/format'
-import { useTranslations } from 'next-intl'
+import { formatPrice, formatDate, formatTime } from '@/lib/format'
+import { useTranslations, useLocale } from 'next-intl'
 
 export default function AdminDashboardPage() {
   const t = useTranslations('admin.dashboardPage')
+  const locale = useLocale()
   const stats = getDashboardStats()
   const recentOrders = getRecentOrders(10)
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-    })
-  }
-
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  }
 
   return (
     <div className="space-y-6">
@@ -153,8 +138,8 @@ export default function AdminDashboardPage() {
                     <p className="text-sm text-slate-200">{order.customerName}</p>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <p className="text-sm text-slate-200">{formatDate(order.createdAt)}</p>
-                    <p className="text-xs text-slate-400">{formatTime(order.createdAt)}</p>
+                    <p className="text-sm text-slate-200">{formatDate(order.createdAt, locale, 'short')}</p>
+                    <p className="text-xs text-slate-400">{formatTime(order.createdAt, locale)}</p>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <StatusBadge status={order.status} size="sm" />

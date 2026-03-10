@@ -2,11 +2,11 @@
 
 import { Link } from '@/i18n/navigation'
 import { ArrowUpDown, Eye } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from './status-badge'
 import { StatusUpdate } from './status-update'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate, formatTime } from '@/lib/format'
 import type { AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
 
@@ -24,23 +24,7 @@ export function OrdersTable({
   onStatusChange,
 }: OrdersTableProps) {
   const t = useTranslations('admin')
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-  }
-
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  }
+  const locale = useLocale()
 
   const toggleDateSort = () => {
     onSortChange(sortBy === 'date-desc' ? 'date-asc' : 'date-desc')
@@ -123,8 +107,8 @@ export function OrdersTable({
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap">
                   <div>
-                    <p className="text-sm text-slate-200">{formatDate(order.createdAt)}</p>
-                    <p className="text-xs text-slate-400">{formatTime(order.createdAt)}</p>
+                    <p className="text-sm text-slate-200">{formatDate(order.createdAt, locale, 'medium')}</p>
+                    <p className="text-xs text-slate-400">{formatTime(order.createdAt, locale)}</p>
                   </div>
                 </td>
                 <td className="px-4 py-4 whitespace-nowrap">

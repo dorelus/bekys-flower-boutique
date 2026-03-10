@@ -15,7 +15,7 @@ import {
   Pencil,
   AlertCircle,
 } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/dialog'
 import { StatusBadge } from './status-badge'
 import { StatusUpdate } from './status-update'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate, formatDateTime } from '@/lib/format'
 import type { AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
 
@@ -40,27 +40,7 @@ type OrderDetailProps = {
 export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetailProps) {
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
   const t = useTranslations('admin')
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    })
-  }
-
-  const formatDateTime = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  }
+  const locale = useLocale()
 
   const timeSlotLabels: Record<string, string> = {
     morning: '9:00 AM - 12:00 PM',
@@ -84,7 +64,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
           <div>
             <h2 className="text-xl font-bold text-white mb-1">{order.orderNumber}</h2>
             <p className="text-sm text-slate-400">
-              {t('orderDetail.orderPlaced')} {formatDateTime(order.createdAt)}
+              {t('orderDetail.orderPlaced')} {formatDateTime(order.createdAt, locale)}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -167,7 +147,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
             </div>
             <div className="flex items-center gap-3">
               <Calendar className="h-4 w-4 text-slate-500" />
-              <span className="text-slate-200">{formatDate(order.deliveryDate)}</span>
+              <span className="text-slate-200">{formatDate(order.deliveryDate, locale, 'full')}</span>
             </div>
             <div className="flex items-center gap-3">
               <Clock className="h-4 w-4 text-slate-500" />
@@ -320,7 +300,7 @@ export function OrderDetail({ order, onStatusChange, onCancelOrder }: OrderDetai
                   <div className="flex items-center gap-3">
                     <StatusBadge status={history.status} size="sm" />
                     <span className="text-sm text-slate-400">
-                      {formatDateTime(history.timestamp)}
+                      {formatDateTime(history.timestamp, locale)}
                     </span>
                   </div>
                   {history.note && (

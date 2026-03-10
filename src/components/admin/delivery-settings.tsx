@@ -1,15 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { Plus, Trash2, Calendar } from 'lucide-react'
 import { useAdminStore } from '@/stores/admin-store'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { formatDate } from '@/lib/format'
 
 export function DeliverySettings() {
   const t = useTranslations('admin.deliverySettings')
+  const locale = useLocale()
   const { deliverySettings, updateDeliverySettings, addBlockedDate, removeBlockedDate } = useAdminStore()
   
   const [newBlockedDate, setNewBlockedDate] = useState('')
@@ -19,16 +21,6 @@ export function DeliverySettings() {
     if (!newBlockedDate) return
     addBlockedDate(newBlockedDate)
     setNewBlockedDate('')
-  }
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr + 'T00:00:00')
-    return date.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
   }
 
   return (
@@ -217,7 +209,7 @@ export function DeliverySettings() {
               >
                 <div className="flex items-center gap-3">
                   <Calendar className="h-4 w-4 text-slate-400" />
-                  <span className="text-white">{formatDate(date)}</span>
+                  <span className="text-white">{formatDate(date, locale, 'medium')}</span>
                   <span className="text-xs text-slate-500">({date})</span>
                 </div>
                 <Button

@@ -3,29 +3,21 @@
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useSession } from 'next-auth/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { Package, Calendar, Clock, ArrowRight, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { LoginDialog, RegisterDialog } from '@/components/auth'
 import { getOrdersByEmail, orderStatusConfig } from '@/server/data/orders'
 import type { Order } from '@/types/order'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate } from '@/lib/format'
 import { useHydratedCurrency } from '@/stores/currency-store'
 
 function OrderCard({ order }: { order: Order }) {
   const t = useTranslations('orders')
+  const locale = useLocale()
   const { currency } = useHydratedCurrency()
   const statusConfig = orderStatusConfig[order.status]
-  
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr)
-    return date.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    })
-  }
 
   return (
     <div className="bg-card border border-border rounded-lg p-6">
@@ -41,12 +33,12 @@ function OrderCard({ order }: { order: Order }) {
         <div className="flex items-center gap-2 text-sm">
           <Calendar className="h-4 w-4 text-muted-foreground" />
           <span className="text-muted-foreground">{t('ordered')}</span>
-          <span>{formatDate(order.createdAt)}</span>
+          <span>{formatDate(order.createdAt, locale, 'medium')}</span>
         </div>
         <div className="flex items-center gap-2 text-sm">
           <Clock className="h-4 w-4 text-muted-foreground" />
           <span className="text-muted-foreground">{t('delivery')}</span>
-          <span>{formatDate(order.deliveryDate)}</span>
+          <span>{formatDate(order.deliveryDate, locale, 'medium')}</span>
         </div>
       </div>
 

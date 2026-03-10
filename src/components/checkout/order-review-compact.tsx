@@ -1,9 +1,9 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { Pencil, Package, Truck, MapPin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate } from '@/lib/format'
 import { useHydratedCurrency } from '@/stores/currency-store'
 import type { DeliveryType, TimeSlot, DeliveryAddress } from '@/types/delivery'
 import type { CartItem } from '@/types/cart'
@@ -21,16 +21,6 @@ type OrderReviewCompactProps = {
   onEditDelivery?: () => void
 }
 
-function formatDate(dateStr: string | null): string {
-  if (!dateStr) return ''
-  const date = new Date(dateStr + 'T00:00:00')
-  return date.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
 export function OrderReviewCompact({
   items,
   subtotal,
@@ -44,8 +34,11 @@ export function OrderReviewCompact({
   onEditDelivery,
 }: OrderReviewCompactProps) {
   const t = useTranslations('checkout')
+  const locale = useLocale()
   const { currency } = useHydratedCurrency()
   const itemCount = items.reduce((count, item) => count + item.quantity, 0)
+
+  const fmtDate = (dateStr: string | null) => dateStr ? formatDate(dateStr, locale, 'short') : ''
 
   const deliveryTypeLabels: Record<DeliveryType, string> = {
     standard: t('delivery.standardDelivery'),
@@ -128,7 +121,7 @@ export function OrderReviewCompact({
           </p>
           {deliveryDate && (
             <p className="text-muted-foreground">
-              {formatDate(deliveryDate)}
+              {fmtDate(deliveryDate)}
               {timeSlot && `, ${timeSlotLabels[timeSlot]}`}
             </p>
           )}

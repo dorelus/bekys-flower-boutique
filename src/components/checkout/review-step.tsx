@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { useSession } from 'next-auth/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations, useLocale } from 'next-intl'
 import { ArrowLeft, ChevronRight, Mail, MapPin, Calendar, Clock, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ContactForm } from './contact-form'
@@ -11,7 +11,7 @@ import { useHydratedCart } from '@/stores/cart-store'
 import { useDeliveryStore } from '@/stores/delivery-store'
 import { useCheckoutStore } from '@/stores/checkout-store'
 import type { DeliveryType, TimeSlot } from '@/types/delivery'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate } from '@/lib/format'
 import { useHydratedCurrency } from '@/stores/currency-store'
 
 type ReviewStepProps = {
@@ -21,6 +21,7 @@ type ReviewStepProps = {
 
 export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
   const t = useTranslations('checkout')
+  const locale = useLocale()
   const { data: session } = useSession()
   const { items, totalPrice } = useHydratedCart()
   const { currency } = useHydratedCurrency()
@@ -51,15 +52,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
     evening: t('timeSlots.eveningRange'),
   }
 
-  const formatDate = (dateStr: string | null) => {
-    if (!dateStr) return ''
-    const date = new Date(dateStr + 'T00:00:00')
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-    })
-  }
+  const fmtDeliveryDate = (dateStr: string | null) => dateStr ? formatDate(dateStr, locale, 'full') : ''
 
   const validateEmail = (email: string): boolean => {
     if (!email.trim()) {
@@ -144,7 +137,7 @@ export function ReviewStep({ onBack, onContinue }: ReviewStepProps) {
                   <Calendar className="h-5 w-5 text-muted-foreground mt-0.5" />
                   <div>
                     <p className="text-sm text-muted-foreground">{t('review.date')}</p>
-                    <p className="font-medium">{formatDate(deliveryDate)}</p>
+                    <p className="font-medium">{fmtDeliveryDate(deliveryDate)}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

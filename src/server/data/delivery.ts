@@ -268,8 +268,9 @@ export function isDateAvailable(date: Date, type: DeliveryType): boolean {
 /**
  * Format a date for display
  */
-export function formatDeliveryDate(date: Date): string {
-  return date.toLocaleDateString('en-US', {
+export function formatDeliveryDate(date: Date, locale: string = 'ro'): string {
+  const intlLocale = locale === 'ro' ? 'ro-RO' : 'en-US'
+  return date.toLocaleDateString(intlLocale, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

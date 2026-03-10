@@ -1,5 +1,5 @@
 import type { DeliveryAddress } from '@/types/delivery'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, formatDate } from '@/lib/format'
 
 export type OrderConfirmationEmailData = {
   orderNumber: string
@@ -29,16 +29,6 @@ const deliveryTypeLabels: Record<string, string> = {
   standard: 'Standard Delivery',
   express: 'Express Delivery',
   'same-day': 'Same-Day Delivery',
-}
-
-function formatDate(dateStr: string): string {
-  const date = new Date(dateStr + 'T00:00:00')
-  return date.toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
 }
 
 /**
@@ -187,7 +177,7 @@ export function generateOrderConfirmationEmail(data: OrderConfirmationEmailData)
                       Delivery Date
                     </p>
                     <p style="margin: 0 0 16px; font-size: 15px; color: #1F2937;">
-                      ${formatDate(deliveryDate)}
+                      ${formatDate(deliveryDate, 'en', 'full')}
                     </p>
                     
                     <p style="margin: 0 0 4px; font-size: 12px; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px;">
