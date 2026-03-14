@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, use } from 'react'
+import { useState } from 'react'
+import { useParams } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -9,16 +10,13 @@ import { getAdminOrderById, type AdminOrder } from '@/server/data/admin'
 import type { OrderStatus } from '@/types/order'
 import { useTranslations } from 'next-intl'
 
-type PageProps = {
-  params: Promise<{ id: string }>
-}
-
-export default function AdminOrderDetailPage({ params }: PageProps) {
+export default function AdminOrderDetailPage() {
   const t = useTranslations('admin.orderDetail')
-  const resolvedParams = use(params)
+  const params = useParams()
+  const orderId = params.id as string
 
   // Get initial order data
-  const initialOrder = getAdminOrderById(resolvedParams.id)
+  const initialOrder = getAdminOrderById(orderId)
 
   // Local state for order (mock - resets on refresh)
   const [order, setOrder] = useState<AdminOrder | undefined>(initialOrder)
