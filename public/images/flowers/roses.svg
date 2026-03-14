@@ -1,0 +1,78 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFF0E8"/>
+    </linearGradient>
+    <linearGradient id="roseRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E84A5F"/>
+      <stop offset="100%" stop-color="#C62A40"/>
+    </linearGradient>
+    <linearGradient id="rosePink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8A5B2"/>
+      <stop offset="100%" stop-color="#E57587"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#3D6B4A"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B9B7A"/>
+      <stop offset="100%" stop-color="#4A7C59"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#roseBg)"/>
+  
+  <!-- Stems -->
+  <path d="M200 400 Q200 320 180 280" stroke="url(#stem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q220 340 260 300" stroke="url(#stem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q180 350 140 320" stroke="url(#stem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaves -->
+  <ellipse cx="230" cy="360" rx="35" ry="18" fill="url(#leaf)" transform="rotate(-30 230 360)"/>
+  <ellipse cx="165" cy="370" rx="30" ry="15" fill="url(#leaf)" transform="rotate(25 165 370)"/>
+  <ellipse cx="280" cy="340" rx="25" ry="12" fill="url(#leaf)" transform="rotate(-45 280 340)"/>
+  
+  <!-- Main Rose (center) -->
+  <g transform="translate(180, 160)">
+    <!-- Outer petals -->
+    <ellipse cx="0" cy="50" rx="45" ry="55" fill="url(#roseRed)" transform="rotate(-20)"/>
+    <ellipse cx="50" cy="30" rx="45" ry="50" fill="url(#roseRed)" transform="rotate(25)"/>
+    <ellipse cx="40" cy="-20" rx="40" ry="50" fill="url(#roseRed)" transform="rotate(60)"/>
+    <ellipse cx="-10" cy="-30" rx="40" ry="45" fill="url(#roseRed)" transform="rotate(100)"/>
+    <ellipse cx="-40" cy="10" rx="42" ry="48" fill="url(#roseRed)" transform="rotate(150)"/>
+    <!-- Inner petals -->
+    <ellipse cx="10" cy="25" rx="30" ry="38" fill="url(#rosePink)" transform="rotate(-10)"/>
+    <ellipse cx="30" cy="5" rx="28" ry="35" fill="url(#rosePink)" transform="rotate(40)"/>
+    <ellipse cx="10" cy="-15" rx="25" ry="32" fill="url(#rosePink)" transform="rotate(90)"/>
+    <ellipse cx="-15" cy="5" rx="26" ry="33" fill="url(#rosePink)" transform="rotate(140)"/>
+    <!-- Center spiral -->
+    <circle cx="10" cy="5" r="18" fill="#E84A5F"/>
+    <path d="M10 5 Q15 0 12 -8 Q8 -12 3 -8 Q-2 -4 2 3 Q6 8 10 5" fill="#C62A40"/>
+  </g>
+  
+  <!-- Right Rose (smaller) -->
+  <g transform="translate(280, 200) scale(0.7)">
+    <ellipse cx="0" cy="40" rx="40" ry="48" fill="url(#rosePink)" transform="rotate(-15)"/>
+    <ellipse cx="35" cy="20" rx="38" ry="45" fill="url(#rosePink)" transform="rotate(30)"/>
+    <ellipse cx="25" cy="-20" rx="35" ry="42" fill="url(#rosePink)" transform="rotate(70)"/>
+    <ellipse cx="-15" cy="-20" rx="35" ry="40" fill="url(#rosePink)" transform="rotate(110)"/>
+    <ellipse cx="-30" cy="15" rx="36" ry="42" fill="url(#rosePink)" transform="rotate(160)"/>
+    <ellipse cx="5" cy="15" rx="22" ry="28" fill="#F8A5B2" transform="rotate(0)"/>
+    <ellipse cx="18" cy="0" rx="20" ry="25" fill="#F8A5B2" transform="rotate(45)"/>
+    <circle cx="8" cy="3" r="14" fill="#E57587"/>
+  </g>
+  
+  <!-- Left Rose (smaller) -->
+  <g transform="translate(120, 220) scale(0.65)">
+    <ellipse cx="0" cy="40" rx="40" ry="48" fill="url(#roseRed)" transform="rotate(-25)"/>
+    <ellipse cx="35" cy="15" rx="38" ry="45" fill="url(#roseRed)" transform="rotate(20)"/>
+    <ellipse cx="20" cy="-25" rx="35" ry="42" fill="url(#roseRed)" transform="rotate(65)"/>
+    <ellipse cx="-20" cy="-15" rx="35" ry="40" fill="url(#roseRed)" transform="rotate(115)"/>
+    <ellipse cx="-30" cy="20" rx="36" ry="42" fill="url(#roseRed)" transform="rotate(165)"/>
+    <ellipse cx="5" cy="12" rx="22" ry="28" fill="url(#rosePink)" transform="rotate(5)"/>
+    <ellipse cx="15" cy="-5" rx="20" ry="25" fill="url(#rosePink)" transform="rotate(50)"/>
+    <circle cx="6" cy="2" r="14" fill="#E84A5F"/>
+  </g>
+</svg>

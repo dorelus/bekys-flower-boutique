@@ -1,0 +1,114 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sunBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFF5E6"/>
+    </linearGradient>
+    <linearGradient id="sunYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD93D"/>
+      <stop offset="100%" stop-color="#F7C200"/>
+    </linearGradient>
+    <linearGradient id="sunOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFAB40"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="sunCenter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="sunStem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#558B2F"/>
+      <stop offset="100%" stop-color="#33691E"/>
+    </linearGradient>
+    <linearGradient id="sunLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7CB342"/>
+      <stop offset="100%" stop-color="#558B2F"/>
+    </linearGradient>
+    <radialGradient id="centerPattern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6D4C41"/>
+      <stop offset="70%" stop-color="#4E342E"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </radialGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#sunBg)"/>
+  
+  <!-- Main stem -->
+  <path d="M200 400 Q195 350 200 280 Q205 220 200 160" stroke="url(#sunStem)" stroke-width="14" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaves -->
+  <g transform="translate(200, 320)">
+    <path d="M0 0 Q-60 -20 -100 10 Q-80 -10 -50 -30 Q-20 -40 0 -10" fill="url(#sunLeaf)"/>
+    <path d="M-50 -15 Q-70 -5 -50 -15" stroke="#558B2F" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="translate(200, 280)">
+    <path d="M0 0 Q60 -30 110 0 Q80 -20 50 -35 Q20 -40 0 -10" fill="url(#sunLeaf)"/>
+    <path d="M55 -18 Q75 -10 55 -18" stroke="#558B2F" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="translate(200, 360)">
+    <path d="M0 0 Q50 10 90 40 Q60 15 35 5 Q10 -5 0 5" fill="url(#sunLeaf)"/>
+  </g>
+  
+  <!-- Sunflower head -->
+  <g transform="translate(200, 150)">
+    <!-- Outer petals (back layer) -->
+    <ellipse cx="0" cy="-75" rx="18" ry="40" fill="url(#sunOrange)"/>
+    <ellipse cx="37" cy="-66" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(25 37 -66)"/>
+    <ellipse cx="66" cy="-37" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(50 66 -37)"/>
+    <ellipse cx="75" cy="0" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(75 75 0)"/>
+    <ellipse cx="66" cy="37" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(100 66 37)"/>
+    <ellipse cx="37" cy="66" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(125 37 66)"/>
+    <ellipse cx="0" cy="75" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(150 0 75)"/>
+    <ellipse cx="-37" cy="66" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(175 -37 66)"/>
+    <ellipse cx="-66" cy="37" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(200 -66 37)"/>
+    <ellipse cx="-75" cy="0" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(225 -75 0)"/>
+    <ellipse cx="-66" cy="-37" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(250 -66 -37)"/>
+    <ellipse cx="-37" cy="-66" rx="18" ry="40" fill="url(#sunOrange)" transform="rotate(275 -37 -66)"/>
+    
+    <!-- Inner petals (front layer) -->
+    <ellipse cx="18" cy="-70" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(12 18 -70)"/>
+    <ellipse cx="52" cy="-52" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(37 52 -52)"/>
+    <ellipse cx="70" cy="-18" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(62 70 -18)"/>
+    <ellipse cx="70" cy="18" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(87 70 18)"/>
+    <ellipse cx="52" cy="52" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(112 52 52)"/>
+    <ellipse cx="18" cy="70" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(137 18 70)"/>
+    <ellipse cx="-18" cy="70" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(162 -18 70)"/>
+    <ellipse cx="-52" cy="52" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(187 -52 52)"/>
+    <ellipse cx="-70" cy="18" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(212 -70 18)"/>
+    <ellipse cx="-70" cy="-18" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(237 -70 -18)"/>
+    <ellipse cx="-52" cy="-52" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(262 -52 -52)"/>
+    <ellipse cx="-18" cy="-70" rx="16" ry="38" fill="url(#sunYellow)" transform="rotate(287 -18 -70)"/>
+    
+    <!-- Center disc -->
+    <circle cx="0" cy="0" r="45" fill="url(#centerPattern)"/>
+    
+    <!-- Seed pattern -->
+    <g fill="#5D4037" opacity="0.6">
+      <circle cx="0" cy="-30" r="3"/>
+      <circle cx="15" cy="-26" r="3"/>
+      <circle cx="-15" cy="-26" r="3"/>
+      <circle cx="26" cy="-15" r="3"/>
+      <circle cx="-26" cy="-15" r="3"/>
+      <circle cx="30" cy="0" r="3"/>
+      <circle cx="-30" cy="0" r="3"/>
+      <circle cx="26" cy="15" r="3"/>
+      <circle cx="-26" cy="15" r="3"/>
+      <circle cx="15" cy="26" r="3"/>
+      <circle cx="-15" cy="26" r="3"/>
+      <circle cx="0" cy="30" r="3"/>
+      <circle cx="8" cy="-15" r="2.5"/>
+      <circle cx="-8" cy="-15" r="2.5"/>
+      <circle cx="15" cy="-8" r="2.5"/>
+      <circle cx="-15" cy="-8" r="2.5"/>
+      <circle cx="15" cy="8" r="2.5"/>
+      <circle cx="-15" cy="8" r="2.5"/>
+      <circle cx="8" cy="15" r="2.5"/>
+      <circle cx="-8" cy="15" r="2.5"/>
+      <circle cx="0" cy="0" r="2"/>
+      <circle cx="0" cy="-10" r="2"/>
+      <circle cx="0" cy="10" r="2"/>
+      <circle cx="10" cy="0" r="2"/>
+      <circle cx="-10" cy="0" r="2"/>
+    </g>
+  </g>
+</svg>

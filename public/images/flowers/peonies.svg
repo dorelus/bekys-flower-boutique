@@ -1,0 +1,114 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="peonyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFF5F5"/>
+    </linearGradient>
+    <linearGradient id="peonyPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8BBD9"/>
+      <stop offset="100%" stop-color="#F48FB1"/>
+    </linearGradient>
+    <linearGradient id="peonyDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F48FB1"/>
+      <stop offset="100%" stop-color="#EC407A"/>
+    </linearGradient>
+    <linearGradient id="peonyLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#F8BBD9"/>
+    </linearGradient>
+    <linearGradient id="peonyStem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#558B2F"/>
+      <stop offset="100%" stop-color="#33691E"/>
+    </linearGradient>
+    <linearGradient id="peonyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7CB342"/>
+      <stop offset="100%" stop-color="#558B2F"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#peonyBg)"/>
+  
+  <!-- Stems -->
+  <path d="M200 400 Q195 350 200 300 Q205 250 195 200" stroke="url(#peonyStem)" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M200 340 Q150 310 120 280" stroke="url(#peonyStem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M200 320 Q260 290 300 260" stroke="url(#peonyStem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaves -->
+  <path d="M195 370 Q140 360 100 380 Q130 350 180 355 Q150 345 110 365" fill="url(#peonyLeaf)"/>
+  <path d="M200 365 Q260 355 310 375 Q270 345 220 355 Q265 340 300 360" fill="url(#peonyLeaf)"/>
+  <path d="M120 280 Q90 260 70 280 Q95 250 130 260 Q95 255 75 270" fill="url(#peonyLeaf)"/>
+  <path d="M300 260 Q330 245 350 260 Q325 230 295 245 Q330 235 345 250" fill="url(#peonyLeaf)"/>
+  
+  <!-- Main Peony (center) - lush layered petals -->
+  <g transform="translate(195, 185)">
+    <!-- Outermost layer -->
+    <ellipse cx="-50" cy="30" rx="40" ry="35" fill="url(#peonyPink)" transform="rotate(-30 -50 30)"/>
+    <ellipse cx="50" cy="30" rx="40" ry="35" fill="url(#peonyPink)" transform="rotate(30 50 30)"/>
+    <ellipse cx="-55" cy="-10" rx="38" ry="32" fill="url(#peonyPink)" transform="rotate(-50 -55 -10)"/>
+    <ellipse cx="55" cy="-10" rx="38" ry="32" fill="url(#peonyPink)" transform="rotate(50 55 -10)"/>
+    <ellipse cx="-30" cy="-45" rx="35" ry="30" fill="url(#peonyPink)" transform="rotate(-70 -30 -45)"/>
+    <ellipse cx="30" cy="-45" rx="35" ry="30" fill="url(#peonyPink)" transform="rotate(70 30 -45)"/>
+    <ellipse cx="0" cy="-55" rx="35" ry="30" fill="url(#peonyPink)"/>
+    <ellipse cx="0" cy="50" rx="38" ry="32" fill="url(#peonyPink)"/>
+    
+    <!-- Middle layer -->
+    <ellipse cx="-35" cy="25" rx="32" ry="28" fill="url(#peonyLight)" transform="rotate(-25 -35 25)"/>
+    <ellipse cx="35" cy="25" rx="32" ry="28" fill="url(#peonyLight)" transform="rotate(25 35 25)"/>
+    <ellipse cx="-42" cy="-5" rx="30" ry="26" fill="url(#peonyLight)" transform="rotate(-45 -42 -5)"/>
+    <ellipse cx="42" cy="-5" rx="30" ry="26" fill="url(#peonyLight)" transform="rotate(45 42 -5)"/>
+    <ellipse cx="-22" cy="-35" rx="28" ry="24" fill="url(#peonyLight)" transform="rotate(-65 -22 -35)"/>
+    <ellipse cx="22" cy="-35" rx="28" ry="24" fill="url(#peonyLight)" transform="rotate(65 22 -35)"/>
+    <ellipse cx="0" cy="-42" rx="28" ry="24" fill="url(#peonyLight)"/>
+    <ellipse cx="0" cy="38" rx="30" ry="25" fill="url(#peonyLight)"/>
+    
+    <!-- Inner layer -->
+    <ellipse cx="-25" cy="15" rx="24" ry="22" fill="#FCE4EC" transform="rotate(-20 -25 15)"/>
+    <ellipse cx="25" cy="15" rx="24" ry="22" fill="#FCE4EC" transform="rotate(20 25 15)"/>
+    <ellipse cx="-28" cy="-8" rx="22" ry="20" fill="#FCE4EC" transform="rotate(-40 -28 -8)"/>
+    <ellipse cx="28" cy="-8" rx="22" ry="20" fill="#FCE4EC" transform="rotate(40 28 -8)"/>
+    <ellipse cx="-15" cy="-25" rx="20" ry="18" fill="#FCE4EC" transform="rotate(-60 -15 -25)"/>
+    <ellipse cx="15" cy="-25" rx="20" ry="18" fill="#FCE4EC" transform="rotate(60 15 -25)"/>
+    <ellipse cx="0" cy="-30" rx="20" ry="18" fill="#FCE4EC"/>
+    <ellipse cx="0" cy="25" rx="22" ry="18" fill="#FCE4EC"/>
+    
+    <!-- Innermost center petals -->
+    <ellipse cx="-12" cy="5" rx="16" ry="15" fill="#FFF0F5" transform="rotate(-15 -12 5)"/>
+    <ellipse cx="12" cy="5" rx="16" ry="15" fill="#FFF0F5" transform="rotate(15 12 5)"/>
+    <ellipse cx="-15" cy="-8" rx="14" ry="13" fill="#FFF0F5" transform="rotate(-35 -15 -8)"/>
+    <ellipse cx="15" cy="-8" rx="14" ry="13" fill="#FFF0F5" transform="rotate(35 15 -8)"/>
+    <ellipse cx="0" cy="-15" rx="14" ry="13" fill="#FFF0F5"/>
+    <ellipse cx="0" cy="12" rx="15" ry="13" fill="#FFF0F5"/>
+    
+    <!-- Center -->
+    <circle cx="0" cy="0" r="12" fill="#FFFACD"/>
+    <circle cx="-3" cy="-3" r="2" fill="#FFD700" opacity="0.5"/>
+    <circle cx="3" cy="2" r="2" fill="#FFD700" opacity="0.5"/>
+    <circle cx="0" cy="4" r="1.5" fill="#FFD700" opacity="0.5"/>
+  </g>
+  
+  <!-- Left smaller peony bud -->
+  <g transform="translate(115, 275) scale(0.5)">
+    <ellipse cx="-30" cy="20" rx="30" ry="28" fill="url(#peonyDeep)" transform="rotate(-20 -30 20)"/>
+    <ellipse cx="30" cy="20" rx="30" ry="28" fill="url(#peonyDeep)" transform="rotate(20 30 20)"/>
+    <ellipse cx="-35" cy="-10" rx="28" ry="25" fill="url(#peonyDeep)" transform="rotate(-45 -35 -10)"/>
+    <ellipse cx="35" cy="-10" rx="28" ry="25" fill="url(#peonyDeep)" transform="rotate(45 35 -10)"/>
+    <ellipse cx="0" cy="-35" rx="26" ry="24" fill="url(#peonyDeep)"/>
+    <ellipse cx="-20" cy="10" rx="22" ry="20" fill="url(#peonyPink)" transform="rotate(-15 -20 10)"/>
+    <ellipse cx="20" cy="10" rx="22" ry="20" fill="url(#peonyPink)" transform="rotate(15 20 10)"/>
+    <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#peonyPink)"/>
+    <ellipse cx="0" cy="0" rx="15" ry="14" fill="url(#peonyLight)"/>
+  </g>
+  
+  <!-- Right smaller peony bud -->
+  <g transform="translate(305, 255) scale(0.45)">
+    <ellipse cx="-28" cy="18" rx="28" ry="26" fill="url(#peonyPink)" transform="rotate(-22 -28 18)"/>
+    <ellipse cx="28" cy="18" rx="28" ry="26" fill="url(#peonyPink)" transform="rotate(22 28 18)"/>
+    <ellipse cx="-32" cy="-8" rx="26" ry="23" fill="url(#peonyPink)" transform="rotate(-48 -32 -8)"/>
+    <ellipse cx="32" cy="-8" rx="26" ry="23" fill="url(#peonyPink)" transform="rotate(48 32 -8)"/>
+    <ellipse cx="0" cy="-32" rx="24" ry="22" fill="url(#peonyPink)"/>
+    <ellipse cx="-18" cy="8" rx="20" ry="18" fill="url(#peonyLight)" transform="rotate(-18 -18 8)"/>
+    <ellipse cx="18" cy="8" rx="20" ry="18" fill="url(#peonyLight)" transform="rotate(18 18 8)"/>
+    <ellipse cx="0" cy="-18" rx="18" ry="16" fill="url(#peonyLight)"/>
+    <ellipse cx="0" cy="0" rx="14" ry="12" fill="#FCE4EC"/>
+  </g>
+</svg>

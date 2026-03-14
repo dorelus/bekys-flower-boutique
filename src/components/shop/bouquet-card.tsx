@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
@@ -52,13 +53,25 @@ export function BouquetCard({ bouquet }: BouquetCardProps) {
 
   return (
     <Card className="group overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      {/* Image Area with gradient placeholder */}
-      <div
-        className={`relative aspect-[4/3] bg-gradient-to-br ${getBouquetGradient(bouquet)} flex items-center justify-center`}
-      >
-        <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
-        <span className="text-6xl opacity-80 relative z-10">💐</span>
-        <Badge className="absolute top-3 right-3 bg-background/90 text-foreground">
+      {/* Image Area */}
+      <div className="relative aspect-[4/3] overflow-hidden">
+        {bouquet.imageUrl ? (
+          <Image
+            src={bouquet.imageUrl}
+            alt={bouquetName}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 50vw, 33vw"
+          />
+        ) : (
+          <div
+            className={`absolute inset-0 bg-gradient-to-br ${getBouquetGradient(bouquet)} flex items-center justify-center`}
+          >
+            <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
+            <span className="text-6xl opacity-80 relative z-10">💐</span>
+          </div>
+        )}
+        <Badge className="absolute top-3 right-3 bg-background/90 text-foreground z-10">
           {t('shop.stems', { count: stemCount })}
         </Badge>
       </div>

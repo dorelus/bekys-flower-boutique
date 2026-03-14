@@ -1,0 +1,73 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tulipBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFF0E8"/>
+    </linearGradient>
+    <linearGradient id="tulipPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B8A"/>
+      <stop offset="100%" stop-color="#E84565"/>
+    </linearGradient>
+    <linearGradient id="tulipRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E84A5F"/>
+      <stop offset="100%" stop-color="#C62A40"/>
+    </linearGradient>
+    <linearGradient id="tulipYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD93D"/>
+      <stop offset="100%" stop-color="#F4B400"/>
+    </linearGradient>
+    <linearGradient id="tulipStem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#3D6B4A"/>
+    </linearGradient>
+    <linearGradient id="tulipLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B9B7A"/>
+      <stop offset="100%" stop-color="#4A7C59"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#tulipBg)"/>
+  
+  <!-- Left tulip stem and leaf -->
+  <path d="M120 400 Q115 340 110 260 Q108 200 115 160" stroke="url(#tulipStem)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M118 350 Q80 320 60 260 Q55 220 70 180" stroke="url(#tulipLeaf)" stroke-width="0" fill="url(#tulipLeaf)"/>
+  <path d="M60 180 Q70 220 80 280 Q100 340 118 355 Q108 330 100 280 Q95 230 90 180 Q80 160 60 180" fill="url(#tulipLeaf)"/>
+  
+  <!-- Center tulip stem and leaf -->
+  <path d="M200 400 Q200 320 200 240 Q200 180 200 120" stroke="url(#tulipStem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200 370 Q250 330 270 270 Q280 220 265 160" fill="url(#tulipLeaf)"/>
+  <path d="M265 160 Q260 200 250 260 Q230 330 200 375 Q220 320 230 260 Q240 200 235 160 Q250 145 265 160" fill="url(#tulipLeaf)"/>
+  
+  <!-- Right tulip stem and leaf -->
+  <path d="M290 400 Q295 350 295 290 Q292 230 288 180" stroke="url(#tulipStem)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M292 340 Q330 310 345 260 Q355 210 340 160" fill="url(#tulipLeaf)"/>
+  <path d="M340 160 Q340 200 330 250 Q310 310 292 345 Q310 300 318 250 Q325 195 315 160 Q328 150 340 160" fill="url(#tulipLeaf)"/>
+  
+  <!-- Left tulip (pink) -->
+  <g transform="translate(115, 155)">
+    <ellipse cx="-25" cy="0" rx="22" ry="55" fill="url(#tulipPink)" transform="rotate(-15)"/>
+    <ellipse cx="0" cy="-5" rx="20" ry="58" fill="#FF7B96"/>
+    <ellipse cx="25" cy="0" rx="22" ry="55" fill="url(#tulipPink)" transform="rotate(15)"/>
+    <ellipse cx="-12" cy="5" rx="16" ry="50" fill="#FF8BA3"/>
+    <ellipse cx="12" cy="5" rx="16" ry="50" fill="#FF8BA3"/>
+  </g>
+  
+  <!-- Center tulip (red) - largest -->
+  <g transform="translate(200, 115)">
+    <ellipse cx="-30" cy="0" rx="26" ry="65" fill="url(#tulipRed)" transform="rotate(-12)"/>
+    <ellipse cx="0" cy="-5" rx="24" ry="68" fill="#E85A6F"/>
+    <ellipse cx="30" cy="0" rx="26" ry="65" fill="url(#tulipRed)" transform="rotate(12)"/>
+    <ellipse cx="-15" cy="5" rx="18" ry="58" fill="#F06A7F"/>
+    <ellipse cx="15" cy="5" rx="18" ry="58" fill="#F06A7F"/>
+    <ellipse cx="0" cy="10" rx="12" ry="45" fill="#F8808F"/>
+  </g>
+  
+  <!-- Right tulip (yellow) -->
+  <g transform="translate(288, 175)">
+    <ellipse cx="-22" cy="0" rx="20" ry="50" fill="url(#tulipYellow)" transform="rotate(-15)"/>
+    <ellipse cx="0" cy="-3" rx="18" ry="52" fill="#FFE066"/>
+    <ellipse cx="22" cy="0" rx="20" ry="50" fill="url(#tulipYellow)" transform="rotate(15)"/>
+    <ellipse cx="-10" cy="5" rx="14" ry="44" fill="#FFEB80"/>
+    <ellipse cx="10" cy="5" rx="14" ry="44" fill="#FFEB80"/>
+  </g>
+</svg>

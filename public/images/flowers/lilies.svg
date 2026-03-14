@@ -1,0 +1,103 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lilyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#FFF0E8"/>
+    </linearGradient>
+    <linearGradient id="lilyWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5E6E0"/>
+    </linearGradient>
+    <linearGradient id="lilyPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4E8"/>
+      <stop offset="100%" stop-color="#FFCCD5"/>
+    </linearGradient>
+    <linearGradient id="lilyStem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#3D6B4A"/>
+    </linearGradient>
+    <linearGradient id="lilyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B9B7A"/>
+      <stop offset="100%" stop-color="#4A7C59"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#lilyBg)"/>
+  
+  <!-- Main stem -->
+  <path d="M200 400 Q195 340 190 280 Q185 220 195 160" stroke="url(#lilyStem)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  
+  <!-- Branch stems -->
+  <path d="M190 280 Q150 250 120 220" stroke="url(#lilyStem)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M192 240 Q240 210 280 190" stroke="url(#lilyStem)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaves -->
+  <path d="M195 350 Q140 340 100 360 Q130 330 195 340" fill="url(#lilyLeaf)"/>
+  <path d="M195 360 Q250 350 290 370 Q260 340 195 350" fill="url(#lilyLeaf)"/>
+  <path d="M188 300 Q140 280 110 290 Q145 265 188 285" fill="url(#lilyLeaf)"/>
+  
+  <!-- Main lily flower (center) -->
+  <g transform="translate(195, 155)">
+    <!-- Outer petals -->
+    <ellipse cx="0" cy="-55" rx="25" ry="50" fill="url(#lilyWhite)"/>
+    <ellipse cx="48" cy="-28" rx="25" ry="50" fill="url(#lilyWhite)" transform="rotate(60)"/>
+    <ellipse cx="48" cy="28" rx="25" ry="50" fill="url(#lilyWhite)" transform="rotate(120)"/>
+    <ellipse cx="0" cy="55" rx="25" ry="50" fill="url(#lilyPink)"/>
+    <ellipse cx="-48" cy="28" rx="25" ry="50" fill="url(#lilyPink)" transform="rotate(-120)"/>
+    <ellipse cx="-48" cy="-28" rx="25" ry="50" fill="url(#lilyWhite)" transform="rotate(-60)"/>
+    
+    <!-- Petal details (pink streaks) -->
+    <path d="M0 -55 Q2 -30 0 -10" stroke="#FFB6C1" stroke-width="2" fill="none"/>
+    <path d="M40 -35 Q25 -20 15 -5" stroke="#FFB6C1" stroke-width="2" fill="none"/>
+    <path d="M-40 -35 Q-25 -20 -15 -5" stroke="#FFB6C1" stroke-width="2" fill="none"/>
+    
+    <!-- Center -->
+    <circle cx="0" cy="0" r="12" fill="#FFFACD"/>
+    
+    <!-- Stamens -->
+    <line x1="0" y1="0" x2="0" y2="-25" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="0" cy="-28" rx="4" ry="6" fill="#C4823A"/>
+    <line x1="0" y1="0" x2="18" y2="-15" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="20" cy="-17" rx="4" ry="6" fill="#C4823A" transform="rotate(50 20 -17)"/>
+    <line x1="0" y1="0" x2="-18" y2="-15" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="-20" cy="-17" rx="4" ry="6" fill="#C4823A" transform="rotate(-50 -20 -17)"/>
+    <line x1="0" y1="0" x2="20" y2="10" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="23" cy="12" rx="4" ry="6" fill="#C4823A" transform="rotate(25 23 12)"/>
+    <line x1="0" y1="0" x2="-20" y2="10" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="-23" cy="12" rx="4" ry="6" fill="#C4823A" transform="rotate(-25 -23 12)"/>
+  </g>
+  
+  <!-- Left lily (smaller, pink tint) -->
+  <g transform="translate(115, 215) scale(0.65)">
+    <ellipse cx="0" cy="-50" rx="22" ry="45" fill="url(#lilyPink)"/>
+    <ellipse cx="43" cy="-25" rx="22" ry="45" fill="url(#lilyPink)" transform="rotate(60)"/>
+    <ellipse cx="43" cy="25" rx="22" ry="45" fill="url(#lilyWhite)" transform="rotate(120)"/>
+    <ellipse cx="0" cy="50" rx="22" ry="45" fill="url(#lilyWhite)"/>
+    <ellipse cx="-43" cy="25" rx="22" ry="45" fill="url(#lilyPink)" transform="rotate(-120)"/>
+    <ellipse cx="-43" cy="-25" rx="22" ry="45" fill="url(#lilyPink)" transform="rotate(-60)"/>
+    <circle cx="0" cy="0" r="10" fill="#FFFACD"/>
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="0" cy="-23" rx="3" ry="5" fill="#C4823A"/>
+    <line x1="0" y1="0" x2="15" y2="-12" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="17" cy="-14" rx="3" ry="5" fill="#C4823A"/>
+    <line x1="0" y1="0" x2="-15" y2="-12" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="-17" cy="-14" rx="3" ry="5" fill="#C4823A"/>
+  </g>
+  
+  <!-- Right lily (smaller) -->
+  <g transform="translate(285, 185) scale(0.6)">
+    <ellipse cx="0" cy="-48" rx="20" ry="42" fill="url(#lilyWhite)"/>
+    <ellipse cx="40" cy="-24" rx="20" ry="42" fill="url(#lilyWhite)" transform="rotate(60)"/>
+    <ellipse cx="40" cy="24" rx="20" ry="42" fill="url(#lilyPink)" transform="rotate(120)"/>
+    <ellipse cx="0" cy="48" rx="20" ry="42" fill="url(#lilyPink)"/>
+    <ellipse cx="-40" cy="24" rx="20" ry="42" fill="url(#lilyWhite)" transform="rotate(-120)"/>
+    <ellipse cx="-40" cy="-24" rx="20" ry="42" fill="url(#lilyWhite)" transform="rotate(-60)"/>
+    <circle cx="0" cy="0" r="9" fill="#FFFACD"/>
+    <line x1="0" y1="0" x2="0" y2="-18" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="0" cy="-21" rx="3" ry="4" fill="#C4823A"/>
+    <line x1="0" y1="0" x2="13" y2="-10" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="15" cy="-12" rx="3" ry="4" fill="#C4823A"/>
+    <line x1="0" y1="0" x2="-13" y2="-10" stroke="#7A9B6B" stroke-width="2"/>
+    <ellipse cx="-15" cy="-12" rx="3" ry="4" fill="#C4823A"/>
+  </g>
+</svg>

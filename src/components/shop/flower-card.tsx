@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -55,15 +56,27 @@ export function FlowerCard({ flower }: FlowerCardProps) {
 
   return (
     <Card className="group overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      {/* Image Area with gradient placeholder */}
-      <div
-        className={`relative aspect-square bg-gradient-to-br ${getFlowerGradient(flower)} flex items-center justify-center`}
-      >
-        <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
-        <span className="text-5xl opacity-80 relative z-10">🌸</span>
+      {/* Image Area */}
+      <div className="relative aspect-square overflow-hidden">
+        {flower.imageUrl ? (
+          <Image
+            src={flower.imageUrl}
+            alt={flowerName}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 50vw, 25vw"
+          />
+        ) : (
+          <div
+            className={`absolute inset-0 bg-gradient-to-br ${getFlowerGradient(flower)} flex items-center justify-center`}
+          >
+            <div className="absolute inset-0 bg-white/10 backdrop-blur-[1px]" />
+            <span className="text-5xl opacity-80 relative z-10">🌸</span>
+          </div>
+        )}
         <Badge
           variant="secondary"
-          className="absolute top-3 left-3 bg-background/90"
+          className="absolute top-3 left-3 bg-background/90 z-10"
         >
           {categoryName}
         </Badge>

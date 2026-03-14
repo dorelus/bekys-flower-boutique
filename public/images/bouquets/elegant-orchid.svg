@@ -1,0 +1,155 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="elegantBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF5FF"/>
+      <stop offset="100%" stop-color="#F3E8FF"/>
+    </linearGradient>
+    <linearGradient id="orchidPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B59B6"/>
+      <stop offset="100%" stop-color="#7D3C98"/>
+    </linearGradient>
+    <linearGradient id="orchidLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D5A6E6"/>
+      <stop offset="100%" stop-color="#BB8FCE"/>
+    </linearGradient>
+    <linearGradient id="orchidWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F0FC"/>
+    </linearGradient>
+    <linearGradient id="lilyWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFEF5"/>
+      <stop offset="100%" stop-color="#FFF8E7"/>
+    </linearGradient>
+    <linearGradient id="lilyPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFEEF2"/>
+      <stop offset="100%" stop-color="#FFD6E0"/>
+    </linearGradient>
+    <linearGradient id="elegantStem" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#3D6B4A"/>
+    </linearGradient>
+    <linearGradient id="elegantLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5D8A66"/>
+      <stop offset="100%" stop-color="#3D6B4A"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="400" height="400" fill="url(#elegantBg)"/>
+  
+  <!-- Elegant curved stems -->
+  <path d="M200 400 Q200 350 190 300 Q180 250 175 200" stroke="url(#elegantStem)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q210 360 230 310 Q250 260 270 220" stroke="url(#elegantStem)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q190 365 160 320 Q130 280 110 250" stroke="url(#elegantStem)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q205 355 220 290 Q235 230 245 180" stroke="url(#elegantStem)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q195 360 180 310 Q165 265 155 230" stroke="url(#elegantStem)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M200 400 Q215 365 250 320" stroke="url(#elegantStem)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Elegant leaves (longer, more refined) -->
+  <ellipse cx="150" cy="365" rx="40" ry="12" fill="url(#elegantLeaf)" transform="rotate(25 150 365)"/>
+  <ellipse cx="250" cy="360" rx="38" ry="11" fill="url(#elegantLeaf)" transform="rotate(-20 250 360)"/>
+  <ellipse cx="130" cy="335" rx="32" ry="9" fill="url(#elegantLeaf)" transform="rotate(35 130 335)"/>
+  <ellipse cx="270" cy="330" rx="30" ry="8" fill="url(#elegantLeaf)" transform="rotate(-30 270 330)"/>
+  
+  <!-- Orchid 1 - Main center (purple/white) -->
+  <g transform="translate(175, 130)">
+    <!-- Back petals (larger, rounded) -->
+    <ellipse cx="-25" cy="-15" rx="28" ry="18" fill="url(#orchidLight)" transform="rotate(-30)"/>
+    <ellipse cx="25" cy="-15" rx="28" ry="18" fill="url(#orchidLight)" transform="rotate(30)"/>
+    <ellipse cx="0" cy="-35" rx="22" ry="25" fill="url(#orchidLight)"/>
+    <!-- Side petals (narrower) -->
+    <ellipse cx="-35" cy="10" rx="20" ry="12" fill="url(#orchidWhite)" transform="rotate(-45)"/>
+    <ellipse cx="35" cy="10" rx="20" ry="12" fill="url(#orchidWhite)" transform="rotate(45)"/>
+    <!-- Labellum (lip) - distinctive orchid shape -->
+    <path d="M0 0 Q-18 15 -15 30 Q-10 40 0 42 Q10 40 15 30 Q18 15 0 0" fill="url(#orchidPurple)"/>
+    <ellipse cx="0" cy="25" rx="10" ry="8" fill="#7D3C98"/>
+    <!-- Column -->
+    <ellipse cx="0" cy="-5" rx="6" ry="10" fill="#FFFFFF"/>
+    <circle cx="0" cy="-8" r="4" fill="#FFD700"/>
+  </g>
+  
+  <!-- Orchid 2 - Upper right (purple) -->
+  <g transform="translate(270, 150) scale(0.85)">
+    <ellipse cx="-22" cy="-12" rx="25" ry="16" fill="url(#orchidPurple)" transform="rotate(-25)"/>
+    <ellipse cx="22" cy="-12" rx="25" ry="16" fill="url(#orchidPurple)" transform="rotate(25)"/>
+    <ellipse cx="0" cy="-30" rx="20" ry="22" fill="url(#orchidPurple)"/>
+    <ellipse cx="-30" cy="8" rx="18" ry="10" fill="url(#orchidLight)" transform="rotate(-40)"/>
+    <ellipse cx="30" cy="8" rx="18" ry="10" fill="url(#orchidLight)" transform="rotate(40)"/>
+    <path d="M0 0 Q-15 12 -12 25 Q-8 33 0 35 Q8 33 12 25 Q15 12 0 0" fill="url(#orchidLight)"/>
+    <ellipse cx="0" cy="20" rx="8" ry="6" fill="#9B59B6"/>
+    <ellipse cx="0" cy="-4" rx="5" ry="8" fill="#FFFFFF"/>
+    <circle cx="0" cy="-6" r="3" fill="#FFD700"/>
+  </g>
+  
+  <!-- Orchid 3 - Left side (white with pink) -->
+  <g transform="translate(95, 175) scale(0.8)">
+    <ellipse cx="-22" cy="-12" rx="25" ry="16" fill="url(#orchidWhite)" transform="rotate(-28)"/>
+    <ellipse cx="22" cy="-12" rx="25" ry="16" fill="url(#orchidWhite)" transform="rotate(28)"/>
+    <ellipse cx="0" cy="-30" rx="20" ry="22" fill="url(#orchidWhite)"/>
+    <ellipse cx="-30" cy="8" rx="18" ry="10" fill="#FFEEF2" transform="rotate(-42)"/>
+    <ellipse cx="30" cy="8" rx="18" ry="10" fill="#FFEEF2" transform="rotate(42)"/>
+    <path d="M0 0 Q-15 12 -12 25 Q-8 33 0 35 Q8 33 12 25 Q15 12 0 0" fill="url(#lilyPink)"/>
+    <ellipse cx="0" cy="20" rx="8" ry="6" fill="#FFB6C1"/>
+    <ellipse cx="0" cy="-4" rx="5" ry="8" fill="#FFFFFF"/>
+    <circle cx="0" cy="-6" r="3" fill="#FFD700"/>
+  </g>
+  
+  <!-- Lily 1 - Center-right (white/cream trumpet) -->
+  <g transform="translate(250, 240)">
+    <!-- Trumpet petals -->
+    <ellipse cx="0" cy="-30" rx="14" ry="35" fill="url(#lilyWhite)"/>
+    <ellipse cx="-25" cy="-15" rx="14" ry="32" fill="url(#lilyWhite)" transform="rotate(-35)"/>
+    <ellipse cx="25" cy="-15" rx="14" ry="32" fill="url(#lilyWhite)" transform="rotate(35)"/>
+    <ellipse cx="-18" cy="15" rx="12" ry="28" fill="url(#lilyWhite)" transform="rotate(-70)"/>
+    <ellipse cx="18" cy="15" rx="12" ry="28" fill="url(#lilyWhite)" transform="rotate(70)"/>
+    <ellipse cx="0" cy="25" rx="10" ry="25" fill="url(#lilyWhite)" transform="rotate(180)"/>
+    <!-- Center with stamens -->
+    <circle cx="0" cy="0" r="8" fill="url(#lilyPink)" opacity="0.5"/>
+    <line x1="0" y1="-5" x2="0" y2="-18" stroke="#4A7C59" stroke-width="1.5"/>
+    <line x1="-4" y1="-4" x2="-10" y2="-15" stroke="#4A7C59" stroke-width="1.5"/>
+    <line x1="4" y1="-4" x2="10" y2="-15" stroke="#4A7C59" stroke-width="1.5"/>
+    <circle cx="0" cy="-18" r="3" fill="#8B4513"/>
+    <circle cx="-10" cy="-15" r="2.5" fill="#8B4513"/>
+    <circle cx="10" cy="-15" r="2.5" fill="#8B4513"/>
+  </g>
+  
+  <!-- Lily 2 - Left (with pink blush) -->
+  <g transform="translate(140, 265) scale(0.85)">
+    <ellipse cx="0" cy="-28" rx="13" ry="32" fill="url(#lilyWhite)"/>
+    <ellipse cx="-22" cy="-13" rx="13" ry="30" fill="url(#lilyWhite)" transform="rotate(-32)"/>
+    <ellipse cx="22" cy="-13" rx="13" ry="30" fill="url(#lilyWhite)" transform="rotate(32)"/>
+    <ellipse cx="-16" cy="13" rx="11" ry="26" fill="url(#lilyPink)" transform="rotate(-68)"/>
+    <ellipse cx="16" cy="13" rx="11" ry="26" fill="url(#lilyPink)" transform="rotate(68)"/>
+    <ellipse cx="0" cy="22" rx="9" ry="22" fill="url(#lilyPink)" transform="rotate(180)"/>
+    <circle cx="0" cy="0" r="7" fill="url(#lilyPink)" opacity="0.6"/>
+    <line x1="0" y1="-4" x2="0" y2="-16" stroke="#4A7C59" stroke-width="1.2"/>
+    <line x1="-3" y1="-3" x2="-8" y2="-13" stroke="#4A7C59" stroke-width="1.2"/>
+    <line x1="3" y1="-3" x2="8" y2="-13" stroke="#4A7C59" stroke-width="1.2"/>
+    <circle cx="0" cy="-16" r="2.5" fill="#8B4513"/>
+    <circle cx="-8" cy="-13" r="2" fill="#8B4513"/>
+    <circle cx="8" cy="-13" r="2" fill="#8B4513"/>
+  </g>
+  
+  <!-- Orchid 4 - Lower right (small, purple) -->
+  <g transform="translate(290, 270) scale(0.65)">
+    <ellipse cx="-20" cy="-10" rx="22" ry="14" fill="url(#orchidPurple)" transform="rotate(-22)"/>
+    <ellipse cx="20" cy="-10" rx="22" ry="14" fill="url(#orchidPurple)" transform="rotate(22)"/>
+    <ellipse cx="0" cy="-25" rx="18" ry="20" fill="url(#orchidPurple)"/>
+    <ellipse cx="-25" cy="6" rx="15" ry="8" fill="url(#orchidLight)" transform="rotate(-38)"/>
+    <ellipse cx="25" cy="6" rx="15" ry="8" fill="url(#orchidLight)" transform="rotate(38)"/>
+    <path d="M0 0 Q-12 10 -10 20 Q-6 26 0 28 Q6 26 10 20 Q12 10 0 0" fill="url(#orchidLight)"/>
+    <ellipse cx="0" cy="16" rx="6" ry="5" fill="#9B59B6"/>
+    <ellipse cx="0" cy="-3" rx="4" ry="6" fill="#FFFFFF"/>
+  </g>
+  
+  <!-- Orchid 5 - Upper left small -->
+  <g transform="translate(120, 115) scale(0.6)">
+    <ellipse cx="-18" cy="-10" rx="20" ry="12" fill="url(#orchidLight)" transform="rotate(-25)"/>
+    <ellipse cx="18" cy="-10" rx="20" ry="12" fill="url(#orchidLight)" transform="rotate(25)"/>
+    <ellipse cx="0" cy="-22" rx="16" ry="18" fill="url(#orchidLight)"/>
+    <ellipse cx="-22" cy="5" rx="14" ry="7" fill="url(#orchidWhite)" transform="rotate(-35)"/>
+    <ellipse cx="22" cy="5" rx="14" ry="7" fill="url(#orchidWhite)" transform="rotate(35)"/>
+    <path d="M0 0 Q-10 8 -8 16 Q-5 22 0 24 Q5 22 8 16 Q10 8 0 0" fill="url(#orchidPurple)"/>
+    <ellipse cx="0" cy="14" rx="5" ry="4" fill="#7D3C98"/>
+    <ellipse cx="0" cy="-2" rx="3" ry="5" fill="#FFFFFF"/>
+  </g>
+</svg>
